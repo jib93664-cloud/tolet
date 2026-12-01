@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Let | বাসা খুঁজুন — Smart House & Property Rental</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Hind Siliguri for crisp Bengali & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eefbf6',
+              100: '#d5f5e8',
+              200: '#aeead4',
+              300: '#79d9ba',
+              400: '#42c19b',
+              500: '#1fa580',
+              600: '#148567',
+              700: '#126a53',
+              800: '#135444',
+              900: '#124539',
+            },
+            accent: {
+              50: '#fff8ed',
+              100: '#ffefd4',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.auth-locked #appShell,
+    body.auth-locked #mobileBottomNav {
+      display: none !important;
+    }
+
+    body.auth-locked #authGateScreen {
+      display: flex !important;
+    }
+
+    body:not(.auth-locked) #authGateScreen {
+      display: none !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 auth-locked">
+
+  <!-- Toast / Message Notification Banner -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- ==================== FULL-SCREEN AUTH GATE (Login & Register) ==================== -->
+  <div id="authGateScreen" class="min-h-screen w-full bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-pop relative">
+
+      <!-- Brand header -->
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-md">
+          <i data-lucide="home" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg text-slate-900">To-Let ★ বাসা খুঁজুন</h1>
+          <p class="text-xs text-slate-500">রেজিস্ট্রেশন সম্পন্ন করে সঠিক ফোন নম্বর ও পাসওয়ার্ড দিয়ে Log In করুন</p>
+        </div>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5">
+        <button type="button" id="authTabLogin" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-xs transition-all">Log In</button>
+        <button type="button" id="authTabRegister" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-sm font-bold text-slate-600 transition-all">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Phone No</label>
+          <input id="loginPhone" type="tel" required placeholder="017XXXXXXXX"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+        </div>
+
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <label class="inline-flex items-center gap-2 text-slate-700 font-medium cursor-pointer">
+            <input id="rememberMeCheck" type="checkbox" checked class="w-4 h-4 rounded text-brand-600" />
+            <span>Remember me</span>
+          </label>
+          <button type="button" onclick="handleForgotPassword()" class="font-semibold text-brand-700 hover:underline">
+            Forgot password?
+          </button>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition-all">
+          Log In & Open App
+        </button>
+
+        <p class="text-[11px] text-center text-slate-500 pt-1">
+          নতুন ইউজার হলে আগে <button type="button" onclick="switchAuthMode('register')" class="text-brand-700 font-bold underline">Register</button> করুন।
+        </p>
+      </form>
+
+      <!-- REGISTER FORM (No SMS cost / No OTP required) -->
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Full Name</label>
+          <input id="regFullName" type="text" required placeholder="আপনার পূর্ণ নাম লিখুন"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Phone No</label>
+          <input id="regPhone" type="tel" required placeholder="017XXXXXXXX"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Password</label>
+          <input id="regPassword" type="password" required minlength="4" placeholder="পাসওয়ার্ড তৈরি করুন (কমপক্ষে ৪ অক্ষর)"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer mb-1.5">
+            <input id="hasReferralCheck" type="checkbox" onchange="toggleReferralInput()" class="w-4 h-4 rounded text-brand-600" />
+            <span>I have a referral</span>
+          </label>
+          <input id="referralCodeInput" type="text" disabled placeholder="রেফারেল কোড লিখুন (+20 Bonus Credits)"
+            class="w-full px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 disabled:opacity-50 focus:border-brand-500 focus:bg-white focus:outline-none text-sm" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition-all">
+          Create Account & Register
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="flex-1 flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-2">
+          <!-- Brand Logo -->
+          <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:scale-105 transition-transform">
+              <i data-lucide="home" class="w-5 h-5"></i>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold flex items-center justify-center shadow">★</span>
+            </div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900">To-Let</span>
+                <span class="text-slate-300 font-light">|</span>
+                <span class="font-bold text-sm sm:text-base text-brand-700">বাসা খুঁজুন</span>
+              </div>
+              <p class="text-[11px] text-slate-500 hidden sm:block">সহজ ও বিশ্বস্ত ভাড়ার ঠিকানা • Bangladesh</p>
+            </div>
+          </button>
+
+          <!-- Separate Sections Navigation -->
+          <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+            <button id="nav-home-desktop" onclick="switchTab('home')" class="nav-pill px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-brand-700 shadow-xs">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>Home</span>
+            </button>
+            <button id="nav-post-desktop" onclick="switchTab('post')" class="nav-pill px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Post Property</span>
+            </button>
+            <button id="nav-notifications-desktop" onclick="switchTab('notifications')" class="nav-pill px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span>Notifications</span>
+              <span id="desktopNotifBadge" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-500 text-white">0</span>
+            </button>
+            <button id="nav-profile-desktop" onclick="switchTab('profile')" class="nav-pill px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <i data-lucide="user-circle-2" class="w-4 h-4"></i>
+              <span>Profile</span>
+            </button>
+          </nav>
+
+          <!-- Right Quick Controls -->
+          <div class="flex items-center gap-2">
+            <button onclick="switchTab('notifications')" title="Notifications" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="headerNotifDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+            </button>
+
+            <button onclick="openBuyCreditModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/80 text-amber-900 text-xs font-bold transition-colors">
+              <i data-lucide="coins" class="w-4 h-4 text-amber-600"></i>
+              <span id="headerCreditsText">50 Cr</span>
+              <span class="text-amber-600 font-extrabold">+</span>
+            </button>
+
+            <div id="headerUserAction"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-12">
+
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section id="view-home" class="space-y-8">
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 via-brand-700 to-slate-900 text-white p-5 sm:p-8 shadow-lg">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brand-400/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/15 text-xs font-medium text-brand-100 mb-3">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>TOLET ★ বাসা খুঁজুন — ফ্যামিলি, ব্যাচেলর, অফিস, সাবলেট, হোস্টেল ও শপ</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug">
+              আপনার পছন্দের বাসা বা স্পেস খুঁজুন <span class="text-amber-300">সহজেই</span>
+            </h2>
+            <p class="text-sm sm:text-base text-brand-100/90 mt-1.5">
+              এলাকা, ক্যাটাগরি এবং আপনার ইচ্ছেমতো ভাড়ার লিমিট (সর্বনিম্ন ও সর্বোচ্চ ভাড়া) দিয়ে সঠিকভাবে বাসা খুঁজুন।
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6 bg-white rounded-2xl p-3.5 sm:p-4 shadow-xl text-slate-800 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+              <div class="lg:col-span-5 relative">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="searchKeyword" type="text" list="searchAreaList" oninput="renderHomeListings()" placeholder="এলাকা বা ঠিকানা লিখুন (যেমন: মিরপুর, উত্তরা, ধানমন্ডি)..."
+                  class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white focus:outline-none text-sm" />
+                <datalist id="searchAreaList">
+                  <option value="Mirpur"></option>
+                  <option value="Uttara"></option>
+                  <option value="Dhanmondi"></option>
+                  <option value="Mohammadpur"></option>
+                  <option value="Banani"></option>
+                  <option value="Badda"></option>
+                </datalist>
+              </div>
+
+              <div class="lg:col-span-3 relative">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <select id="searchCategory" onchange="handleCategorySelect(this.value)"
+                  class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white focus:outline-none text-sm font-medium">
+                  <option value="ALL">সব ক্যাটাগরি (All Categories)</option>
+                  <option value="Family">Family (ফ্যামিলি)</option>
+                  <option value="Bachelor">Bachelor (ব্যাচেলর)</option>
+                  <option value="Office">Office (অফিস)</option>
+                  <option value="Sublet">Sublet (সাবলেট)</option>
+                  <option value="Hostel">Hostel (হোস্টেল)</option>
+                  <option value="Shop">Shop (দোকান/শপ)</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-2 relative">
+                <span class="text-xs font-extrabold text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">৳ Min</span>
+                <input id="searchMinRent" type="number" min="0" step="500" oninput="renderHomeListings()" placeholder="সর্বনিম্ন ভাড়া"
+                  class="w-full pl-12 pr-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white focus:outline-none text-sm" />
+              </div>
+
+              <div class="lg:col-span-2 relative">
+                <span class="text-xs font-extrabold text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">৳ Max</span>
+                <input id="searchMaxRent" type="number" min="0" step="500" oninput="renderHomeListings()" placeholder="সর্বোচ্চ ভাড়া"
+                  class="w-full pl-12 pr-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="font-bold text-slate-500 mr-1">ভাড়ার লিমিট:</span>
+                <button type="button" onclick="applyRentPreset('', 8000)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 font-semibold text-slate-700 transition-colors">৳৮,০০০ পর্যন্ত</button>
+                <button type="button" onclick="applyRentPreset(8000, 18000)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 font-semibold text-slate-700 transition-colors">৳৮,০০০ – ৳১৮,০০০</button>
+                <button type="button" onclick="applyRentPreset(18000, 35000)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 font-semibold text-slate-700 transition-colors">৳১৮,০০০ – ৳৩৫,০০০</button>
+                <button type="button" onclick="applyRentPreset(35000, '')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 font-semibold text-slate-700 transition-colors">৳৩৫,০০০+</button>
+              </div>
+
+              <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <button type="button" onclick="renderHomeListings()" class="flex-1 sm:flex-initial py-2 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-1.5">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                  <span>খুঁজুন</span>
+                </button>
+                <button type="button" onclick="resetFilters()" title="Reset Filters" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center gap-1">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>রিসেট</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>ক্যাটাগরি অনুযায়ী দেখুন</span>
+              <span class="text-xs font-normal text-slate-500">(Categories)</span>
+            </h3>
+            <button id="clearCategoryBtn" onclick="handleCategorySelect('ALL')" class="hidden text-xs font-semibold text-brand-700 hover:underline">
+              সব ক্যাটাগরি দেখান
+            </button>
+          </div>
+          <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Featured Properties</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Browse the best available listings • সেরা ও অগ্রাধিকারপ্রাপ্ত বাসাগুলো দেখুন</p>
+            </div>
+            <button id="toggleSeeAllBtn" onclick="toggleSeeAllFeatured()" class="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3.5 py-1.5 rounded-xl transition-colors">
+              <span id="seeAllLabel">See All</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Recently Published Properties</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Check out the latest property listings • সাম্প্রতিক যুক্ত হওয়া নতুন বিজ্ঞাপন</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-xl">
+              <i data-lucide="filter" class="w-3.5 h-3.5 text-brand-600"></i>
+              <select id="statusFilterSelect" onchange="renderHomeListings()" class="bg-transparent focus:outline-none cursor-pointer">
+                <option value="ALL">All Status</option>
+                <option value="Available">Available (খালি আছে)</option>
+                <option value="Rented">Rented (ভাড়া হয়ে গেছে)</option>
+              </select>
+            </div>
+          </div>
+          <div id="recentGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 space-y-3">
+              <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-brand-600"></i>
+                <span>Quick Categories</span>
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="handleCategorySelect('Family')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-sm font-semibold transition-colors">Family</button>
+                <button onclick="handleCategorySelect('Bachelor')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-sm font-semibold transition-colors">Bachelor</button>
+                <button onclick="handleCategorySelect('Office')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-sm font-semibold transition-colors">Office</button>
+                <button onclick="handleCategorySelect('Sublet')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-sm font-semibold transition-colors">Sublet</button>
+                <button onclick="handleCategorySelect('Hostel')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-sm font-semibold transition-colors">Hostel</button>
+                <button onclick="handleCategorySelect('Shop')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-sm font-semibold transition-colors">Shop</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+                <span>Most Popular Places</span>
+              </h4>
+              <div id="popularPlacesContainer" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: POST PROPERTY ==================== -->
+      <section id="view-post" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">নতুন বাসা বা প্রোপার্টি পোস্ট করুন</h2>
+            <p class="text-sm text-slate-500">যেকোনো সাইজের ছবি দিলে তা অটোমেটিক ফ্রেম অনুযায়ী ক্রপ হয়ে সুন্দরভাবে সেট হবে।</p>
+          </div>
+          <div class="flex items-center gap-2 bg-brand-50 border border-brand-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-brand-800">
+            <i data-lucide="gift" class="w-4 h-4 text-brand-600"></i>
+            <span id="postFormFreeBadge">10 Free Post Available</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-brand-700 to-brand-600 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-6 h-6 text-amber-300"></i>
+            </div>
+            <div>
+              <p class="font-bold text-base"><span id="bannerFreeCountText">10</span> Free Post — Publish your next property for Free</p>
+              <p class="text-xs text-brand-100">ফ্রি পোস্ট শেষ হলে প্রতি পোস্টে মাত্র ১৫ ক্রেডিট প্রয়োজন হবে (বর্তমান ব্যালেন্স: <strong id="postFormBalanceText">50</strong> Credits)।</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="postPropertyForm" onsubmit="handlePublishProperty(event)" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-7 shadow-xs space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">প্রোপার্টির শিরোনাম (Property Title) *</label>
+              <input id="propTitle" type="text" required placeholder="যেমন: মিরপুর-১০ এ ২ বেডরুমের সুন্দর ফ্যামিলি ফ্ল্যাট"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">প্রোপার্টির ছবি (Auto-Crop Enabled)</label>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/70">
+                <div class="flex-1">
+                  <input id="propPhotoInput" type="file" accept="image/*" onchange="handlePropertyPhotoChange(event)"
+                    class="block w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-600 file:text-white hover:file:bg-brand-700 cursor-pointer" />
+                  <p class="text-[11px] text-slate-500 mt-1">ছবি সিলেক্ট করলেই অটোমেটিক ল্যান্ডস্কেপ ফ্রেমে সেন্টার-ক্রপ (800×450) হয়ে যাবে।</p>
+                </div>
+                <div id="propPhotoPreviewWrap" class="hidden relative w-32 h-20 rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-white">
+                  <img id="propPhotoPreviewImg" src="" alt="Auto-cropped Preview" class="w-full h-full object-cover object-center" />
+                  <button type="button" onclick="clearPropertyPhoto()" title="ছবি বাদ দিন" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center">×</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">ক্যাটাগরি (Category) *</label>
+              <select id="propCategory" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm bg-white font-medium">
+                <option value="Family">Family (ফ্যামিলি)</option>
+                <option value="Bachelor">Bachelor (ব্যাচেলর)</option>
+                <option value="Office">Office (অফিস)</option>
+                <option value="Sublet">Sublet (সাবলেট)</option>
+                <option value="Hostel">Hostel (হোস্টেল)</option>
+                <option value="Shop">Shop (দোকান/শপ)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">এলাকা / জোন (Area) *</label>
+              <input id="propArea" type="text" required list="areaSuggestions" placeholder="যেমন: Mirpur, Dhanmondi, Uttara"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+              <datalist id="areaSuggestions">
+                <option value="Mirpur"></option>
+                <option value="Uttara"></option>
+                <option value="Dhanmondi"></option>
+                <option value="Mohammadpur"></option>
+                <option value="Banani"></option>
+                <option value="Badda"></option>
+              </datalist>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">বিস্তারিত ঠিকানা (Full Address) *</label>
+              <input id="propAddress" type="text" required placeholder="রোড, বাড়ি নং, ফ্লোর ও কাছাকাছি ল্যান্ডমার্ক"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">মাসিক ভাড়া (Monthly Rent in ৳) *</label>
+              <input id="propRent" type="number" min="500" required placeholder="যেমন: 15000"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">অগ্রিম / অ্যাডভান্স (Advance)</label>
+              <input id="propAdvance" type="text" placeholder="যেমন: ২ মাসের ভাড়া বা ৳20,000"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">রুম / বেড / সাইজ বিবরণ *</label>
+              <input id="propSpecs" type="text" required placeholder="যেমন: 2 Beds, 2 Baths, Balcony, 4th Floor"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">মালিক / যোগাযোগকারীর নাম *</label>
+              <input id="propOwnerName" type="text" required placeholder="যেমন: করিম আহমেদ"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">ফোন নম্বর (Phone No) *</label>
+              <input id="propPhone" type="tel" required placeholder="017XXXXXXXX"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">প্রিভিউ থিম / রুম স্টাইল</label>
+              <select id="propTheme" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm bg-white font-medium">
+                <option value="apartment">Modern Apartment (মডার্ন অ্যাপার্টমেন্ট)</option>
+                <option value="room">Cozy Room / Bachelor (ব্যাচেলর / সাবলেট রুম)</option>
+                <option value="office">Commercial Office Space (অফিস স্পেস)</option>
+                <option value="shop">Retail Shop Front (দোকান / শপ)</option>
+                <option value="hostel">Student Hostel (হোস্টেল)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">অতিরিক্ত বিবরণ ও সুবিধা (Description & Facilities)</label>
+              <textarea id="propDesc" rows="3" placeholder="গ্যাস, পানি, বিদ্যুৎ, লিফট, গ্যারেজ, সিকিউরিটি বা অন্যান্য শর্তাবলি লিখুন..."
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm"></textarea>
+            </div>
+
+            <div class="sm:col-span-2 flex items-center gap-2.5 bg-amber-50/70 border border-amber-200/80 p-3.5 rounded-xl">
+              <input id="propFeatured" type="checkbox" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500" />
+              <label for="propFeatured" class="text-xs sm:text-sm font-medium text-amber-950 cursor-pointer">
+                <strong>Featured Property</strong> হিসেবে দেখান (বেশি ভিজিটর ও দ্রুত ভাড়া হওয়ার সম্ভাবনা বাড়ায়)
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+            <button type="button" onclick="switchTab('home')" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors">
+              বাতিল করুন
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition-all flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Publish Property</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== VIEW 3: NOTIFICATIONS ==================== -->
+      <section id="view-notifications" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bell" class="w-6 h-6 text-brand-600"></i>
+              <span>Notifications (নোটিফিকেশন)</span>
+            </h2>
+            <p class="text-sm text-slate-500">আপনার অ্যাকাউন্ট, ক্রেডিট, লিস্টিং সংক্রান্ত সকল আপডেট এখানে দেখানো হয়।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="markAllNotificationsRead()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold border border-brand-200">
+              সবগুলো পঠিত মার্ক করুন
+            </button>
+            <button onclick="clearNotifications()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div id="notificationsListContainer" class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-3"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: PROFILE DASHBOARD ==================== -->
+      <section id="view-profile" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div class="flex items-center gap-3.5">
+              <button onclick="switchTab('home')" title="Back to Home" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white font-extrabold text-xl flex items-center justify-center shadow-md">
+                <span id="profileAvatarInitial">U</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="profileNameText" class="text-xl font-extrabold text-slate-900">Member</h2>
+                  <span id="profileStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-100 text-brand-800">Active Member</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-500 mt-1">
+                  <span class="inline-flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-600"></i>
+                    <span id="profilePhoneText">017XXXXXXXX</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>Joined Date: <strong id="profileJoinedText" class="text-slate-700">-</strong></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="handleLogout()" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm transition-colors">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span>Log out</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-7 rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400">CURRENT BALANCE</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="profileBalanceText" class="text-2xl sm:text-3xl font-extrabold text-amber-300">50</span>
+                  <span class="text-sm font-semibold text-slate-300">Credits</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">মালিকের ফোন নম্বর আনলক ও প্রোপার্টি বুস্ট করতে ক্রেডিট ব্যবহৃত হয়</p>
+              </div>
+              <button onclick="openBuyCreditModal()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-md transition-all flex items-center gap-1.5 shrink-0">
+                <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                <span>Buy Credit</span>
+              </button>
+            </div>
+
+            <div class="md:col-span-5 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Profile & Listing Edits</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="profileEditsCount">8</span> <span class="text-sm font-semibold text-slate-600">edits</span></p>
+                <p class="text-xs text-slate-500 mt-0.5">নাম বা তথ্য আপডেট করলে ১টি edit ব্যবহৃত হয়</p>
+              </div>
+              <button onclick="openEditProfileModal()" class="p-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition-colors" title="Edit Profile">
+                <i data-lucide="pencil" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-r from-brand-50 via-emerald-50 to-teal-50 border border-brand-200/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <i data-lucide="badge-check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-base">
+                  <span id="profileFreePostsCount">10</span> Free Post
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600">Publish your next property for Free</p>
+              </div>
+            </div>
+            <button onclick="switchTab('post')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition-colors shrink-0">
+              <span>Post Now</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-4 shadow-xs space-y-1.5 h-fit">
+            <button onclick="selectProfileSection('orders')" id="psec-orders" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-brand-50 text-brand-900 border border-brand-200/70">
+              <div class="flex items-center gap-3">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-600"></i>
+                <div>
+                  <div class="font-bold text-sm">My Orders</div>
+                  <div class="text-xs text-slate-500">Track and view your orders</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button onclick="selectProfileSection('properties')" id="psec-properties" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="building-2" class="w-5 h-5 text-slate-500"></i>
+                <div>
+                  <div class="font-bold text-sm">My Properties</div>
+                  <div class="text-xs text-slate-500">View and manage your listings</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button onclick="selectProfileSection('saved')" id="psec-saved" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="bookmark" class="w-5 h-5 text-slate-500"></i>
+                <div>
+                  <div class="font-bold text-sm">Saved Listings</div>
+                  <div class="text-xs text-slate-500">Properties you have bookmarked</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button onclick="selectProfileSection('unlocked')" id="psec-unlocked" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="key-round" class="w-5 h-5 text-slate-500"></i>
+                <div>
+                  <div class="font-bold text-sm">Unlocked Listings</div>
+                  <div class="text-xs text-slate-500">Owner contacts you have unlocked</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button onclick="selectProfileSection('recent')" id="psec-recent" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="eye" class="w-5 h-5 text-slate-500"></i>
+                <div>
+                  <div class="font-bold text-sm">Recently Viewed</div>
+                  <div class="text-xs text-slate-500">History of properties you explored</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <div class="pt-3 pb-1 px-3">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">BILLING & INVOICES</p>
+            </div>
+
+            <button onclick="selectProfileSection('invoices')" id="psec-invoices" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="file-text" class="w-5 h-5 text-slate-500"></i>
+                <div>
+                  <div class="font-bold text-sm">My Invoices</div>
+                  <div class="text-xs text-slate-500">View purchase receipts & status</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+          </div>
+
+          <div id="profileDetailPanel" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs min-h-[340px]"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-1.5 flex items-center justify-around shadow-lg">
+    <button id="nav-home-mobile" onclick="switchTab('home')" class="flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-brand-700 font-bold text-[11px]">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span>Home</span>
+    </button>
+    <button id="nav-post-mobile" onclick="switchTab('post')" class="flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
+      <i data-lucide="plus-circle" class="w-5 h-5"></i>
+      <span>Post</span>
+    </button>
+    <button id="nav-notifications-mobile" onclick="switchTab('notifications')" class="relative flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
+      <i data-lucide="bell" class="w-5 h-5"></i>
+      <span>Alerts</span>
+      <span id="mobileNotifBadge" class="hidden absolute top-0.5 right-2 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold">0</span>
+    </button>
+    <button id="nav-profile-mobile" onclick="switchTab('profile')" class="flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span>Profile</span>
+    </button>
+  </div>
+
+  <!-- ==================== MODAL 1: PROPERTY DETAIL & UNLOCK CONTACT ==================== -->
+  <div id="propertyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="propertyModalCard" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-pop my-auto"></div>
+  </div>
+
+  <!-- ==================== MODAL 2: BUY CREDIT & INVOICE GENERATOR ==================== -->
+  <div id="buyCreditModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop my-auto relative">
+      <button onclick="closeBuyCreditModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 absolute top-4 right-4">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+        <i data-lucide="coins" class="w-5 h-5 text-amber-500"></i>
+        <span>Buy Credits (+ Buy Credit)</span>
+      </h3>
+      <p class="text-xs text-slate-500 mt-1">ক্রেডিট দিয়ে বাড়ির মালিকের সরাসরি নম্বর আনলক করুন বা বিজ্ঞাপন বুস্ট করুন।</p>
+
+      <form onsubmit="handlePurchaseCredits(event)" class="mt-4 space-y-4">
+        <div class="grid grid-cols-3 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="creditPack" value="50|100" class="peer sr-only" checked />
+            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/60 text-center transition-all">
+              <div class="font-extrabold text-base text-slate-900">50 Cr</div>
+              <div class="text-xs font-bold text-brand-700 mt-0.5">৳১০০</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="creditPack" value="150|250" class="peer sr-only" />
+            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/60 text-center transition-all">
+              <div class="font-extrabold text-base text-slate-900">150 Cr</div>
+              <div class="text-xs font-bold text-brand-700 mt-0.5">৳২৫০</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="creditPack" value="400|600" class="peer sr-only" />
+            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/60 text-center transition-all">
+              <div class="font-extrabold text-base text-slate-900">400 Cr</div>
+              <div class="text-xs font-bold text-brand-700 mt-0.5">৳৬০০</div>
+            </div>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">পেমেন্ট মাধ্যম (Payment Method)</label>
+          <select id="paymentMethodSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white">
+            <option value="bKash">bKash (বিকাশ)</option>
+            <option value="Nagad">Nagad (নগদ)</option>
+            <option value="Rocket">Rocket (রকেট)</option>
+            <option value="Visa / Mastercard">Visa / Mastercard</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md">
+          Confirm & Generate Invoice
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: EDIT PROFILE ==================== -->
+  <div id="editProfileModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop relative">
+      <button onclick="closeEditProfileModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 absolute top-4 right-4">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-4">প্রোফাইল তথ্য সম্পাদনা</h3>
+      <form onsubmit="handleSaveProfileEdit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Full Name</label>
+          <input id="editNameInput" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Phone No</label>
+          <input id="editPhoneInput" type="tel" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm">
+          Save Changes (Uses 1 Edit)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'tolet_basha_khujun_state_v6';
+    const UNLOCK_COST_CREDITS = 10;
+    const POST_COST_CREDITS = 15;
+
+    const CATEGORIES = [
+      { id: 'Family', label: 'Family', bn: 'ফ্যামিলি', icon: 'users' },
+      { id: 'Bachelor', label: 'Bachelor', bn: 'ব্যাচেলর', icon: 'user' },
+      { id: 'Office', label: 'Office', bn: 'অফিস', icon: 'briefcase' },
+      { id: 'Sublet', label: 'Sublet', bn: 'সাবলেট', icon: 'door-open' },
+      { id: 'Hostel', label: 'Hostel', bn: 'হোস্টেল', icon: 'building' },
+      { id: 'Shop', label: 'Shop', bn: 'শপ/দোকান', icon: 'store' },
+    ];
+
+    const POPULAR_PLACES = ['Mirpur', 'Uttara', 'Dhanmondi', 'Mohammadpur', 'Banani', 'Badda'];
+
+    const INITIAL_PROPERTIES = [
+      {
+        id: 'prop-101',
+        title: 'মিরপুর-১০ মেট্রো স্টেশনের কাছে ২ বেডরুমের ফ্যামিলি ফ্ল্যাট',
+        category: 'Family',
+        area: 'Mirpur',
+        address: 'রোড-৭, ব্লক-সি, মিরপুর-১০, ঢাকা-১২১৬',
+        rent: 18500,
+        advance: '২ মাসের ভাড়া',
+        specs: '2 Beds • 2 Baths • Lift & Generator',
+        ownerName: 'মো. আরিফুর রহমান',
+        ownerPhone: '01715-882211',
+        description: 'প্রচুর আলো-বাতাসযুক্ত দক্ষিণমুখী ফ্ল্যাট। তিতাস গ্যাস, ২৪ ঘণ্টা পানি ও সিকিউরিটি গার্ড রয়েছে। ছোট ফ্যামিলির জন্য আদর্শ।',
+        photo: '',
+        theme: 'apartment',
+        featured: true,
+        status: 'Available',
+        createdAt: '2026-11-24',
+        isMine: false
+      },
+      {
+        id: 'prop-102',
+        title: 'উত্তরা সেক্টর-৭ এ সিঙ্গেল/শেয়ার ব্যাচেলর রুম',
+        category: 'Bachelor',
+        area: 'Uttara',
+        address: 'সেক্টর-৭, রোড-১২, উত্তরা, ঢাকা-১২৩০',
+        rent: 6500,
+        advance: '৳১০,০০০',
+        specs: '1 Furnished Room • Attached Bath • Wi-Fi',
+        ownerName: 'তানভীর হাসান',
+        ownerPhone: '01819-445566',
+        description: 'চাকরিজীবী ও বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য শান্ত পরিবেশ। মিল সিস্টেম খাবার ও হাই-স্পিড ইন্টারনেট সুবিধা আছে।',
+        photo: '',
+        theme: 'room',
+        featured: true,
+        status: 'Available',
+        createdAt: '2026-11-25',
+        isMine: false
+      },
+      {
+        id: 'prop-103',
+        title: 'ধানমন্ডি ২৭ মেইন রোড সংলগ্ন আধুনিক অফিস স্পেস',
+        category: 'Office',
+        area: 'Dhanmondi',
+        address: 'সাতমসজিদ রোড / রোড-২৭, ধানমন্ডি, ঢাকা',
+        rent: 42000,
+        advance: '৩ মাসের ভাড়া',
+        specs: '1,450 Sq Ft • 2 Washrooms • Parking',
+        ownerName: 'সাজ্জাদ মাহমুদ',
+        ownerPhone: '01911-773399',
+        description: 'আইটি ফার্ম, এজেন্সি বা কর্পোরেট অফিসের জন্য একদম উপযোগী। টাইলস করা ফ্লোর, লিফট এবং পর্যাপ্ত আলো রয়েছে।',
+        photo: '',
+        theme: 'office',
+        featured: true,
+        status: 'Available',
+        createdAt: '2026-11-23',
+        isMine: false
+      },
+      {
+        id: 'prop-104',
+        title: 'মোহাম্মদপুর তাজমহল রোডে সুন্দর সাবলেট রুম',
+        category: 'Sublet',
+        area: 'Mohammadpur',
+        address: 'তাজমহল রোড, ব্লক-সি, মোহাম্মদপুর, ঢাকা',
+        rent: 7500,
+        advance: '১ মাসের ভাড়া',
+        specs: '1 Large Room • Separate Balcony • Kitchen Access',
+        ownerName: 'নুসরাত জাহান',
+        ownerPhone: '01670-991122',
+        description: 'শিক্ষার্থী বা কর্মজীবী মহিলার জন্য নিরাপদ ফ্যামিলি পরিবেশে সাবলেট। বিদ্যুৎ ও গ্যাস বিল আলাদা।',
+        photo: '',
+        theme: 'room',
+        featured: false,
+        status: 'Available',
+        createdAt: '2026-11-26',
+        isMine: false
+      },
+      {
+        id: 'prop-105',
+        title: 'বনানী কামাল আতাতুর্ক এভিনিউয়ের পাশে শোরুম / শপ',
+        category: 'Shop',
+        area: 'Banani',
+        address: 'ব্লক-ই, বনানী, ঢাকা-১২১৩',
+        rent: 35000,
+        advance: 'আলোচনা সাপেক্ষে',
+        specs: '650 Sq Ft • Ground Floor • Glass Front',
+        ownerName: 'কামরুল ইসলাম',
+        ownerPhone: '01780-556677',
+        description: 'বুটিক, কসমেটিকস, ক্যাফে বা রিটেইল শপের জন্য দারুণ লোকেশন। সার্বক্ষণিক ফুটফল রয়েছে।',
+        photo: '',
+        theme: 'shop',
+        featured: true,
+        status: 'Available',
+        createdAt: '2026-11-22',
+        isMine: false
+      },
+      {
+        id: 'prop-106',
+        title: 'বাড্ডা লিংক রোডে স্টুডেন্ট ও জব হোস্টেল',
+        category: 'Hostel',
+        area: 'Badda',
+        address: 'মধ্য বাড্ডা লিংক রোড, ঢাকা-১২১২',
+        rent: 5500,
+        advance: '৳৫,০০০',
+        specs: '3 Meals/Day • Study Desk • Locker',
+        ownerName: 'মাহবুব আলম',
+        ownerPhone: '01552-334411',
+        description: 'পরিচ্ছন্ন পরিবেশ, ফিল্টার পানি ও লন্ড্রি সুবিধা সহ মাসিক প্যাকেজে থাকা-খাওয়ার সুব্যবস্থা।',
+        photo: '',
+        theme: 'hostel',
+        featured: false,
+        status: 'Rented',
+        createdAt: '2026-11-20',
+        isMine: false
+      }
+    ];
+
+    function getDefaultState() {
+      return {
+        isLoggedIn: false,
+        registeredUsers: [],
+        user: {
+          name: '',
+          phone: '',
+          displayPhone: '',
+          passwordHash: '',
+          joinedDate: '',
+          balance: 50,
+          editsRemaining: 8,
+          freePostsRemaining: 10,
+          referralUsed: ''
+        },
+        properties: INITIAL_PROPERTIES,
+        savedIds: [],
+        unlockedIds: [],
+        recentlyViewedIds: [],
+        orders: [],
+        invoices: [],
+        notifications: [],
+        ui: {
+          activeTab: 'home',
+          activeProfileSection: 'orders',
+          selectedCategory: 'ALL',
+          seeAllFeatured: false
+        }
+      };
+    }
+
+    let state = loadState();
+    let uploadedPropertyPhotoDataUrl = '';
+
+    function normalizePhone(rawPhone) {
+      return String(rawPhone || '').replace(/[^\d]/g, '');
+    }
+
+    async function hashPassword(password) {
+      const text = String(password || '');
+      if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      // Fallback hash if crypto.subtle is unavailable
+      let h = 0;
+      for (let i = 0; i < text.length; i++) {
+        h = ((h << 5) - h) + text.charCodeAt(i);
+        h |= 0;
+      }
+      return 'fb_' + String(h);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          registeredUsers: Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [],
+          user: { ...def.user, ...(parsed.user || {}) },
+          ui: { ...def.ui, ...(parsed.ui || {}) }
+        };
+      } catch (err) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Save error:', err);
+      }
+    }
+
+    function applyAuthGate() {
+      const hasValidSession =
+        state.isLoggedIn &&
+        state.user &&
+        normalizePhone(state.user.phone).length >= 10 &&
+        Boolean(state.user.passwordHash);
+
+      if (hasValidSession) {
+        document.body.classList.remove('auth-locked');
+        renderHeaderAuth();
+        renderNotificationsBadgeAndList();
+        renderCategories();
+        renderHomeListings();
+        syncPostFormCounters();
+        if (state.ui.activeTab === 'profile') renderProfileDashboard();
+      } else {
+        state.isLoggedIn = false;
+        document.body.classList.add('auth-locked');
+        closePropertyModal();
+        closeBuyCreditModal();
+        closeEditProfileModal();
+        switchAuthMode('login');
+      }
+      lucide.createIcons();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-slate-900 text-white border-l-4 border-brand-400',
+        warning: 'bg-amber-950 text-amber-50 border-l-4 border-amber-400',
+        error: 'bg-rose-950 text-rose-50 border-l-4 border-rose-400',
+        info: 'bg-slate-800 text-white border-l-4 border-sky-400'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 animate-pop ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 3600);
+    }
+
+    function addNotification(title, message) {
+      state.notifications.unshift({
+        id: 'notif-' + Date.now(),
+        title,
+        message,
+        time: 'এইমাত্র',
+        read: false
+      });
+      saveState();
+      renderNotificationsBadgeAndList();
+    }
+
+    function renderNotificationsBadgeAndList() {
+      const unreadCount = state.notifications.filter(n => !n.read).length;
+      const dBadge = document.getElementById('desktopNotifBadge');
+      const mBadge = document.getElementById('mobileNotifBadge');
+      const hDot = document.getElementById('headerNotifDot');
+
+      if (dBadge) dBadge.textContent = unreadCount;
+      if (mBadge) {
+        mBadge.textContent = unreadCount;
+        mBadge.classList.toggle('hidden', unreadCount === 0);
+      }
+      if (hDot) hDot.classList.toggle('hidden', unreadCount === 0);
+
+      const container = document.getElementById('notificationsListContainer');
+      if (!container) return;
+
+      if (state.notifications.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm font-semibold text-slate-500">কোনো নোটিফিকেশন নেই।</div>`;
+        return;
+      }
+
+      container.innerHTML = state.notifications.map(n => `
+        <div onclick="markSingleNotifRead('${n.id}')" class="p-4 rounded-xl border cursor-pointer transition-all flex items-start justify-between gap-3 ${
+          n.read ? 'bg-slate-50/50 border-slate-200/70 opacity-80' : 'bg-brand-50/50 border-brand-200'
+        }">
+          <div>
+            <div class="flex items-center gap-2">
+              ${!n.read ? `<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>` : ''}
+              <h4 class="font-bold text-sm text-slate-900">${escapeHtml(n.title)}</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(n.message)}</p>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-400 shrink-0">${escapeHtml(n.time)}</span>
+        </div>
+      `).join('');
+    }
+
+    function markSingleNotifRead(id) {
+      const item = state.notifications.find(n => n.id === id);
+      if (item) {
+        item.read = true;
+        saveState();
+        renderNotificationsBadgeAndList();
+      }
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => (n.read = true));
+      saveState();
+      renderNotificationsBadgeAndList();
+      showToast('সব নোটিফিকেশন পঠিত হিসেবে মার্ক করা হয়েছে', 'info');
+    }
+
+    function clearNotifications() {
+      state.notifications = [];
+      saveState();
+      renderNotificationsBadgeAndList();
+      showToast('নোটিফিকেশন তালিকা পরিষ্কার করা হয়েছে', 'info');
+    }
+
+    // ==================== REGISTRATION & LOGIN (NO SMS COST) ====================
+    function switchAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+
+      document.getElementById('authTabLogin').className = isLogin
+        ? 'py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-xs transition-all'
+        : 'py-2 rounded-lg text-sm font-bold text-slate-600 transition-all';
+      document.getElementById('authTabRegister').className = !isLogin
+        ? 'py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-xs transition-all'
+        : 'py-2 rounded-lg text-sm font-bold text-slate-600 transition-all';
+    }
+
+    function toggleReferralInput() {
+      const checked = document.getElementById('hasReferralCheck').checked;
+      const input = document.getElementById('referralCodeInput');
+      input.disabled = !checked;
+      if (checked) input.focus();
+      else input.value = '';
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('regFullName').value.trim();
+      const rawPhone = document.getElementById('regPhone').value.trim();
+      const phone = normalizePhone(rawPhone);
+      const password = document.getElementById('regPassword').value;
+      const hasRef = document.getElementById('hasReferralCheck').checked;
+      const refCode = document.getElementById('referralCodeInput').value.trim();
+
+      if (fullName.length < 2) {
+        showToast('আপনার পূর্ণ নাম লিখুন', 'warning');
+        return;
+      }
+
+      if (phone.length < 10) {
+        showToast('সঠিক মোবাইল নম্বর লিখুন', 'warning');
+        return;
+      }
+
+      if (password.length < 4) {
+        showToast('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে', 'warning');
+        return;
+      }
+
+      const alreadyExists = state.registeredUsers.some(u => normalizePhone(u.phone) === phone);
+      if (alreadyExists) {
+        showToast('এই ফোন নম্বর দিয়ে আগে থেকেই রেজিস্ট্রেশন করা আছে। সরাসরি Log In করুন।', 'warning');
+        document.getElementById('loginPhone').value = rawPhone;
+        document.getElementById('loginPassword').value = '';
+        switchAuthMode('login');
+        return;
+      }
+
+      const passwordHash = await hashPassword(password);
+      const bonus = hasRef && refCode ? 20 : 0;
+
+      const newAccount = {
+        name: fullName,
+        phone,
+        displayPhone: rawPhone,
+        passwordHash,
+        joinedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        balance: 50 + bonus,
+        freePostsRemaining: 10,
+        editsRemaining: 8,
+        referralUsed: refCode
+      };
+
+      state.registeredUsers.push(newAccount);
+      state.isLoggedIn = false;
+      addNotification('রেজিস্ট্রেশন সম্পন্ন হয়েছে', `${fullName}, আপনার অ্যাকাউন্ট তৈরি হয়েছে। এখন ফোন নম্বর ও পাসওয়ার্ড দিয়ে Log In করুন।`);
+      saveState();
+
+      document.getElementById('registerForm').reset();
+      document.getElementById('referralCodeInput').disabled = true;
+      document.getElementById('loginPhone').value = rawPhone;
+      document.getElementById('loginPassword').value = '';
+
+      switchAuthMode('login');
+      applyAuthGate();
+      showToast('রেজিস্ট্রেশন সফল! এখন পাসওয়ার্ড দিয়ে Log In করুন।', 'success');
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const rawPhone = document.getElementById('loginPhone').value.trim();
+      const inputPhone = normalizePhone(rawPhone);
+      const inputPassword = document.getElementById('loginPassword').value;
+
+      if (!inputPhone || !inputPassword) {
+        showToast('ফোন নম্বর ও পাসওয়ার্ড দিন', 'warning');
+        return;
+      }
+
+      const matchedUser = state.registeredUsers.find(u => normalizePhone(u.phone) === inputPhone);
+      if (!matchedUser) {
+        showToast('এই নম্বরে কোনো রেজিস্টার্ড অ্যাকাউন্ট নেই! আগে Register করুন।', 'error');
+        return;
+      }
+
+      const inputHash = await hashPassword(inputPassword);
+      if (matchedUser.passwordHash !== inputHash) {
+        showToast('পাসওয়ার্ড ভুল হয়েছে! সঠিক পাসওয়ার্ড দিন।', 'error');
+        return;
+      }
+
+      state.isLoggedIn = true;
+      state.user = { ...matchedUser };
+      state.ui.activeTab = 'home';
+      saveState();
+      applyAuthGate();
+      switchTab('home');
+      showToast(`স্বাগতম ${matchedUser.name}!`, 'success');
+    }
+
+    function handleForgotPassword() {
+      const rawPhone = document.getElementById('loginPhone').value.trim();
+      const phone = normalizePhone(rawPhone);
+      if (!phone) {
+        showToast('আগে আপনার রেজিস্টার্ড Phone No লিখুন', 'warning');
+        return;
+      }
+      const matchedUser = state.registeredUsers.find(u => normalizePhone(u.phone) === phone);
+      if (!matchedUser) {
+        showToast('এই নম্বরে কোনো রেজিস্টার্ড অ্যাকাউন্ট পাওয়া যায়নি', 'error');
+        return;
+      }
+      showToast('নতুন অ্যাকাউন্ট খুলতে Register ট্যাব ব্যবহার করুন অথবা সাপোর্টে যোগাযোগ করুন।', 'info');
+    }
+
+    function handleLogout() {
+      if (state.isLoggedIn && state.user && state.user.phone) {
+        const idx = state.registeredUsers.findIndex(u => normalizePhone(u.phone) === normalizePhone(state.user.phone));
+        if (idx !== -1) {
+          state.registeredUsers[idx] = { ...state.user };
+        }
+      }
+      state.isLoggedIn = false;
+      saveState();
+      applyAuthGate();
+      showToast('আপনি Log out করেছেন।', 'info');
+    }
+
+    // ==================== SEARCH, RENT LIMIT & LISTINGS ====================
+    function getThemeBanner(theme, category) {
+      const themes = {
+        apartment: 'from-emerald-600 via-teal-600 to-cyan-700',
+        room: 'from-sky-600 via-blue-600 to-indigo-700',
+        office: 'from-slate-700 via-slate-800 to-zinc-900',
+        shop: 'from-amber-600 via-orange-600 to-red-600',
+        hostel: 'from-purple-600 via-violet-600 to-indigo-700'
+      };
+      const catMap = {
+        Family: themes.apartment,
+        Bachelor: themes.room,
+        Sublet: themes.room,
+        Office: themes.office,
+        Shop: themes.shop,
+        Hostel: themes.hostel
+      };
+      return themes[theme] || catMap[category] || themes.apartment;
+    }
+
+    function formatBDT(amount) {
+      return '৳' + (Number(amount) || 0).toLocaleString('en-IN');
+    }
+
+    function switchTab(tabName) {
+      if (!state.isLoggedIn) {
+        applyAuthGate();
+        return;
+      }
+
+      state.ui.activeTab = tabName;
+      saveState();
+
+      ['home', 'post', 'notifications', 'profile'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        if (viewEl) viewEl.classList.toggle('hidden', t !== tabName);
+
+        const dBtn = document.getElementById(`nav-${t}-desktop`);
+        if (dBtn) {
+          dBtn.className = t === tabName
+            ? 'nav-pill px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-brand-700 shadow-xs'
+            : 'nav-pill px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        }
+
+        const mBtn = document.getElementById(`nav-${t}-mobile`);
+        if (mBtn) {
+          mBtn.className = t === tabName
+            ? 'flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-brand-700 font-bold text-[11px] bg-brand-50/70'
+            : 'flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-slate-500 font-semibold text-[11px]';
+        }
+      });
+
+      if (tabName === 'home') renderHomeListings();
+      if (tabName === 'post') syncPostFormCounters();
+      if (tabName === 'notifications') renderNotificationsBadgeAndList();
+      if (tabName === 'profile') renderProfileDashboard();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderHeaderAuth() {
+      document.getElementById('headerCreditsText').textContent = `${state.user.balance} Cr`;
+      const container = document.getElementById('headerUserAction');
+      const firstChar = (state.user.name || 'U').trim().charAt(0).toUpperCase();
+      container.innerHTML = `
+        <button onclick="switchTab('profile')" class="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200/80 text-brand-900 text-xs sm:text-sm font-bold transition-colors">
+          <span class="w-6 h-6 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold">${firstChar}</span>
+          <span class="max-w-[90px] truncate hidden sm:inline">${escapeHtml(state.user.name)}</span>
+        </button>
+      `;
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      const selected = state.ui.selectedCategory;
+      document.getElementById('clearCategoryBtn').classList.toggle('hidden', selected === 'ALL');
+
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const isActive = selected === cat.id;
+        return `
+          <button onclick="handleCategorySelect('${cat.id}')"
+            class="group p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 ${
+              isActive
+                ? 'bg-brand-600 text-white border-brand-600 shadow-md shadow-brand-600/20'
+                : 'bg-white hover:bg-brand-50/40 text-slate-800 border-slate-200/80 hover:border-brand-300 shadow-2xs'
+            }">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${
+              isActive ? 'bg-white/20 text-white' : 'bg-brand-50 text-brand-700'
+            }">
+              <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate">${cat.label}</div>
+              <div class="text-[11px] truncate ${isActive ? 'text-brand-100' : 'text-slate-500'}">${cat.bn}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('popularPlacesContainer').innerHTML = POPULAR_PLACES.map(place => `
+        <button onclick="filterByPopularPlace('${place}')"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-900 border border-transparent hover:border-amber-200 text-xs sm:text-sm font-semibold text-slate-700 transition-colors">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-600"></i>
+          <span>${place}</span>
+        </button>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function handleCategorySelect(catId) {
+      state.ui.selectedCategory = catId;
+      document.getElementById('searchCategory').value = catId;
+      saveState();
+      renderCategories();
+      renderHomeListings();
+    }
+
+    function applyRentPreset(minVal, maxVal) {
+      document.getElementById('searchMinRent').value = minVal === '' ? '' : minVal;
+      document.getElementById('searchMaxRent').value = maxVal === '' ? '' : maxVal;
+      renderHomeListings();
+    }
+
+    function filterByPopularPlace(placeName) {
+      document.getElementById('searchKeyword').value = placeName;
+      renderHomeListings();
+      document.getElementById('featuredGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`"${placeName}" এলাকার লিস্টিং দেখানো হচ্ছে`, 'info');
+    }
+
+    function resetFilters() {
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('searchCategory').value = 'ALL';
+      document.getElementById('searchMinRent').value = '';
+      document.getElementById('searchMaxRent').value = '';
+      document.getElementById('statusFilterSelect').value = 'ALL';
+      state.ui.selectedCategory = 'ALL';
+      saveState();
+      renderCategories();
+      renderHomeListings();
+      showToast('সব ফিল্টার রিসেট করা হয়েছে', 'info');
+    }
+
+    function toggleSeeAllFeatured() {
+      state.ui.seeAllFeatured = !state.ui.seeAllFeatured;
+      saveState();
+      renderHomeListings();
+    }
+
+    function getFilteredProperties() {
+      const kw = (document.getElementById('searchKeyword')?.value || '').trim().toLowerCase();
+      const cat = state.ui.selectedCategory || 'ALL';
+      const minRaw = document.getElementById('searchMinRent')?.value;
+      const maxRaw = document.getElementById('searchMaxRent')?.value;
+      const minRent = minRaw !== '' && minRaw !== undefined ? Number(minRaw) : null;
+      const maxRent = maxRaw !== '' && maxRaw !== undefined ? Number(maxRaw) : null;
+      const statusFilter = document.getElementById('statusFilterSelect')?.value || 'ALL';
+
+      return state.properties.filter(p => {
+        if (cat !== 'ALL' && p.category !== cat) return false;
+        if (statusFilter !== 'ALL' && p.status !== statusFilter) return false;
+        if (minRent !== null && !Number.isNaN(minRent) && p.rent < minRent) return false;
+        if (maxRent !== null && !Number.isNaN(maxRent) && p.rent > maxRent) return false;
+        if (kw) {
+          const hay = `${p.title} ${p.area} ${p.address} ${p.category} ${p.specs}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderMediaHeader(prop, heightClass = 'h-36') {
+      const bannerGrad = getThemeBanner(prop.theme, prop.category);
+      const catObj = CATEGORIES.find(c => c.id === prop.category) || CATEGORIES[0];
+      const isAvailable = prop.status === 'Available';
+      const isSaved = state.savedIds.includes(prop.id);
+
+      const photoBg = prop.photo
+        ? `<img src="${prop.photo}" alt="${escapeHtml(prop.title)}" class="absolute inset-0 w-full h-full object-cover object-center" />
+           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/20"></div>`
+        : `<div class="absolute inset-0 bg-gradient-to-br ${bannerGrad}"></div>`;
+
+      return `
+        <div class="relative ${heightClass} p-4 flex flex-col justify-between text-white overflow-hidden">
+          ${photoBg}
+          <div class="relative z-10 flex items-start justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-xs text-xs font-bold flex items-center gap-1">
+                <i data-lucide="${catObj.icon}" class="w-3.5 h-3.5"></i>
+                <span>${prop.category} (${catObj.bn})</span>
+              </span>
+              ${prop.featured ? `<span class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow-xs">★ Featured</span>` : ''}
+            </div>
+
+            <button onclick="toggleSaveListing('${prop.id}', event)" title="Save / Bookmark"
+              class="p-2 rounded-xl bg-white/15 hover:bg-white/30 backdrop-blur-xs transition-colors ${isSaved ? 'text-amber-300' : 'text-white'}">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-amber-300' : ''}"></i>
+            </button>
+          </div>
+
+          <div class="relative z-10 flex items-end justify-between gap-2">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold bg-black/30 backdrop-blur-xs px-2.5 py-1 rounded-lg">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>${escapeHtml(prop.area)}</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
+              isAvailable ? 'bg-emerald-400 text-slate-950' : 'bg-rose-500 text-white'
+            }">
+              ${isAvailable ? 'Available (খালি)' : 'Rented (ভাড়া হয়েছে)'}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function createPropertyCardHTML(prop) {
+      const isUnlocked = state.unlockedIds.includes(prop.id);
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group">
+          <div>
+            ${renderMediaHeader(prop, 'h-36')}
+            <div class="p-4 space-y-2.5">
+              <h4 onclick="openPropertyDetail('${prop.id}')" class="font-bold text-base text-slate-900 group-hover:text-brand-700 cursor-pointer line-clamp-2 leading-snug">
+                ${escapeHtml(prop.title)}
+              </h4>
+
+              <p class="text-xs text-slate-500 flex items-center gap-1 truncate">
+                <i data-lucide="home" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span>${escapeHtml(prop.specs)}</span>
+              </p>
+
+              <div class="pt-1 flex items-baseline justify-between border-t border-slate-100">
+                <div>
+                  <span class="text-lg font-extrabold text-brand-700">${formatBDT(prop.rent)}</span>
+                  <span class="text-xs text-slate-500 font-medium">/মাস</span>
+                </div>
+                <span class="text-xs text-slate-500 font-medium">Advance: <strong class="text-slate-700">${escapeHtml(prop.advance || 'N/A')}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+            <button onclick="openPropertyDetail('${prop.id}')"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
+              <i data-lucide="${isUnlocked ? 'phone-call' : 'lock'}" class="w-4 h-4 ${isUnlocked ? 'text-emerald-400' : 'text-amber-300'}"></i>
+              <span>${isUnlocked ? prop.ownerPhone : 'Details & Unlock'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeListings() {
+      const filtered = getFilteredProperties();
+      const featuredAll = filtered.filter(p => p.featured);
+      const featuredShown = state.ui.seeAllFeatured ? featuredAll : featuredAll.slice(0, 3);
+
+      document.getElementById('seeAllLabel').textContent = state.ui.seeAllFeatured
+        ? 'Show Less'
+        : `See All (${featuredAll.length})`;
+
+      const featuredGrid = document.getElementById('featuredGrid');
+      featuredGrid.innerHTML = featuredShown.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+             <p class="font-bold text-slate-700">কোনো Featured প্রোপার্টি পাওয়া যায়নি</p>
+           </div>`
+        : featuredShown.map(createPropertyCardHTML).join('');
+
+      const recentGrid = document.getElementById('recentGrid');
+      const recentSorted = [...filtered].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      recentGrid.innerHTML = recentSorted.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
+             <p class="font-bold text-slate-700">আপনার এলাকা, ক্যাটাগরি বা ভাড়ার লিমিট অনুযায়ী কোনো বাসা পাওয়া যায়নি</p>
+             <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">ফিল্টার রিসেট করুন</button>
+           </div>`
+        : recentSorted.map(createPropertyCardHTML).join('');
+
+      lucide.createIcons();
+    }
+
+    // ==================== AUTO-CROP PHOTO HELPER ====================
+    function autoCropImageToDataUrl(imgElement, targetW = 800, targetH = 450) {
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+
+      const srcW = imgElement.naturalWidth || imgElement.width;
+      const srcH = imgElement.naturalHeight || imgElement.height;
+      const srcRatio = srcW / srcH;
+      const targetRatio = targetW / targetH;
+
+      let cropW = srcW;
+      let cropH = srcH;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (srcRatio > targetRatio) {
+        cropW = srcH * targetRatio;
+        offsetX = (srcW - cropW) / 2;
+      } else if (srcRatio < targetRatio) {
+        cropH = srcW / targetRatio;
+        offsetY = (srcH - cropH) / 2;
+      }
+
+      ctx.drawImage(imgElement, offsetX, offsetY, cropW, cropH, 0, 0, targetW, targetH);
+      return canvas.toDataURL('image/jpeg', 0.85);
+    }
+
+    function handlePropertyPhotoChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) {
+        clearPropertyPhoto();
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('ছবির সাইজ ৫ MB এর কম রাখুন', 'warning');
+        e.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const tempImg = new Image();
+        tempImg.onload = function () {
+          uploadedPropertyPhotoDataUrl = autoCropImageToDataUrl(tempImg, 800, 450);
+          document.getElementById('propPhotoPreviewImg').src = uploadedPropertyPhotoDataUrl;
+          document.getElementById('propPhotoPreviewWrap').classList.remove('hidden');
+          showToast('ছবি অটোমেটিক ক্রপ হয়ে ফ্রেমে সেট হয়েছে', 'info');
+        };
+        tempImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPropertyPhoto() {
+      uploadedPropertyPhotoDataUrl = '';
+      const input = document.getElementById('propPhotoInput');
+      if (input) input.value = '';
+      document.getElementById('propPhotoPreviewImg').src = '';
+      document.getElementById('propPhotoPreviewWrap').classList.add('hidden');
+    }
+
+    function syncPostFormCounters() {
+      document.getElementById('postFormFreeBadge').textContent = `${state.user.freePostsRemaining} Free Post Available`;
+      document.getElementById('bannerFreeCountText').textContent = state.user.freePostsRemaining;
+      document.getElementById('postFormBalanceText').textContent = state.user.balance;
+      if (state.isLoggedIn) {
+        if (!document.getElementById('propOwnerName').value) {
+          document.getElementById('propOwnerName').value = state.user.name;
+        }
+        if (!document.getElementById('propPhone').value) {
+          document.getElementById('propPhone').value = state.user.displayPhone || state.user.phone;
+        }
+      }
+    }
+
+    function handlePublishProperty(e) {
+      e.preventDefault();
+      let usedFree = false;
+
+      if (state.user.freePostsRemaining > 0) {
+        state.user.freePostsRemaining -= 1;
+        usedFree = true;
+      } else {
+        if (state.user.balance < POST_COST_CREDITS) {
+          showToast('ফ্রি পোস্ট শেষ এবং ক্রেডিটও কম! Buy Credit থেকে ক্রেডিট যুক্ত করুন।', 'warning');
+          openBuyCreditModal();
+          return;
+        }
+        state.user.balance -= POST_COST_CREDITS;
+      }
+
+      const newProp = {
+        id: 'prop-' + Date.now(),
+        title: document.getElementById('propTitle').value.trim(),
+        category: document.getElementById('propCategory').value,
+        area: document.getElementById('propArea').value.trim(),
+        address: document.getElementById('propAddress').value.trim(),
+        rent: Number(document.getElementById('propRent').value),
+        advance: document.getElementById('propAdvance').value.trim() || 'আলোচনা সাপেক্ষে',
+        specs: document.getElementById('propSpecs').value.trim(),
+        ownerName: document.getElementById('propOwnerName').value.trim(),
+        ownerPhone: document.getElementById('propPhone').value.trim(),
+        photo: uploadedPropertyPhotoDataUrl || '',
+        theme: document.getElementById('propTheme').value,
+        description: document.getElementById('propDesc').value.trim(),
+        featured: document.getElementById('propFeatured').checked,
+        status: 'Available',
+        createdAt: new Date().toISOString().slice(0, 10),
+        isMine: true
+      };
+
+      state.properties.unshift(newProp);
+      state.unlockedIds.unshift(newProp.id);
+      state.orders.unshift({
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        item: `Property Post — ${newProp.title.slice(0, 24)}...`,
+        date: newProp.createdAt,
+        amount: usedFree ? 'Free Post (0 Cr)' : `${POST_COST_CREDITS} Credits`,
+        status: 'Published'
+      });
+
+      addNotification('নতুন প্রোপার্টি প্রকাশিত হয়েছে', `"${newProp.title}" (${newProp.area}) সফলভাবে লাইভ হয়েছে।`);
+      saveState();
+      renderHeaderAuth();
+      document.getElementById('postPropertyForm').reset();
+      clearPropertyPhoto();
+      showToast(
+        usedFree
+          ? 'প্রোপার্টি সফলভাবে প্রকাশিত হয়েছে (1 Free Post ব্যবহৃত)!'
+          : `প্রোপার্টি প্রকাশিত হয়েছে (${POST_COST_CREDITS} Credits ব্যবহৃত)!`,
+        'success'
+      );
+      switchTab('home');
+    }
+
+    // ==================== DETAIL MODAL, BOOKMARK, CREDITS & PROFILE ====================
+    function toggleSaveListing(propId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.savedIds.indexOf(propId);
+      if (idx === -1) {
+        state.savedIds.unshift(propId);
+        showToast('Saved Listings-এ যুক্ত করা হয়েছে', 'success');
+      } else {
+        state.savedIds.splice(idx, 1);
+        showToast('Saved Listings থেকে সরানো হয়েছে', 'info');
+      }
+      saveState();
+      renderHomeListings();
+      if (state.ui.activeTab === 'profile') renderProfileDashboard();
+    }
+
+    function openPropertyDetail(propId) {
+      const prop = state.properties.find(p => p.id === propId);
+      if (!prop) return;
+      state.recentlyViewedIds = [propId, ...state.recentlyViewedIds.filter(id => id !== propId)].slice(0, 15);
+      saveState();
+      renderPropertyModalContent(prop);
+      document.getElementById('propertyModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderPropertyModalContent(prop) {
+      const isSaved = state.savedIds.includes(prop.id);
+      const isUnlocked = state.unlockedIds.includes(prop.id) || prop.isMine;
+      const bannerGrad = getThemeBanner(prop.theme, prop.category);
+      const isAvailable = prop.status === 'Available';
+
+      const mediaLayer = prop.photo
+        ? `<img src="${prop.photo}" alt="${escapeHtml(prop.title)}" class="absolute inset-0 w-full h-full object-cover object-center" />
+           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-slate-950/25"></div>`
+        : `<div class="absolute inset-0 bg-gradient-to-br ${bannerGrad}"></div>`;
+
+      document.getElementById('propertyModalCard').innerHTML = `
+        <div class="relative h-48 p-5 flex flex-col justify-between text-white overflow-hidden">
+          ${mediaLayer}
+          <div class="relative z-10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white/20 backdrop-blur-xs text-xs font-bold">${prop.category}</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold ${isAvailable ? 'bg-emerald-400 text-slate-950' : 'bg-rose-500 text-white'}">
+                ${isAvailable ? 'Available' : 'Rented'}
+              </span>
+            </div>
+            <button onclick="closePropertyModal()" class="p-2 rounded-xl bg-black/35 hover:bg-black/55 text-white transition-colors">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div class="relative z-10">
+            <p class="text-xs text-white/90 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>${escapeHtml(prop.area)} • ${escapeHtml(prop.address)}</span>
+            </p>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-0.5 leading-snug">${escapeHtml(prop.title)}</h3>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-brand-50/70 border border-brand-100">
+              <div class="text-[11px] font-bold text-slate-500">মাসিক ভাড়া</div>
+              <div class="text-lg font-extrabold text-brand-700 mt-0.5">${formatBDT(prop.rent)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-[11px] font-bold text-slate-500">অগ্রিম (Advance)</div>
+              <div class="text-sm font-bold text-slate-800 mt-1">${escapeHtml(prop.advance || 'আলোচনা সাপেক্ষে')}</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-[11px] font-bold text-slate-500">প্রকাশের তারিখ</div>
+              <div class="text-sm font-bold text-slate-800 mt-1">${escapeHtml(prop.createdAt || 'Today')}</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wide text-slate-400 mb-1">রুম ও সুবিধাবলি</h4>
+            <p class="text-sm font-semibold text-slate-800">${escapeHtml(prop.specs)}</p>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(prop.description || 'বিস্তারিত তথ্যের জন্য মালিকের সাথে সরাসরি যোগাযোগ করুন।')}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl border ${isUnlocked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/70 border-amber-200'}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Owner / Contact Information</div>
+                <div class="text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(prop.ownerName)}</div>
+                ${
+                  isUnlocked
+                    ? `<div class="text-base font-extrabold text-emerald-700 mt-1 flex items-center gap-2">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>${escapeHtml(prop.ownerPhone)}</span>
+                      </div>`
+                    : `<div class="text-xs text-amber-900 mt-1 flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>ফোন নম্বর দেখতে <strong>${UNLOCK_COST_CREDITS} Credits</strong> প্রয়োজন (আপনার ব্যালেন্স: <strong>${state.user.balance} Cr</strong>)</span>
+                      </div>`
+                }
+              </div>
+
+              ${
+                isUnlocked
+                  ? `<button onclick="copyPhoneNumber('${escapeHtml(prop.ownerPhone)}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shrink-0">
+                      <i data-lucide="copy" class="w-4 h-4"></i>
+                      <span>Copy Number</span>
+                    </button>`
+                  : `<button onclick="unlockOwnerContact('${prop.id}')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 shrink-0">
+                      <i data-lucide="key-round" class="w-4 h-4"></i>
+                      <span>Unlock (${UNLOCK_COST_CREDITS} Cr)</span>
+                    </button>`
+              }
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex items-center gap-2">
+              <button onclick="toggleSaveListing('${prop.id}'); renderPropertyModalContent(state.properties.find(x=>x.id==='${prop.id}')); lucide.createIcons();"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-amber-400 text-amber-500' : ''}"></i>
+                <span>${isSaved ? 'Saved' : 'Save Listing'}</span>
+              </button>
+              <button onclick="copyShareLink('${prop.id}')" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>Share</span>
+              </button>
+            </div>
+            <button onclick="closePropertyModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
+              বন্ধ করুন
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function closePropertyModal() {
+      document.getElementById('propertyModal').classList.add('hidden');
+    }
+
+    function unlockOwnerContact(propId) {
+      const prop = state.properties.find(p => p.id === propId);
+      if (!prop || state.unlockedIds.includes(propId)) return;
+
+      if (state.user.balance < UNLOCK_COST_CREDITS) {
+        showToast('পর্যাপ্ত ক্রেডিট নেই! অনুগ্রহ করে Buy Credit থেকে ক্রেডিট নিন।', 'warning');
+        closePropertyModal();
+        openBuyCreditModal();
+        return;
+      }
+
+      state.user.balance -= UNLOCK_COST_CREDITS;
+      state.unlockedIds.unshift(propId);
+      state.orders.unshift({
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        item: `Unlock Contact — ${prop.title.slice(0, 26)}...`,
+        date: new Date().toISOString().slice(0, 10),
+        amount: `${UNLOCK_COST_CREDITS} Credits`,
+        status: 'Completed'
+      });
+
+      addNotification('কন্টাক্ট আনলক হয়েছে', `"${prop.title}"-এর মালিকের নম্বর আনলক করা হয়েছে (${UNLOCK_COST_CREDITS} Cr ব্যবহৃত)।`);
+      saveState();
+      renderHeaderAuth();
+      renderHomeListings();
+      renderPropertyModalContent(prop);
+      lucide.createIcons();
+      showToast(`নম্বর আনলক হয়েছে! ${UNLOCK_COST_CREDITS} Credits ব্যবহৃত হয়েছে।`, 'success');
+    }
+
+    function copyPhoneNumber(phone) {
+      navigator.clipboard?.writeText(phone).catch(() => {});
+      showToast(`ফোন নম্বর (${phone}) কপি করা হয়েছে`, 'success');
+    }
+
+    function copyShareLink(propId) {
+      const info = `${window.location.href.split('#')[0]}?property=${propId}`;
+      navigator.clipboard?.writeText(info).catch(() => {});
+      showToast('লিস্টিং লিংক কপি করা হয়েছে', 'info');
+    }
+
+    function renderProfileDashboard() {
+      const u = state.user;
+      document.getElementById('profileAvatarInitial').textContent = (u.name || 'U').trim().charAt(0).toUpperCase();
+      document.getElementById('profileNameText').textContent = u.name;
+      document.getElementById('profilePhoneText').textContent = u.displayPhone || u.phone;
+      document.getElementById('profileJoinedText').textContent = u.joinedDate;
+      document.getElementById('profileBalanceText').textContent = u.balance;
+      document.getElementById('profileEditsCount').textContent = u.editsRemaining;
+      document.getElementById('profileFreePostsCount').textContent = u.freePostsRemaining;
+      document.getElementById('profileStatusBadge').textContent = 'Active Member';
+
+      selectProfileSection(state.ui.activeProfileSection || 'orders');
+    }
+
+    function selectProfileSection(sec) {
+      state.ui.activeProfileSection = sec;
+      saveState();
+
+      document.querySelectorAll('.psec-btn').forEach(btn => {
+        const isCurrent = btn.id === `psec-${sec}`;
+        btn.className = isCurrent
+          ? 'psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-brand-50 text-brand-900 border border-brand-200/80 shadow-2xs'
+          : 'psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800 border border-transparent';
+      });
+
+      const panel = document.getElementById('profileDetailPanel');
+
+      if (sec === 'orders') {
+        panel.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">My Orders</h3>
+              <p class="text-xs text-slate-500">Track and view your orders</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">${state.orders.length} Orders</span>
+          </div>
+          ${
+            state.orders.length === 0
+              ? `<div class="p-8 text-center border border-dashed border-slate-200 rounded-2xl text-sm font-semibold text-slate-500">এখনো কোনো অর্ডার নেই।</div>`
+              : `<div class="space-y-3">
+                   ${state.orders.map(ord => `
+                     <div class="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3">
+                       <div>
+                         <div class="text-xs font-bold text-brand-700">${escapeHtml(ord.id)} • <span class="text-slate-400 font-medium">${escapeHtml(ord.date)}</span></div>
+                         <div class="font-bold text-sm text-slate-900 mt-0.5">${escapeHtml(ord.item)}</div>
+                       </div>
+                       <div class="text-right">
+                         <div class="font-extrabold text-sm text-slate-900">${escapeHtml(ord.amount)}</div>
+                         <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${escapeHtml(ord.status)}</span>
+                       </div>
+                     </div>
+                   `).join('')}
+                 </div>`
+          }
+        `;
+      } else if (sec === 'properties') {
+        const mine = state.properties.filter(p => p.isMine);
+        panel.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">My Properties</h3>
+              <p class="text-xs text-slate-500">View and manage your listings</p>
+            </div>
+            <button onclick="switchTab('post')" class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold">+ Add New</button>
+          </div>
+          ${
+            mine.length === 0
+              ? `<div class="p-8 text-center border border-dashed border-slate-200 rounded-2xl">
+                   <p class="text-sm font-bold text-slate-600">আপনার কোনো প্রোপার্টি পোস্ট করা নেই</p>
+                   <button onclick="switchTab('post')" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Post Now</button>
+                 </div>`
+              : `<div class="space-y-3">
+                   ${mine.map(p => `
+                     <div class="p-4 rounded-xl border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                       <div>
+                         <div class="flex items-center gap-2">
+                           <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700">${p.category}</span>
+                           <span class="text-xs font-bold px-2 py-0.5 rounded ${p.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${p.status}</span>
+                         </div>
+                         <div class="font-bold text-sm text-slate-900 mt-1">${escapeHtml(p.title)}</div>
+                         <div class="text-xs text-slate-500">${escapeHtml(p.area)} • <strong>${formatBDT(p.rent)}</strong>/মাস</div>
+                       </div>
+                       <div class="flex items-center gap-2 shrink-0">
+                         <button onclick="togglePropertyStatus('${p.id}')" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">
+                           ${p.status === 'Available' ? 'Mark Rented' : 'Mark Available'}
+                         </button>
+                         <button onclick="deleteMyProperty('${p.id}')" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="Delete">
+                           <i data-lucide="trash-2" class="w-4 h-4"></i>
+                         </button>
+                       </div>
+                     </div>
+                   `).join('')}
+                 </div>`
+          }
+        `;
+      } else if (sec === 'saved') {
+        const savedProps = state.properties.filter(p => state.savedIds.includes(p.id));
+        panel.innerHTML = renderMiniPropertyList('Saved Listings', 'Properties you have bookmarked', savedProps, 'এখনো কোনো প্রোপার্টি সেভ করা হয়নি।');
+      } else if (sec === 'unlocked') {
+        const unlockedProps = state.properties.filter(p => state.unlockedIds.includes(p.id));
+        panel.innerHTML = renderMiniPropertyList('Unlocked Listings', 'Owner contacts you have unlocked', unlockedProps, 'এখনো কোনো মালিকের নম্বর আনলক করা হয়নি।', true);
+      } else if (sec === 'recent') {
+        const recentProps = state.recentlyViewedIds.map(id => state.properties.find(p => p.id === id)).filter(Boolean);
+        panel.innerHTML = renderMiniPropertyList('Recently Viewed', 'History of properties you explored', recentProps, 'সাম্প্রতিক দেখা কোনো প্রোপার্টি নেই।');
+      } else if (sec === 'invoices') {
+        panel.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">My Invoices</h3>
+              <p class="text-xs text-slate-500">View purchase receipts & status</p>
+            </div>
+            <button onclick="openBuyCreditModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">+ Buy Credit</button>
+          </div>
+          ${
+            state.invoices.length === 0
+              ? `<div class="p-8 text-center border border-dashed border-slate-200 rounded-2xl text-sm font-semibold text-slate-500">এখনো কোনো ইনভয়েস নেই।</div>`
+              : `<div class="space-y-3">
+                   ${state.invoices.map(inv => `
+                     <div class="p-4 rounded-xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                       <div>
+                         <div class="text-xs font-extrabold text-slate-800">${escapeHtml(inv.id)} <span class="text-slate-400 font-medium">(${escapeHtml(inv.date)})</span></div>
+                         <div class="text-sm font-bold text-slate-700 mt-0.5">${escapeHtml(inv.description)}</div>
+                         <div class="text-xs text-slate-500 mt-0.5">Payment Method: <strong>${escapeHtml(inv.method)}</strong></div>
+                       </div>
+                       <div class="text-right">
+                         <div class="text-base font-extrabold text-brand-700">${escapeHtml(inv.amount)}</div>
+                         <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${escapeHtml(inv.status)}</span>
+                       </div>
+                     </div>
+                   `).join('')}
+                 </div>`
+          }
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderMiniPropertyList(title, subtitle, list, emptyMsg, showPhone = false) {
+      return `
+        <div class="mb-4">
+          <h3 class="text-lg font-extrabold text-slate-900">${title}</h3>
+          <p class="text-xs text-slate-500">${subtitle}</p>
+        </div>
+        ${
+          list.length === 0
+            ? `<div class="p-8 text-center border border-dashed border-slate-200 rounded-2xl text-sm font-semibold text-slate-500">${emptyMsg}</div>`
+            : `<div class="space-y-3">
+                 ${list.map(p => `
+                   <div onclick="openPropertyDetail('${p.id}')" class="p-3.5 rounded-xl border border-slate-200/80 hover:border-brand-300 hover:bg-brand-50/20 cursor-pointer transition-all flex items-center justify-between gap-3">
+                     <div class="min-w-0">
+                       <div class="flex items-center gap-2">
+                         <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${p.category}</span>
+                         <span class="text-xs text-slate-500">${escapeHtml(p.area)}</span>
+                       </div>
+                       <div class="font-bold text-sm text-slate-900 truncate mt-1">${escapeHtml(p.title)}</div>
+                       ${showPhone ? `<div class="text-xs font-extrabold text-emerald-700 mt-0.5">📞 ${escapeHtml(p.ownerPhone)} (${escapeHtml(p.ownerName)})</div>` : ''}
+                     </div>
+                     <div class="text-right shrink-0">
+                       <div class="font-extrabold text-sm text-brand-700">${formatBDT(p.rent)}</div>
+                       <div class="text-[11px] text-slate-400">/মাস</div>
+                     </div>
+                   </div>
+                 `).join('')}
+               </div>`
+        }
+      `;
+    }
+
+    function togglePropertyStatus(propId) {
+      const p = state.properties.find(x => x.id === propId);
+      if (!p) return;
+      p.status = p.status === 'Available' ? 'Rented' : 'Available';
+      saveState();
+      selectProfileSection('properties');
+      renderHomeListings();
+      showToast(`স্ট্যাটাস "${p.status}" করা হয়েছে`, 'success');
+    }
+
+    function deleteMyProperty(propId) {
+      state.properties = state.properties.filter(x => x.id !== propId);
+      saveState();
+      selectProfileSection('properties');
+      renderHomeListings();
+      showToast('প্রোপার্টি মুছে ফেলা হয়েছে', 'info');
+    }
+
+    function openBuyCreditModal() {
+      document.getElementById('buyCreditModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeBuyCreditModal() {
+      document.getElementById('buyCreditModal').classList.add('hidden');
+    }
+
+    function handlePurchaseCredits(e) {
+      e.preventDefault();
+      const selected = document.querySelector('input[name="creditPack"]:checked').value;
+      const [creditsStr, takaStr] = selected.split('|');
+      const credits = Number(creditsStr);
+      const taka = Number(takaStr);
+      const method = document.getElementById('paymentMethodSelect').value;
+      const today = new Date().toISOString().slice(0, 10);
+
+      state.user.balance += credits;
+      state.orders.unshift({
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        item: `${credits} Credits Pack (${method})`,
+        date: today,
+        amount: `৳${taka}`,
+        status: 'Completed'
+      });
+      state.invoices.unshift({
+        id: 'INV-2026-' + Math.floor(100 + Math.random() * 899),
+        date: today,
+        description: `${credits} Credits Top-up`,
+        method: method,
+        amount: `৳${taka}`,
+        status: 'Paid'
+      });
+
+      addNotification('ক্রেডিট যুক্ত হয়েছে', `${credits} Credits সফলভাবে অ্যাকাউন্টে যুক্ত হয়েছে (${method} মাধ্যমে ৳${taka})।`);
+      saveState();
+      renderHeaderAuth();
+      syncPostFormCounters();
+      closeBuyCreditModal();
+      if (state.ui.activeTab === 'profile') renderProfileDashboard();
+      showToast(`${credits} Credits সফলভাবে যুক্ত হয়েছে! Invoice তৈরি করা হয়েছে।`, 'success');
+    }
+
+    function openEditProfileModal() {
+      if (state.user.editsRemaining <= 0) {
+        showToast('আপনার প্রোফাইল এডিট সীমা পূর্ণ হয়েছে', 'warning');
+        return;
+      }
+      document.getElementById('editNameInput').value = state.user.name;
+      document.getElementById('editPhoneInput').value = state.user.displayPhone || state.user.phone;
+      document.getElementById('editProfileModal').classList.remove('hidden');
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('editProfileModal').classList.add('hidden');
+    }
+
+    function handleSaveProfileEdit(e) {
+      e.preventDefault();
+      if (state.user.editsRemaining <= 0) return;
+
+      const rawPhone = document.getElementById('editPhoneInput').value.trim();
+      state.user.name = document.getElementById('editNameInput').value.trim();
+      state.user.displayPhone = rawPhone;
+      state.user.phone = normalizePhone(rawPhone);
+      state.user.editsRemaining -= 1;
+
+      const idx = state.registeredUsers.findIndex(u => normalizePhone(u.phone) === state.user.phone);
+      if (idx !== -1) {
+        state.registeredUsers[idx] = { ...state.user };
+      }
+
+      addNotification('প্রোফাইল আপডেট হয়েছে', `আপনার প্রোফাইল তথ্য আপডেট করা হয়েছে (১টি edit ব্যবহৃত)।`);
+      saveState();
+      renderHeaderAuth();
+      renderProfileDashboard();
+      closeEditProfileModal();
+      showToast('প্রোফাইল আপডেট হয়েছে (1 edit ব্যবহৃত)', 'success');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    ['propertyModal', 'buyCreditModal', 'editProfileModal'].forEach(modalId => {
+      document.getElementById(modalId).addEventListener('click', function (e) {
+        if (e.target === this) this.classList.add('hidden');
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyAuthGate();
+      if (state.isLoggedIn) {
+        switchTab(state.ui.activeTab || 'home');
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

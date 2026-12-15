@@ -16,6 +16,9 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     tailwind.config = {
       theme: {
@@ -439,7 +442,7 @@
             </div>
             <div>
               <p class="font-bold text-base"><span id="bannerFreeCountText">10</span> Free Post — Publish your next property for Free</p>
-              <p class="text-xs text-brand-100">ফ্রি পোস্ট শেষ হলে প্রতি পোস্টে মাত্র ১৫ ক্রেডিট প্রয়োজন হবে (বর্তমান ব্যালেন্স: <strong id="postFormBalanceText">50</strong> Credits)।</p>
+              <p class="text-xs text-brand-100">ফ্রি পোস্ট শেষ হলে প্রতি পোস্টে ১৫ ক্রেডিট লাগবে (বর্তমান ব্যালেন্স: <strong id="postFormBalanceText">50</strong> Credits • ফ্রি অ্যাড দেখা বাকি: <strong id="postFormFreeViewsText">10</strong>/10)।</p>
             </div>
           </div>
         </div>
@@ -604,6 +607,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 id="profileNameText" class="text-xl font-extrabold text-slate-900">Member</h2>
                   <span id="profileStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-100 text-brand-800">Active Member</span>
+                  <span id="adminActiveBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950">★ ADMIN</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-500 mt-1">
                   <span class="inline-flex items-center gap-1">
@@ -632,7 +636,7 @@
                   <span id="profileBalanceText" class="text-2xl sm:text-3xl font-extrabold text-amber-300">50</span>
                   <span class="text-sm font-semibold text-slate-300">Credits</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-1">মালিকের ফোন নম্বর আনলক ও প্রোপার্টি বুস্ট করতে ক্রেডিট ব্যবহৃত হয়</p>
+                <p class="text-xs text-slate-400 mt-1">ফ্রি অ্যাড দেখা বাকি: <strong id="profileFreeViewsText" class="text-emerald-300">10</strong>/10 • ফ্রি পোস্ট বাকি: <strong id="profileFreePostsInlineText" class="text-emerald-300">10</strong>/10</p>
               </div>
               <button onclick="openBuyCreditModal()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-md transition-all flex items-center gap-1.5 shrink-0">
                 <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
@@ -729,7 +733,7 @@
             </button>
 
             <div class="pt-3 pb-1 px-3">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">BILLING & INVOICES</p>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">BILLING, INVOICES & ADMIN</p>
             </div>
 
             <button onclick="selectProfileSection('invoices')" id="psec-invoices" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-slate-50 text-slate-800">
@@ -738,6 +742,17 @@
                 <div>
                   <div class="font-bold text-sm">My Invoices</div>
                   <div class="text-xs text-slate-500">View purchase receipts & status</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button onclick="selectProfileSection('admin')" id="psec-admin" class="psec-btn w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all hover:bg-amber-50/70 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="shield-check" class="w-5 h-5 text-amber-600"></i>
+                <div>
+                  <div class="font-bold text-sm">Admin Control</div>
+                  <div class="text-xs text-slate-500">Delete any ad & verify payments</div>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
@@ -777,7 +792,7 @@
     <div id="propertyModalCard" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-pop my-auto"></div>
   </div>
 
-  <!-- ==================== MODAL 2: BUY CREDIT & INVOICE GENERATOR ==================== -->
+  <!-- ==================== MODAL 2: BUY CREDIT & REAL MANUAL PAYMENT (bKash / Nagad) ==================== -->
   <div id="buyCreditModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop my-auto relative">
       <button onclick="closeBuyCreditModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 absolute top-4 right-4">
@@ -788,9 +803,20 @@
         <i data-lucide="coins" class="w-5 h-5 text-amber-500"></i>
         <span>Buy Credits (+ Buy Credit)</span>
       </h3>
-      <p class="text-xs text-slate-500 mt-1">ক্রেডিট দিয়ে বাড়ির মালিকের সরাসরি নম্বর আনলক করুন বা বিজ্ঞাপন বুস্ট করুন।</p>
+      <p class="text-xs text-slate-500 mt-1">ফ্রি লিমিট শেষ হলে নিচের বিকাশ বা নগদ নম্বরে টাকা পাঠিয়ে Sender Number ও TrxID জমা দিন।</p>
 
-      <form onsubmit="handlePurchaseCredits(event)" class="mt-4 space-y-4">
+      <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
+        <div class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800">bKash / Nagad (Send Money)</div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-base font-extrabold tracking-wide">01719326051</span>
+          <button type="button" onclick="copyPhoneNumber('01719326051')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">
+            Copy Number
+          </button>
+        </div>
+        <p class="text-[11px] text-amber-900">পেমেন্ট পাঠিয়ে নিচে যে নম্বর থেকে পাঠিয়েছেন এবং Transaction ID লিখুন।</p>
+      </div>
+
+      <form onsubmit="handlePurchaseCredits(event)" class="mt-4 space-y-3.5">
         <div class="grid grid-cols-3 gap-2.5">
           <label class="cursor-pointer">
             <input type="radio" name="creditPack" value="50|100" class="peer sr-only" checked />
@@ -816,17 +842,27 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">পেমেন্ট মাধ্যম (Payment Method)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">পেমেন্ট মাধ্যম (Payment Method)</label>
           <select id="paymentMethodSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white">
-            <option value="bKash">bKash (বিকাশ)</option>
-            <option value="Nagad">Nagad (নগদ)</option>
-            <option value="Rocket">Rocket (রকেট)</option>
-            <option value="Visa / Mastercard">Visa / Mastercard</option>
+            <option value="bKash">bKash (বিকাশ — 01719326051)</option>
+            <option value="Nagad">Nagad (নগদ — 01719326051)</option>
           </select>
         </div>
 
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Sender Number (যে নম্বর থেকে টাকা পাঠিয়েছেন) *</label>
+          <input id="paymentSenderInput" type="tel" required placeholder="017XXXXXXXX"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Transaction ID (TrxID) *</label>
+          <input id="paymentTrxIdInput" type="text" required placeholder="যেমন: 9A7B6C5D4E"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm uppercase" />
+        </div>
+
         <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md">
-          Confirm & Generate Invoice
+          Submit Payment & Generate Invoice
         </button>
       </form>
     </div>
@@ -857,9 +893,20 @@
 
   <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
   <script>
+    const SUPABASE_URL = "https://tgmpcwxfxqcthgprkjg.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_w2tP8bUHcpxLGHLY7DdbNQ_YqSTMIzb";
+    const supabaseClient = window.supabase && SUPABASE_URL && SUPABASE_KEY && !SUPABASE_KEY.includes("sb_publishable_w2tP8bUHcpxLGHLY7DdbNQ_YqSTMIzb")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    const PAYMENT_NUMBER = "01719326051";
+    const ADMIN_PIN = "1357";
+
     const STORAGE_KEY = 'tolet_basha_khujun_state_v6';
     const UNLOCK_COST_CREDITS = 10;
     const POST_COST_CREDITS = 15;
+    const FREE_VIEWS_LIMIT = 10;
+    const FREE_POSTS_LIMIT = 10;
 
     const CATEGORIES = [
       { id: 'Family', label: 'Family', bn: 'ফ্যামিলি', icon: 'users' },
@@ -992,6 +1039,7 @@
     function getDefaultState() {
       return {
         isLoggedIn: false,
+        isAdminUnlocked: false,
         registeredUsers: [],
         user: {
           name: '',
@@ -1001,7 +1049,8 @@
           joinedDate: '',
           balance: 50,
           editsRemaining: 8,
-          freePostsRemaining: 10,
+          freePostsRemaining: FREE_POSTS_LIMIT,
+          freeViewsRemaining: FREE_VIEWS_LIMIT,
           referralUsed: ''
         },
         properties: INITIAL_PROPERTIES,
@@ -1010,6 +1059,7 @@
         recentlyViewedIds: [],
         orders: [],
         invoices: [],
+        paymentRequests: [],
         notifications: [],
         ui: {
           activeTab: 'home',
@@ -1036,7 +1086,6 @@
           .map(b => b.toString(16).padStart(2, '0'))
           .join('');
       }
-      // Fallback hash if crypto.subtle is unavailable
       let h = 0;
       for (let i = 0; i < text.length; i++) {
         h = ((h << 5) - h) + text.charCodeAt(i);
@@ -1055,6 +1104,7 @@
           ...def,
           ...parsed,
           registeredUsers: Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [],
+          paymentRequests: Array.isArray(parsed.paymentRequests) ? parsed.paymentRequests : [],
           user: { ...def.user, ...(parsed.user || {}) },
           ui: { ...def.ui, ...(parsed.ui || {}) }
         };
@@ -1071,6 +1121,118 @@
       }
     }
 
+    // ==================== SUPABASE STORAGE & DATABASE HELPERS ====================
+    function dataUrlToBlob(dataUrl) {
+      const parts = String(dataUrl || '').split(',');
+      const mimeMatch = parts[0]?.match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+      const binary = atob(parts[1] || '');
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: mime });
+    }
+
+    async function uploadImageToSupabase(dataUrl, propId) {
+      if (!supabaseClient || !dataUrl) return dataUrl || '';
+      const blob = dataUrlToBlob(dataUrl);
+      const filePath = `listings/${propId}-${Date.now()}.jpg`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from('listing-images')
+        .upload(filePath, blob, {
+          contentType: 'image/jpeg',
+          upsert: false
+        });
+
+      if (uploadError) {
+        console.error('Supabase storage upload error:', uploadError);
+        throw uploadError;
+      }
+
+      const { data: publicUrlData } = supabaseClient.storage
+        .from('listing-images')
+        .getPublicUrl(filePath);
+
+      return publicUrlData?.publicUrl || '';
+    }
+
+    async function saveListingToSupabase(prop) {
+      if (!supabaseClient) return null;
+      const payload = {
+        id: prop.id,
+        title: prop.title,
+        category: prop.category,
+        area: prop.area,
+        address: prop.address,
+        rent: prop.rent,
+        advance: prop.advance,
+        specs: prop.specs,
+        owner_name: prop.ownerName,
+        owner_phone: prop.ownerPhone,
+        description: prop.description,
+        photo: prop.photo,
+        theme: prop.theme,
+        featured: prop.featured,
+        status: prop.status,
+        created_at: prop.createdAt,
+        owner_phone_key: normalizePhone(state.user.phone || prop.ownerPhone)
+      };
+
+      const { error } = await supabaseClient
+        .from('listings')
+        .insert([payload]);
+
+      if (error) {
+        console.error('Supabase insert error:', error);
+        throw error;
+      }
+      return true;
+    }
+
+    async function fetchListingsFromSupabase() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from('listings')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error || !Array.isArray(data)) {
+        if (error) console.error('Supabase select error:', error);
+        return;
+      }
+
+      const myPhoneNorm = normalizePhone(state.user?.phone);
+      const dbProps = data.map(row => ({
+        id: String(row.id),
+        title: row.title || '',
+        category: row.category || 'Family',
+        area: row.area || '',
+        address: row.address || '',
+        rent: Number(row.rent) || 0,
+        advance: row.advance || 'আলোচনা সাপেক্ষে',
+        specs: row.specs || '',
+        ownerName: row.owner_name || row.ownerName || '',
+        ownerPhone: row.owner_phone || row.ownerPhone || '',
+        description: row.description || '',
+        photo: row.photo || '',
+        theme: row.theme || 'apartment',
+        featured: Boolean(row.featured),
+        status: row.status || 'Available',
+        createdAt: row.created_at || row.createdAt || new Date().toISOString().slice(0, 10),
+        isMine: Boolean(myPhoneNorm && row.owner_phone_key && normalizePhone(row.owner_phone_key) === myPhoneNorm)
+      }));
+
+      const dbIds = new Set(dbProps.map(p => p.id));
+      const keptLocal = state.properties.filter(p => !dbIds.has(p.id) && p.id.startsWith('prop-10'));
+      state.properties = [...dbProps, ...keptLocal];
+      saveState();
+      renderHomeListings();
+      if (state.ui.activeTab === 'profile') renderProfileDashboard();
+    }
+
     function applyAuthGate() {
       const hasValidSession =
         state.isLoggedIn &&
@@ -1079,15 +1241,23 @@
         Boolean(state.user.passwordHash);
 
       if (hasValidSession) {
+        if (typeof state.user.freeViewsRemaining !== 'number') {
+          state.user.freeViewsRemaining = FREE_VIEWS_LIMIT;
+        }
+        if (typeof state.user.freePostsRemaining !== 'number') {
+          state.user.freePostsRemaining = FREE_POSTS_LIMIT;
+        }
         document.body.classList.remove('auth-locked');
         renderHeaderAuth();
         renderNotificationsBadgeAndList();
         renderCategories();
         renderHomeListings();
         syncPostFormCounters();
+        fetchListingsFromSupabase();
         if (state.ui.activeTab === 'profile') renderProfileDashboard();
       } else {
         state.isLoggedIn = false;
+        state.isAdminUnlocked = false;
         document.body.classList.add('auth-locked');
         closePropertyModal();
         closeBuyCreditModal();
@@ -1254,14 +1424,15 @@
         passwordHash,
         joinedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
         balance: 50 + bonus,
-        freePostsRemaining: 10,
+        freePostsRemaining: FREE_POSTS_LIMIT,
+        freeViewsRemaining: FREE_VIEWS_LIMIT,
         editsRemaining: 8,
         referralUsed: refCode
       };
 
       state.registeredUsers.push(newAccount);
       state.isLoggedIn = false;
-      addNotification('রেজিস্ট্রেশন সম্পন্ন হয়েছে', `${fullName}, আপনার অ্যাকাউন্ট তৈরি হয়েছে। এখন ফোন নম্বর ও পাসওয়ার্ড দিয়ে Log In করুন।`);
+      addNotification('রেজিস্ট্রেশন সম্পন্ন হয়েছে', `${fullName}, আপনার অ্যাকাউন্ট তৈরি হয়েছে (১০টি ফ্রি অ্যাড দেখা ও ১০টি ফ্রি পোস্ট সুবিধা রয়েছে)।`);
       saveState();
 
       document.getElementById('registerForm').reset();
@@ -1298,7 +1469,12 @@
       }
 
       state.isLoggedIn = true;
-      state.user = { ...matchedUser };
+      state.isAdminUnlocked = false;
+      state.user = {
+        freeViewsRemaining: FREE_VIEWS_LIMIT,
+        freePostsRemaining: FREE_POSTS_LIMIT,
+        ...matchedUser
+      };
       state.ui.activeTab = 'home';
       saveState();
       applyAuthGate();
@@ -1329,6 +1505,7 @@
         }
       }
       state.isLoggedIn = false;
+      state.isAdminUnlocked = false;
       saveState();
       applyAuthGate();
       showToast('আপনি Log out করেছেন।', 'info');
@@ -1386,7 +1563,10 @@
         }
       });
 
-      if (tabName === 'home') renderHomeListings();
+      if (tabName === 'home') {
+        renderHomeListings();
+        fetchListingsFromSupabase();
+      }
       if (tabName === 'post') syncPostFormCounters();
       if (tabName === 'notifications') renderNotificationsBadgeAndList();
       if (tabName === 'profile') renderProfileDashboard();
@@ -1552,7 +1732,8 @@
     }
 
     function createPropertyCardHTML(prop) {
-      const isUnlocked = state.unlockedIds.includes(prop.id);
+      const isUnlocked = state.unlockedIds.includes(prop.id) || prop.isMine;
+      const hasFreeView = (state.user.freeViewsRemaining || 0) > 0;
 
       return `
         <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group">
@@ -1581,8 +1762,8 @@
           <div class="px-4 pb-4 pt-1 flex items-center gap-2">
             <button onclick="openPropertyDetail('${prop.id}')"
               class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
-              <i data-lucide="${isUnlocked ? 'phone-call' : 'lock'}" class="w-4 h-4 ${isUnlocked ? 'text-emerald-400' : 'text-amber-300'}"></i>
-              <span>${isUnlocked ? prop.ownerPhone : 'Details & Unlock'}</span>
+              <i data-lucide="${isUnlocked ? 'phone-call' : (hasFreeView ? 'eye' : 'lock')}" class="w-4 h-4 ${isUnlocked ? 'text-emerald-400' : 'text-amber-300'}"></i>
+              <span>${isUnlocked ? prop.ownerPhone : (hasFreeView ? 'View Free (বাকি ' + state.user.freeViewsRemaining + ')' : 'Details & Unlock')}</span>
             </button>
           </div>
         </article>
@@ -1684,6 +1865,8 @@
       document.getElementById('postFormFreeBadge').textContent = `${state.user.freePostsRemaining} Free Post Available`;
       document.getElementById('bannerFreeCountText').textContent = state.user.freePostsRemaining;
       document.getElementById('postFormBalanceText').textContent = state.user.balance;
+      const fvEl = document.getElementById('postFormFreeViewsText');
+      if (fvEl) fvEl.textContent = state.user.freeViewsRemaining ?? FREE_VIEWS_LIMIT;
       if (state.isLoggedIn) {
         if (!document.getElementById('propOwnerName').value) {
           document.getElementById('propOwnerName').value = state.user.name;
@@ -1694,7 +1877,7 @@
       }
     }
 
-    function handlePublishProperty(e) {
+    async function handlePublishProperty(e) {
       e.preventDefault();
       let usedFree = false;
 
@@ -1703,15 +1886,26 @@
         usedFree = true;
       } else {
         if (state.user.balance < POST_COST_CREDITS) {
-          showToast('ফ্রি পোস্ট শেষ এবং ক্রেডিটও কম! Buy Credit থেকে ক্রেডিট যুক্ত করুন।', 'warning');
+          showToast(`১০টি ফ্রি পোস্ট শেষ এবং ক্রেডিটও কম! ${PAYMENT_NUMBER} নম্বরে পেমেন্ট করে ক্রেডিট নিন।`, 'warning');
           openBuyCreditModal();
           return;
         }
         state.user.balance -= POST_COST_CREDITS;
       }
 
+      const propId = 'prop-' + Date.now();
+      let finalPhotoUrl = uploadedPropertyPhotoDataUrl || '';
+
+      if (supabaseClient && uploadedPropertyPhotoDataUrl) {
+        try {
+          finalPhotoUrl = await uploadImageToSupabase(uploadedPropertyPhotoDataUrl, propId);
+        } catch (err) {
+          showToast('ছবি Supabase Storage-এ আপলোড করতে সমস্যা হয়েছে।', 'warning');
+        }
+      }
+
       const newProp = {
-        id: 'prop-' + Date.now(),
+        id: propId,
         title: document.getElementById('propTitle').value.trim(),
         category: document.getElementById('propCategory').value,
         area: document.getElementById('propArea').value.trim(),
@@ -1721,7 +1915,7 @@
         specs: document.getElementById('propSpecs').value.trim(),
         ownerName: document.getElementById('propOwnerName').value.trim(),
         ownerPhone: document.getElementById('propPhone').value.trim(),
-        photo: uploadedPropertyPhotoDataUrl || '',
+        photo: finalPhotoUrl,
         theme: document.getElementById('propTheme').value,
         description: document.getElementById('propDesc').value.trim(),
         featured: document.getElementById('propFeatured').checked,
@@ -1729,6 +1923,14 @@
         createdAt: new Date().toISOString().slice(0, 10),
         isMine: true
       };
+
+      if (supabaseClient) {
+        try {
+          await saveListingToSupabase(newProp);
+        } catch (err) {
+          showToast('Supabase ডাটাবেসে সেভ করতে সমস্যা হয়েছে।', 'warning');
+        }
+      }
 
       state.properties.unshift(newProp);
       state.unlockedIds.unshift(newProp.id);
@@ -1754,7 +1956,7 @@
       switchTab('home');
     }
 
-    // ==================== DETAIL MODAL, BOOKMARK, CREDITS & PROFILE ====================
+    // ==================== DETAIL MODAL, FREE 10 VIEWS + UNLOCK CONTACT ====================
     function toggleSaveListing(propId, event) {
       if (event) event.stopPropagation();
       const idx = state.savedIds.indexOf(propId);
@@ -1774,6 +1976,16 @@
       const prop = state.properties.find(p => p.id === propId);
       if (!prop) return;
       state.recentlyViewedIds = [propId, ...state.recentlyViewedIds.filter(id => id !== propId)].slice(0, 15);
+
+      const alreadyUnlocked = state.unlockedIds.includes(propId) || prop.isMine;
+      if (!alreadyUnlocked && (state.user.freeViewsRemaining || 0) > 0) {
+        state.user.freeViewsRemaining -= 1;
+        state.unlockedIds.unshift(propId);
+        renderHeaderAuth();
+        renderHomeListings();
+        showToast(`ফ্রি ভিউ ব্যবহৃত হয়েছে! আরও ${state.user.freeViewsRemaining}টি অ্যাড ফ্রি দেখতে পারবেন।`, 'info');
+      }
+
       saveState();
       renderPropertyModalContent(prop);
       document.getElementById('propertyModal').classList.remove('hidden');
@@ -1849,7 +2061,7 @@
                       </div>`
                     : `<div class="text-xs text-amber-900 mt-1 flex items-center gap-1.5">
                         <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                        <span>ফোন নম্বর দেখতে <strong>${UNLOCK_COST_CREDITS} Credits</strong> প্রয়োজন (আপনার ব্যালেন্স: <strong>${state.user.balance} Cr</strong>)</span>
+                        <span>ফ্রি ১০টি ভিউ শেষ! নম্বর দেখতে <strong>${UNLOCK_COST_CREDITS} Credits</strong> প্রয়োজন (ব্যালেন্স: <strong>${state.user.balance} Cr</strong>)</span>
                       </div>`
                 }
               </div>
@@ -1897,7 +2109,7 @@
       if (!prop || state.unlockedIds.includes(propId)) return;
 
       if (state.user.balance < UNLOCK_COST_CREDITS) {
-        showToast('পর্যাপ্ত ক্রেডিট নেই! অনুগ্রহ করে Buy Credit থেকে ক্রেডিট নিন।', 'warning');
+        showToast(`পর্যাপ্ত ক্রেডিট নেই! ${PAYMENT_NUMBER} নম্বরে পেমেন্ট করে ক্রেডিট নিন।`, 'warning');
         closePropertyModal();
         openBuyCreditModal();
         return;
@@ -1933,6 +2145,7 @@
       showToast('লিস্টিং লিংক কপি করা হয়েছে', 'info');
     }
 
+    // ==================== PROFILE & ADMIN PANEL ====================
     function renderProfileDashboard() {
       const u = state.user;
       document.getElementById('profileAvatarInitial').textContent = (u.name || 'U').trim().charAt(0).toUpperCase();
@@ -1942,7 +2155,10 @@
       document.getElementById('profileBalanceText').textContent = u.balance;
       document.getElementById('profileEditsCount').textContent = u.editsRemaining;
       document.getElementById('profileFreePostsCount').textContent = u.freePostsRemaining;
+      document.getElementById('profileFreeViewsText').textContent = u.freeViewsRemaining ?? FREE_VIEWS_LIMIT;
+      document.getElementById('profileFreePostsInlineText').textContent = u.freePostsRemaining ?? FREE_POSTS_LIMIT;
       document.getElementById('profileStatusBadge').textContent = 'Active Member';
+      document.getElementById('adminActiveBadge').classList.toggle('hidden', !state.isAdminUnlocked);
 
       selectProfileSection(state.ui.activeProfileSection || 'orders');
     }
@@ -1981,7 +2197,9 @@
                        </div>
                        <div class="text-right">
                          <div class="font-extrabold text-sm text-slate-900">${escapeHtml(ord.amount)}</div>
-                         <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${escapeHtml(ord.status)}</span>
+                         <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                           ord.status === 'Pending Verification' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                         }">${escapeHtml(ord.status)}</span>
                        </div>
                      </div>
                    `).join('')}
@@ -2055,20 +2273,172 @@
                        <div>
                          <div class="text-xs font-extrabold text-slate-800">${escapeHtml(inv.id)} <span class="text-slate-400 font-medium">(${escapeHtml(inv.date)})</span></div>
                          <div class="text-sm font-bold text-slate-700 mt-0.5">${escapeHtml(inv.description)}</div>
-                         <div class="text-xs text-slate-500 mt-0.5">Payment Method: <strong>${escapeHtml(inv.method)}</strong></div>
+                         <div class="text-xs text-slate-500 mt-0.5">
+                           Method: <strong>${escapeHtml(inv.method)}</strong>
+                           ${inv.senderPhone ? ` • Sender: <strong>${escapeHtml(inv.senderPhone)}</strong>` : ''}
+                           ${inv.trxId ? ` • TrxID: <strong>${escapeHtml(inv.trxId)}</strong>` : ''}
+                         </div>
                        </div>
                        <div class="text-right">
                          <div class="text-base font-extrabold text-brand-700">${escapeHtml(inv.amount)}</div>
-                         <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${escapeHtml(inv.status)}</span>
+                         <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                           inv.status === 'Pending' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                         }">${escapeHtml(inv.status)}</span>
                        </div>
                      </div>
                    `).join('')}
                  </div>`
           }
         `;
+      } else if (sec === 'admin') {
+        if (!state.isAdminUnlocked) {
+          panel.innerHTML = `
+            <div class="max-w-sm mx-auto py-8 text-center space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+                <i data-lucide="shield-lock" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Admin Control Access</h3>
+                <p class="text-xs text-slate-500 mt-1">সব ইউজারের পোস্ট ডিলিট ও পেমেন্ট যাচাই করতে Admin PIN দিন।</p>
+              </div>
+              <form onsubmit="handleAdminUnlock(event)" class="space-y-3">
+                <input id="adminPinInput" type="password" required placeholder="Admin PIN লিখুন"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm text-center" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
+                  Unlock Admin Panel
+                </button>
+              </form>
+            </div>
+          `;
+        } else {
+          const pendingPays = state.paymentRequests.filter(r => r.status === 'Pending');
+          panel.innerHTML = `
+            <div class="space-y-6">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Admin Control Panel</h3>
+                  <p class="text-xs text-slate-500">পেমেন্ট অ্যাপ্রুভ করুন (${PAYMENT_NUMBER}) এবং যেকোনো পোস্ট ডিলিট করুন</p>
+                </div>
+                <button onclick="lockAdminPanel()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                  Lock Admin
+                </button>
+              </div>
+
+              <div class="space-y-2.5">
+                <h4 class="text-sm font-extrabold text-slate-800">Pending Payments (${pendingPays.length})</h4>
+                ${
+                  pendingPays.length === 0
+                    ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs font-semibold text-slate-500 text-center">কোনো পেন্ডিং পেমেন্ট নেই।</div>`
+                    : pendingPays.map(req => `
+                        <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-wrap items-center justify-between gap-3">
+                          <div class="text-xs space-y-0.5">
+                            <div class="font-extrabold text-slate-900">${escapeHtml(req.userName)} (${escapeHtml(req.userPhone)}) — <span class="text-brand-700">${req.credits} Cr (৳${req.taka})</span></div>
+                            <div class="text-slate-600">${escapeHtml(req.method)} • Sender: <strong>${escapeHtml(req.senderPhone)}</strong> • TrxID: <strong>${escapeHtml(req.trxId)}</strong></div>
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <button onclick="approvePaymentRequest('${req.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Approve</button>
+                            <button onclick="rejectPaymentRequest('${req.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Reject</button>
+                          </div>
+                        </div>
+                      `).join('')
+                }
+              </div>
+
+              <div class="space-y-2.5">
+                <h4 class="text-sm font-extrabold text-slate-800">All Listings (${state.properties.length})</h4>
+                <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                  ${state.properties.map(p => `
+                    <div class="p-3 rounded-xl border border-slate-200/80 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.title)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(p.area)} • ${p.category} • ${formatBDT(p.rent)}/মাস • ${escapeHtml(p.ownerPhone)}</div>
+                      </div>
+                      <button onclick="adminDeleteAnyProperty('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0">
+                        Delete
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
       }
 
       lucide.createIcons();
+    }
+
+    function handleAdminUnlock(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin !== ADMIN_PIN) {
+        showToast('Admin PIN ভুল হয়েছে!', 'error');
+        return;
+      }
+      state.isAdminUnlocked = true;
+      saveState();
+      renderProfileDashboard();
+      showToast('Admin Panel আনলক হয়েছে', 'success');
+    }
+
+    function lockAdminPanel() {
+      state.isAdminUnlocked = false;
+      saveState();
+      selectProfileSection('admin');
+    }
+
+    function approvePaymentRequest(reqId) {
+      const req = state.paymentRequests.find(r => r.id === reqId);
+      if (!req || req.status !== 'Pending') return;
+      req.status = 'Approved';
+
+      if (normalizePhone(state.user.phone) === normalizePhone(req.userPhone)) {
+        state.user.balance += req.credits;
+      }
+      const uIdx = state.registeredUsers.findIndex(u => normalizePhone(u.phone) === normalizePhone(req.userPhone));
+      if (uIdx !== -1) {
+        state.registeredUsers[uIdx].balance = (state.registeredUsers[uIdx].balance || 0) + req.credits;
+      }
+
+      const inv = state.invoices.find(i => i.requestId === reqId);
+      if (inv) inv.status = 'Paid';
+      const ord = state.orders.find(o => o.requestId === reqId);
+      if (ord) ord.status = 'Completed';
+
+      addNotification('পেমেন্ট অ্যাপ্রুভ হয়েছে', `TrxID (${req.trxId}) যাচাই করে ${req.credits} Credits যুক্ত করা হয়েছে।`);
+      saveState();
+      renderHeaderAuth();
+      syncPostFormCounters();
+      renderProfileDashboard();
+      showToast(`পেমেন্ট অ্যাপ্রুভ হয়েছে এবং ${req.credits} Credits যুক্ত হয়েছে!`, 'success');
+    }
+
+    function rejectPaymentRequest(reqId) {
+      const req = state.paymentRequests.find(r => r.id === reqId);
+      if (!req || req.status !== 'Pending') return;
+      req.status = 'Rejected';
+      const inv = state.invoices.find(i => i.requestId === reqId);
+      if (inv) inv.status = 'Rejected';
+      const ord = state.orders.find(o => o.requestId === reqId);
+      if (ord) ord.status = 'Rejected';
+      saveState();
+      renderProfileDashboard();
+      showToast('পেমেন্ট রিকোয়েস্ট রিজেক্ট করা হয়েছে', 'info');
+    }
+
+    async function adminDeleteAnyProperty(propId) {
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from('listings')
+          .delete()
+          .eq('id', propId);
+        if (error) console.error('Supabase admin delete error:', error);
+      }
+      state.properties = state.properties.filter(x => x.id !== propId);
+      saveState();
+      renderHomeListings();
+      renderProfileDashboard();
+      showToast('অ্যাডমিন হিসেবে পোস্টটি ডিলিট করা হয়েছে', 'info');
     }
 
     function renderMiniPropertyList(title, subtitle, list, emptyMsg, showPhone = false) {
@@ -2102,17 +2472,31 @@
       `;
     }
 
-    function togglePropertyStatus(propId) {
+    async function togglePropertyStatus(propId) {
       const p = state.properties.find(x => x.id === propId);
       if (!p) return;
       p.status = p.status === 'Available' ? 'Rented' : 'Available';
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from('listings')
+          .update({ status: p.status })
+          .eq('id', propId);
+        if (error) console.error('Supabase status update error:', error);
+      }
       saveState();
       selectProfileSection('properties');
       renderHomeListings();
       showToast(`স্ট্যাটাস "${p.status}" করা হয়েছে`, 'success');
     }
 
-    function deleteMyProperty(propId) {
+    async function deleteMyProperty(propId) {
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from('listings')
+          .delete()
+          .eq('id', propId);
+        if (error) console.error('Supabase delete error:', error);
+      }
       state.properties = state.properties.filter(x => x.id !== propId);
       saveState();
       selectProfileSection('properties');
@@ -2136,32 +2520,62 @@
       const credits = Number(creditsStr);
       const taka = Number(takaStr);
       const method = document.getElementById('paymentMethodSelect').value;
+      const senderPhone = document.getElementById('paymentSenderInput').value.trim();
+      const trxId = document.getElementById('paymentTrxIdInput').value.trim().toUpperCase();
       const today = new Date().toISOString().slice(0, 10);
+      const reqId = 'PAY-' + Date.now();
 
-      state.user.balance += credits;
+      if (normalizePhone(senderPhone).length < 10) {
+        showToast('সঠিক Sender Number লিখুন', 'warning');
+        return;
+      }
+      if (trxId.length < 4) {
+        showToast('সঠিক Transaction ID (TrxID) লিখুন', 'warning');
+        return;
+      }
+
+      state.paymentRequests.unshift({
+        id: reqId,
+        userName: state.user.name,
+        userPhone: state.user.phone,
+        credits,
+        taka,
+        method,
+        toNumber: PAYMENT_NUMBER,
+        senderPhone,
+        trxId,
+        date: today,
+        status: 'Pending'
+      });
+
       state.orders.unshift({
         id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-        item: `${credits} Credits Pack (${method})`,
+        requestId: reqId,
+        item: `${credits} Credits Pack (${method} • TrxID: ${trxId})`,
         date: today,
         amount: `৳${taka}`,
-        status: 'Completed'
-      });
-      state.invoices.unshift({
-        id: 'INV-2026-' + Math.floor(100 + Math.random() * 899),
-        date: today,
-        description: `${credits} Credits Top-up`,
-        method: method,
-        amount: `৳${taka}`,
-        status: 'Paid'
+        status: 'Pending Verification'
       });
 
-      addNotification('ক্রেডিট যুক্ত হয়েছে', `${credits} Credits সফলভাবে অ্যাকাউন্টে যুক্ত হয়েছে (${method} মাধ্যমে ৳${taka})।`);
+      state.invoices.unshift({
+        id: 'INV-2026-' + Math.floor(100 + Math.random() * 899),
+        requestId: reqId,
+        date: today,
+        description: `${credits} Credits Top-up (${PAYMENT_NUMBER})`,
+        method,
+        senderPhone,
+        trxId,
+        amount: `৳${taka}`,
+        status: 'Pending'
+      });
+
+      addNotification('পেমেন্ট রিকোয়েস্ট জমা হয়েছে', `TrxID (${trxId}) সহ ৳${taka} (${credits} Cr) রিকোয়েস্ট জমা হয়েছে। অ্যাডমিন যাচাইয়ের পর ক্রেডিট যুক্ত হবে।`);
       saveState();
-      renderHeaderAuth();
-      syncPostFormCounters();
+      document.getElementById('paymentSenderInput').value = '';
+      document.getElementById('paymentTrxIdInput').value = '';
       closeBuyCreditModal();
       if (state.ui.activeTab === 'profile') renderProfileDashboard();
-      showToast(`${credits} Credits সফলভাবে যুক্ত হয়েছে! Invoice তৈরি করা হয়েছে।`, 'success');
+      showToast(`পেমেন্ট রিকোয়েস্ট জমা হয়েছে (TrxID: ${trxId})। অ্যাপ্রুভ হলে ক্রেডিট যোগ হবে।`, 'success');
     }
 
     function openEditProfileModal() {

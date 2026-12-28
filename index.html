@@ -156,7 +156,7 @@
         </p>
       </form>
 
-      <!-- REGISTER FORM (No SMS cost / No OTP required) -->
+      <!-- REGISTER FORM -->
       <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Full Name</label>
@@ -792,7 +792,7 @@
     <div id="propertyModalCard" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-pop my-auto"></div>
   </div>
 
-  <!-- ==================== MODAL 2: BUY CREDIT & REAL MANUAL PAYMENT (bKash / Nagad) ==================== -->
+  <!-- ==================== MODAL 2: BUY CREDIT & MANUAL PAYMENT (bKash / Nagad) ==================== -->
   <div id="buyCreditModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop my-auto relative">
       <button onclick="closeBuyCreditModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 absolute top-4 right-4">
@@ -894,13 +894,21 @@
   <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
   <script>
     const SUPABASE_URL = "https://tgmpcwxfxqcthgprkjg.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_w2tP8bUHcpxLGHLY7DdbNQ_YqSTMIzb";
-    const supabaseClient = window.supabase && SUPABASE_URL && SUPABASE_KEY && !SUPABASE_KEY.includes("sb_publishable_w2tP8bUHcpxLGHLY7DdbNQ_YqSTMIzb")
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
+    // Replace SUPABASE_KEY with your real Supabase anon key to enable cloud sync
+    const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY"sb_publishable_JEMse6pPiY_yxq22sNtq1g_01_3GZ5E";
+    const supabaseClient =
+      window.supabase &&
+      typeof SUPABASE_URL === "string" &&
+      SUPABASE_URL.startsWith("https://") &&
+      typeof SUPABASE_KEY === "string" &&
+      SUPABASE_KEY.length > 20 &&
+      SUPABASE_KEY !== "YOUR_SUPABASE_ANON_KEY" &&
+      !SUPABASE_KEY.includes("আপনার_আসল_কি")
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+        : null;
 
     const PAYMENT_NUMBER = "01719326051";
-    const ADMIN_PIN = "1357";
+    const ADMIN_PIN = "7391";
 
     const STORAGE_KEY = 'tolet_basha_khujun_state_v6';
     const UNLOCK_COST_CREDITS = 10;
@@ -1072,6 +1080,7 @@
 
     let state = loadState();
     let uploadedPropertyPhotoDataUrl = '';
+    let activeModalPropertyId = null;
 
     function normalizePhone(rawPhone) {
       return String(rawPhone || '').replace(/[^\d]/g, '');
@@ -1094,6 +1103,16 @@
       return 'fb_' + String(h);
     }
 
+    function normalizeUserCounters(u) {
+      return {
+        ...u,
+        balance: typeof u.balance === 'number' && !Number.isNaN(u.balance) ? u.balance : 50,
+        editsRemaining: typeof u.editsRemaining === 'number' && !Number.isNaN(u.editsRemaining) ? u.editsRemaining : 8,
+        freePostsRemaining: typeof u.freePostsRemaining === 'number' && !Number.isNaN(u.freePostsRemaining) ? u.freePostsRemaining : FREE_POSTS_LIMIT,
+        freeViewsRemaining: typeof u.freeViewsRemaining === 'number' && !Number.isNaN(u.freeViewsRemaining) ? u.freeViewsRemaining : FREE_VIEWS_LIMIT
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1103,9 +1122,9 @@
         return {
           ...def,
           ...parsed,
-          registeredUsers: Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [],
+          registeredUsers: Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers.map(normalizeUserCounters) : [],
           paymentRequests: Array.isArray(parsed.paymentRequests) ? parsed.paymentRequests : [],
-          user: { ...def.user, ...(parsed.user || {}) },
+          user: normalizeUserCounters({ ...def.user, ...(parsed.user || {}) }),
           ui: { ...def.ui, ...(parsed.ui || {}) }
         };
       } catch (err) {
@@ -1241,12 +1260,7 @@
         Boolean(state.user.passwordHash);
 
       if (hasValidSession) {
-        if (typeof state.user.freeViewsRemaining !== 'number') {
-          state.user.freeViewsRemaining = FREE_VIEWS_LIMIT;
-        }
-        if (typeof state.user.freePostsRemaining !== 'number') {
-          state.user.freePostsRemaining = FREE_POSTS_LIMIT;
-        }
+        state.user = normalizeUserCounters(state.user);
         document.body.classList.remove('auth-locked');
         renderHeaderAuth();
         renderNotificationsBadgeAndList();
@@ -1359,7 +1373,7 @@
       showToast('নোটিফিকেশন তালিকা পরিষ্কার করা হয়েছে', 'info');
     }
 
-    // ==================== REGISTRATION & LOGIN (NO SMS COST) ====================
+    // ==================== REGISTRATION & LOGIN ====================
     function switchAuthMode(mode) {
       const isLogin = mode === 'login';
       document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
@@ -1417,7 +1431,7 @@
       const passwordHash = await hashPassword(password);
       const bonus = hasRef && refCode ? 20 : 0;
 
-      const newAccount = {
+      const newAccount = normalizeUserCounters({
         name: fullName,
         phone,
         displayPhone: rawPhone,
@@ -1428,7 +1442,7 @@
         freeViewsRemaining: FREE_VIEWS_LIMIT,
         editsRemaining: 8,
         referralUsed: refCode
-      };
+      });
 
       state.registeredUsers.push(newAccount);
       state.isLoggedIn = false;
@@ -1470,11 +1484,7 @@
 
       state.isLoggedIn = true;
       state.isAdminUnlocked = false;
-      state.user = {
-        freeViewsRemaining: FREE_VIEWS_LIMIT,
-        freePostsRemaining: FREE_POSTS_LIMIT,
-        ...matchedUser
-      };
+      state.user = normalizeUserCounters(matchedUser);
       state.ui.activeTab = 'home';
       saveState();
       applyAuthGate();
@@ -1501,7 +1511,7 @@
       if (state.isLoggedIn && state.user && state.user.phone) {
         const idx = state.registeredUsers.findIndex(u => normalizePhone(u.phone) === normalizePhone(state.user.phone));
         if (idx !== -1) {
-          state.registeredUsers[idx] = { ...state.user };
+          state.registeredUsers[idx] = normalizeUserCounters({ ...state.user });
         }
       }
       state.isLoggedIn = false;
@@ -1868,11 +1878,13 @@
       const fvEl = document.getElementById('postFormFreeViewsText');
       if (fvEl) fvEl.textContent = state.user.freeViewsRemaining ?? FREE_VIEWS_LIMIT;
       if (state.isLoggedIn) {
-        if (!document.getElementById('propOwnerName').value) {
-          document.getElementById('propOwnerName').value = state.user.name;
+        const ownerInput = document.getElementById('propOwnerName');
+        const phoneInput = document.getElementById('propPhone');
+        if (ownerInput && !ownerInput.value.trim()) {
+          ownerInput.value = state.user.name || '';
         }
-        if (!document.getElementById('propPhone').value) {
-          document.getElementById('propPhone').value = state.user.displayPhone || state.user.phone;
+        if (phoneInput && !phoneInput.value.trim()) {
+          phoneInput.value = state.user.displayPhone || state.user.phone || '';
         }
       }
     }
@@ -1947,6 +1959,7 @@
       renderHeaderAuth();
       document.getElementById('postPropertyForm').reset();
       clearPropertyPhoto();
+      syncPostFormCounters();
       showToast(
         usedFree
           ? 'প্রোপার্টি সফলভাবে প্রকাশিত হয়েছে (1 Free Post ব্যবহৃত)!'
@@ -1970,11 +1983,19 @@
       saveState();
       renderHomeListings();
       if (state.ui.activeTab === 'profile') renderProfileDashboard();
+      if (activeModalPropertyId === propId) {
+        const currentProp = state.properties.find(x => x.id === propId);
+        if (currentProp) {
+          renderPropertyModalContent(currentProp);
+          lucide.createIcons();
+        }
+      }
     }
 
     function openPropertyDetail(propId) {
       const prop = state.properties.find(p => p.id === propId);
       if (!prop) return;
+      activeModalPropertyId = propId;
       state.recentlyViewedIds = [propId, ...state.recentlyViewedIds.filter(id => id !== propId)].slice(0, 15);
 
       const alreadyUnlocked = state.unlockedIds.includes(propId) || prop.isMine;
@@ -2082,7 +2103,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex items-center gap-2">
-              <button onclick="toggleSaveListing('${prop.id}'); renderPropertyModalContent(state.properties.find(x=>x.id==='${prop.id}')); lucide.createIcons();"
+              <button onclick="toggleSaveListing('${prop.id}')"
                 class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
                 <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-amber-400 text-amber-500' : ''}"></i>
                 <span>${isSaved ? 'Saved' : 'Save Listing'}</span>
@@ -2101,6 +2122,7 @@
     }
 
     function closePropertyModal() {
+      activeModalPropertyId = null;
       document.getElementById('propertyModal').classList.add('hidden');
     }
 
@@ -2302,7 +2324,7 @@
                 <p class="text-xs text-slate-500 mt-1">সব ইউজারের পোস্ট ডিলিট ও পেমেন্ট যাচাই করতে Admin PIN দিন।</p>
               </div>
               <form onsubmit="handleAdminUnlock(event)" class="space-y-3">
-                <input id="adminPinInput" type="password" required placeholder="Admin PIN alamalam
+                <input id="adminPinInput" type="password" required placeholder="Admin PIN alam
                   class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:outline-none text-sm text-center" />
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
                   Unlock Admin Panel
@@ -2604,7 +2626,7 @@
 
       const idx = state.registeredUsers.findIndex(u => normalizePhone(u.phone) === state.user.phone);
       if (idx !== -1) {
-        state.registeredUsers[idx] = { ...state.user };
+        state.registeredUsers[idx] = normalizeUserCounters({ ...state.user });
       }
 
       addNotification('প্রোফাইল আপডেট হয়েছে', `আপনার প্রোফাইল তথ্য আপডেট করা হয়েছে (১টি edit ব্যবহৃত)।`);
@@ -2626,7 +2648,10 @@
 
     ['propertyModal', 'buyCreditModal', 'editProfileModal'].forEach(modalId => {
       document.getElementById(modalId).addEventListener('click', function (e) {
-        if (e.target === this) this.classList.add('hidden');
+        if (e.target === this) {
+          if (modalId === 'propertyModal') activeModalPropertyId = null;
+          this.classList.add('hidden');
+        }
       });
     });
 

@@ -117,9 +117,9 @@
 
     <!-- Header (Home Icon -> Post Property -> Notification Icon -> Language Toggle -> Member) -->
     <header class="sticky top-0 z-40 header-black-red-blend text-white border-b border-slate-800 shadow-xs">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20 gap-2">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-14 sm:h-16 gap-2">
         <button onclick="switchTab('home')" aria-label="Home" class="flex items-center gap-2 text-left min-w-0 text-white">
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-black text-white flex items-center justify-center overflow-hidden shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black text-white flex items-center justify-center overflow-hidden shrink-0">
             <img id="headerLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
             <i id="headerLogoIcon" data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           </div>
@@ -1230,7 +1230,11 @@
       } catch { return getDefaultState(); }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-    function normalizePhone(p) { return String(p || '').replace(/[^\d]/g, ''); }
+    function normalizePhone(p) {
+      let digits = String(p || '').replace(/[^\d]/g, '');
+      if (digits.startsWith('880') && digits.length === 13) digits = '0' + digits.slice(3);
+      return digits;
+    }
     function formatBDT(n) { return '৳' + (Number(n) || 0).toLocaleString('en-IN'); }
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m])); }
 
@@ -1263,7 +1267,26 @@
       const email = document.getElementById('regEmail').value.trim();
       const password = document.getElementById('regPassword').value;
       if (phone.length < 10) return showToast('সঠিক ফোন নম্বর দিন');
-      if (state.registeredUsers.some(u => normalizePhone(u.phone) === phone)) return showToast('এই নম্বরে অ্যাকাউন্ট আছে, Log In করুন');
+
+      const passwordHash = await hashPassword(password);
+      const joinedDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      if (supabaseClient) {
+        const { data: existing, error: checkErr } = await supabaseClient
+          .from('users')
+          .select('id, phone')
+          .eq('phone', phone)
+          .maybeSingle();
+        if (checkErr) return showToast('Supabase Register Error: ' + checkErr.message);
+        if (existing) return showToast('এই নম্বরে অ্যাকাউন্ট আছে, Log In করুন');
+
+        const { error: insertErr } = await supabaseClient
+          .from('users')
+          .insert([{ name, phone, password_hash: passwordHash }]);
+        if (insertErr) return showToast('Supabase Register Error: ' + insertErr.message);
+      } else if (state.registeredUsers.some(u => normalizePhone(u.phone) === phone)) {
+        return showToast('এই নম্বরে অ্যাকাউন্ট আছে, Log In করুন');
+      }
 
       if (supabaseClient && email) {
         const { error } = await supabaseClient.auth.signUp({
@@ -1272,10 +1295,9 @@
         if (error) return showToast('Supabase Register Error: ' + error.message);
       }
 
-      const passwordHash = await hashPassword(password);
       state.registeredUsers.push({
         name, phone, displayPhone: rawPhone, email, passwordHash,
-        joinedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        joinedDate,
         balance: 50, editsRemaining: 8, freePostsRemaining: FREE_POSTS_LIMIT, freeViewsRemaining: FREE_ADDRESS_VIEWS_LIMIT
       });
       saveState();
@@ -1286,11 +1308,41 @@
 
     async function handleLoginSubmit(e) {
       e.preventDefault();
-      const phone = normalizePhone(document.getElementById('loginPhone').value);
+      const rawPhone = document.getElementById('loginPhone').value.trim();
+      const phone = normalizePhone(rawPhone);
       const password = document.getElementById('loginPassword').value;
-      const user = state.registeredUsers.find(u => normalizePhone(u.phone) === phone);
-      if (!user) return showToast('অ্যাকাউন্ট পাওয়া যায়নি');
-      if (user.passwordHash !== await hashPassword(password)) return showToast('পাসওয়ার্ড ভুল');
+      const inputHash = await hashPassword(password);
+
+      let user = null;
+      if (supabaseClient) {
+        const { data: dbUser, error } = await supabaseClient
+          .from('users')
+          .select('id, name, phone, password_hash, created_at')
+          .eq('phone', phone)
+          .maybeSingle();
+        if (error) return showToast('লগইন চেক করতে সমস্যা হয়েছে: ' + error.message);
+        if (!dbUser) return showToast('অ্যাকাউন্ট পাওয়া যায়নি');
+        if (dbUser.password_hash !== inputHash) return showToast('পাসওয়ার্ড ভুল');
+
+        const localMatch = state.registeredUsers.find(u => normalizePhone(u.phone) === phone);
+        user = {
+          ...(localMatch || {}),
+          name: dbUser.name || localMatch?.name || 'Member',
+          phone: dbUser.phone,
+          displayPhone: localMatch?.displayPhone || rawPhone,
+          email: localMatch?.email || '',
+          passwordHash: dbUser.password_hash,
+          joinedDate: localMatch?.joinedDate || (dbUser.created_at ? new Date(dbUser.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })),
+          balance: localMatch?.balance ?? 50,
+          editsRemaining: localMatch?.editsRemaining ?? 8,
+          freePostsRemaining: localMatch?.freePostsRemaining ?? FREE_POSTS_LIMIT,
+          freeViewsRemaining: localMatch?.freeViewsRemaining ?? FREE_ADDRESS_VIEWS_LIMIT
+        };
+      } else {
+        user = state.registeredUsers.find(u => normalizePhone(u.phone) === phone);
+        if (!user) return showToast('অ্যাকাউন্ট পাওয়া যায়নি');
+        if (user.passwordHash !== inputHash) return showToast('পাসওয়ার্ড ভুল');
+      }
 
       if (supabaseClient && user.email) {
         await supabaseClient.auth.signInWithPassword({ email: user.email, password }).catch(() => {});

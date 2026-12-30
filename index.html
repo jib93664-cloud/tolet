@@ -63,12 +63,12 @@
   <div id="authGateScreen" class="min-h-screen w-full bg-slate-900 items-center justify-center p-3 sm:p-6">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-pop">
       <div class="flex items-center gap-3 mb-5">
-        <div class="w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center font-bold overflow-hidden shrink-0">
+        <div class="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center font-bold overflow-hidden shrink-0">
           <img id="authLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
-          <i id="authLogoIcon" data-lucide="home" class="w-5 h-5"></i>
+          <i id="authLogoIcon" data-lucide="home" class="w-6 h-6"></i>
         </div>
         <div>
-          <h1 class="font-bold text-lg text-slate-900">To-Let | বাসা খুঁজুন</h1>
+          <h1 data-keep-brand="true" class="font-bold text-xl text-slate-900">To-Let | বাসা খুঁজুন</h1>
           <p class="text-xs text-slate-500">রেজিস্ট্রেশন সম্পন্ন করে ফোন নম্বর ও পাসওয়ার্ড দিয়ে লগ ইন করুন</p>
         </div>
       </div>
@@ -117,16 +117,16 @@
 
     <!-- Header (Home Icon -> Post Property -> Notification Icon -> Language Toggle -> Member) -->
     <header class="sticky top-0 z-40 header-black-red-blend text-white border-b border-slate-800 shadow-xs">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-14 sm:h-16 gap-2">
-        <button onclick="switchTab('home')" aria-label="Home" class="flex items-center gap-2 text-left min-w-0 text-white">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black text-white flex items-center justify-center overflow-hidden shrink-0">
+      <div class="w-full px-1.5 sm:px-3 flex items-center justify-between h-16 sm:h-18 gap-1.5">
+        <button onclick="switchTab('home')" aria-label="Home" class="flex items-center gap-2.5 text-left min-w-0 text-white shrink-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-black text-white flex items-center justify-center overflow-hidden shrink-0">
             <img id="headerLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
-            <i id="headerLogoIcon" data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <i id="headerLogoIcon" data-lucide="home" class="w-6 h-6 sm:w-7 sm:h-7"></i>
           </div>
-          <span id="brandTitleText" class="font-bold text-sm sm:text-lg text-white truncate">To-Let | বাসা খুঁজুন</span>
+          <span id="brandTitleText" data-keep-brand="true" class="font-bold text-lg sm:text-2xl text-white whitespace-nowrap">To-Let | বাসা খুঁজুন</span>
         </button>
 
-        <nav class="hidden md:flex items-center gap-1 bg-black/40 p-1 rounded-xl">
+        <nav class="hidden md:flex items-center gap-1 bg-black/40 p-1 rounded-xl shrink-0">
           <button id="nav-post-desktop" onclick="switchTab('post')" class="px-3.5 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15">Post Property</button>
           <button id="nav-notifications-desktop" onclick="switchTab('notifications')" aria-label="Notifications" class="relative px-3.5 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15 flex items-center justify-center">
             <i data-lucide="bell" class="w-4 h-4"></i>
@@ -148,7 +148,10 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3">
           <h2 id="homeSearchHeading" class="text-base sm:text-lg font-bold text-slate-900">বাসা বা স্পেস খুঁজুন</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <input id="searchKeyword" type="text" oninput="renderHomeListings()" placeholder="বাংলা বা ইংরেজিতে এলাকা সার্চ করুন (যেমন: মিরপুর / mirpur)" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+            <div class="relative">
+              <input id="searchKeyword" type="text" oninput="renderHomeListings()" placeholder="বাংলা বা ইংরেজিতে এলাকা সার্চ করুন (যেমন: মিরপুর / mirpur)" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
             <select id="searchDivision" onchange="handleSearchDivisionChange()" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
               <option value="ALL">সব বিভাগ</option>
             </select>
@@ -202,22 +205,19 @@
         <form id="postPropertyForm" onsubmit="handlePublishProperty(event)" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div class="sm:col-span-2">
-              <label class="block text-sm font-bold text-slate-800 mb-1">প্রোপার্টির শিরোনাম *</label>
-              <input id="propTitle" type="text" required placeholder="যেমন: মিরপুর-১০ এ ২ বেডরুমের ফ্ল্যাট" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropTitle" class="block text-sm font-bold text-slate-800 mb-1">প্রোপার্টির শিরোনাম</label>
+              <input id="propTitle" type="text" placeholder="১লা জানুয়ারি ২০২৭ হতে মিরপুর ১ এ ফ্ল্যাট ভাড়া হবে" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div class="sm:col-span-2">
-              <label class="block text-sm font-bold text-slate-800 mb-1">ছবি</label>
-              <input id="propPhotoInput" type="file" accept="image/*" onchange="handlePropertyPhotoChange(event)" class="block w-full text-sm" />
-              <div id="propPhotoPreviewWrap" class="hidden mt-2 relative w-36 h-24 rounded-lg overflow-hidden border border-slate-300">
-                <img id="propPhotoPreviewImg" src="" alt="Preview" class="w-full h-full object-cover" />
-                <button type="button" onclick="clearPropertyPhoto()" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold">×</button>
-              </div>
+              <label id="labelPropPhoto" class="block text-sm font-bold text-slate-800 mb-1">ছবি (সর্বোচ্চ ২টি, অটো ক্রপ ও ~৫০ KB)</label>
+              <input id="propPhotoInput" type="file" accept="image/*" multiple onchange="handlePropertyPhotoChange(event)" class="block w-full text-sm" />
+              <div id="propPhotoPreviewWrap" class="hidden mt-2 flex flex-wrap gap-2"></div>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">ক্যাটাগরি *</label>
-              <select id="propCategory" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+              <label id="labelPropCategory" class="block text-sm font-bold text-slate-800 mb-1">ক্যাটাগরি</label>
+              <select id="propCategory" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
                 <option value="Flat">ফ্ল্যাট</option>
                 <option value="Family">ফ্যামিলি</option>
                 <option value="Sublet">সাবলেট</option>
@@ -230,74 +230,95 @@
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">বিভাগ *</label>
-              <select id="propDivision" onchange="handlePostDivisionChange()" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white"></select>
+              <label id="labelPropMonth" class="block text-sm font-bold text-slate-800 mb-1">কোন মাস থেকে ভাড়া হবে</label>
+              <input id="propAvailableMonth" type="text" placeholder="যেমন: জানুয়ারি ২০২৭" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+
+            <div>
+              <label id="labelPropDivision" class="block text-sm font-bold text-slate-800 mb-1">বিভাগ</label>
+              <select id="propDivision" onchange="handlePostDivisionChange()" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white"></select>
             </div>
 
             <div id="wrap-propDistrict" class="hidden">
-              <label class="block text-sm font-bold text-slate-800 mb-1">জেলা (৬৪ জেলা) *</label>
-              <select id="propDistrict" onchange="handlePostDistrictChange()" disabled required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-100"></select>
+              <label id="labelPropDistrict" class="block text-sm font-bold text-slate-800 mb-1">জেলা (৬৪ জেলা)</label>
+              <select id="propDistrict" onchange="handlePostDistrictChange()" disabled class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-100"></select>
             </div>
 
             <div id="wrap-propZone" class="hidden">
-              <label class="block text-sm font-bold text-slate-800 mb-1">জোন / এলাকা (থানা, পৌরসভা ও প্রধান এলাকা) *</label>
+              <label id="labelPropZone" class="block text-sm font-bold text-slate-800 mb-1">জোন / এলাকা (থানা, পৌরসভা ও প্রধান এলাকা)</label>
               <div class="flex flex-col sm:flex-row gap-1.5">
-                <select id="propZone" onchange="handlePostZoneChange()" disabled required class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-100"></select>
+                <select id="propZone" onchange="handlePostZoneChange()" disabled class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-100"></select>
                 <input id="propZoneCustom" type="text" onblur="commitPostCustom('propZone','propZoneCustom','zone',document.getElementById('propDistrict').value)" onkeydown="if(event.key==='Enter'){event.preventDefault();commitPostCustom('propZone','propZoneCustom','zone',document.getElementById('propDistrict').value);}" placeholder="থানা/পৌরসভা/এলাকা লিখে Enter দিন" class="hidden sm:w-48 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
               </div>
             </div>
 
             <div class="sm:col-span-2">
-              <label class="block text-sm font-bold text-slate-800 mb-1">পুরো ঠিকানা লিখুন *</label>
-              <input id="propAddress" type="text" required placeholder="রোড, বাড়ি নং, ফ্লোর, গ্রাম বা মহল্লা" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropAddress" class="block text-sm font-bold text-slate-800 mb-1">পুরো ঠিকানা লিখুন</label>
+              <input id="propAddress" type="text" placeholder="রোড, বাড়ি নং, ফ্লোর, গ্রাম বা মহল্লা" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">মাসিক ভাড়া (৳) *</label>
-              <input id="propRent" type="number" min="500" required placeholder="যেমন: 15000" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropRent" class="block text-sm font-bold text-slate-800 mb-1">মাসিক ভাড়া (৳)</label>
+              <input id="propRent" type="number" min="0" placeholder="যেমন: 15000" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">অগ্রিম / অ্যাডভান্স</label>
+              <label id="labelPropAdvance" class="block text-sm font-bold text-slate-800 mb-1">অগ্রিম / অ্যাডভান্স</label>
               <input id="propAdvance" type="text" placeholder="যেমন: ১ মাসের ভাড়া" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">বেডরুম *</label>
-              <input id="propBedrooms" type="number" min="0" value="1" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropRooms" class="block text-sm font-bold text-slate-800 mb-1">রুম</label>
+              <input id="propBedrooms" type="number" min="0" placeholder="যেমন: 2" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">ওয়াশরুম *</label>
-              <input id="propBathrooms" type="number" min="0" value="1" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropBalcony" class="block text-sm font-bold text-slate-800 mb-1">বারান্দা</label>
+              <input id="propBalconies" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">কিচেন *</label>
-              <input id="propKitchens" type="number" min="0" value="1" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropBathrooms" class="block text-sm font-bold text-slate-800 mb-1">ওয়াশরুম</label>
+              <input id="propBathrooms" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">ড্রয়িং রুম *</label>
-              <input id="propDrawingRooms" type="number" min="0" value="0" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropKitchens" class="block text-sm font-bold text-slate-800 mb-1">কিচেন</label>
+              <input id="propKitchens" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">ডাইনিং রুম *</label>
-              <input id="propDiningRooms" type="number" min="0" value="0" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropDrawing" class="block text-sm font-bold text-slate-800 mb-1">ড্রয়িং রুম</label>
+              <input id="propDrawingRooms" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">গ্যারেজ *</label>
+              <label id="labelPropDining" class="block text-sm font-bold text-slate-800 mb-1">ডাইনিং রুম</label>
+              <input id="propDiningRooms" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+
+            <div>
+              <label id="labelPropWater" class="block text-sm font-bold text-slate-800 mb-1">পানি</label>
+              <select id="propWater" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">নির্বাচন করুন</option>
+                <option value="আছে">আছে</option>
+                <option value="নাই">নাই</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="labelPropGarage" class="block text-sm font-bold text-slate-800 mb-1">গ্যারেজ</label>
               <select id="propGarage" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">নির্বাচন করুন</option>
                 <option value="নাই">নাই</option>
                 <option value="আছে">আছে</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">গ্যাস *</label>
+              <label id="labelPropGas" class="block text-sm font-bold text-slate-800 mb-1">গ্যাস</label>
               <select id="propGas" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">নির্বাচন করুন</option>
                 <option value="লাইনের প্রিপেইড গ্যাস">লাইনের প্রিপেইড গ্যাস</option>
                 <option value="লাইনের পোস্টপেইড গ্যাস">লাইনের পোস্টপেইড গ্যাস</option>
                 <option value="সিলিন্ডার গ্যাস">সিলিন্ডার গ্যাস</option>
@@ -306,8 +327,9 @@
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">বিদ্যুৎ *</label>
+              <label id="labelPropElectricity" class="block text-sm font-bold text-slate-800 mb-1">বিদ্যুৎ</label>
               <select id="propElectricity" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">নির্বাচন করুন</option>
                 <option value="প্রিপেইড মিটার">প্রিপেইড মিটার</option>
                 <option value="পোস্টপেইড মিটার">পোস্টপেইড মিটার</option>
                 <option value="সাব-মিটার">সাব-মিটার</option>
@@ -315,40 +337,42 @@
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">লিফট *</label>
+              <label id="labelPropLift" class="block text-sm font-bold text-slate-800 mb-1">লিফট</label>
               <select id="propLift" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">নির্বাচন করুন</option>
                 <option value="নাই">নাই</option>
                 <option value="আছে">আছে</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">সিসি ক্যামেরা *</label>
+              <label id="labelPropCctv" class="block text-sm font-bold text-slate-800 mb-1">সিসি ক্যামেরা</label>
               <select id="propCctv" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="">নির্বাচন করুন</option>
                 <option value="নাই">নাই</option>
                 <option value="আছে">আছে</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">মালিকের নাম *</label>
-              <input id="propOwnerName" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropOwnerName" class="block text-sm font-bold text-slate-800 mb-1">মালিকের নাম</label>
+              <input id="propOwnerName" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-800 mb-1">ফোন নম্বর *</label>
-              <input id="propPhone" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label id="labelPropPhone" class="block text-sm font-bold text-slate-800 mb-1">ফোন নম্বর</label>
+              <input id="propPhone" type="tel" placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
 
             <div class="sm:col-span-2">
-              <label class="block text-sm font-bold text-slate-800 mb-1">অতিরিক্ত বিবরণ</label>
+              <label id="labelPropDesc" class="block text-sm font-bold text-slate-800 mb-1">অতিরিক্ত বিবরণ</label>
               <textarea id="propDesc" rows="3" placeholder="গ্যাস, পানি, বিদ্যুৎ বা অন্যান্য তথ্য..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
             </div>
           </div>
 
           <div class="flex justify-end gap-3 pt-2">
-            <button type="button" onclick="switchTab('home')" class="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-slate-700">বাতিল</button>
-            <button type="submit" class="px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">Publish Property</button>
+            <button id="cancelPostBtn" type="button" onclick="switchTab('home')" class="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-slate-700">বাতিল</button>
+            <button id="publishPostBtn" type="submit" class="px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">Publish Property</button>
           </div>
         </form>
       </section>
@@ -431,7 +455,7 @@
 
     <!-- Footer -->
     <footer class="border-t border-slate-200 bg-white px-4 py-3 flex items-center justify-between text-xs text-slate-500 mb-16 md:mb-0">
-      <span id="secretAdminTrigger" onclick="handleSecretAdminClick()" class="select-none cursor-default">© 2026 To-Let | বাসা খুঁজুন</span>
+      <span id="secretAdminTrigger" data-keep-brand="true" onclick="handleSecretAdminClick()" class="select-none cursor-default">© 2026 To-Let | বাসা খুঁজুন</span>
     </footer>
   </div>
 
@@ -524,8 +548,12 @@
             <input id="adminEditAdvance" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">বেডরুম</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">রুম</label>
             <input id="adminEditBedrooms" type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">বারান্দা</label>
+            <input id="adminEditBalconies" type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ওয়াশরুম</label>
@@ -792,14 +820,14 @@
     };
 
     const CATEGORIES = [
-      { id: 'Flat', label: 'ফ্ল্যাট', enLabel: 'Flat' },
-      { id: 'Family', label: 'ফ্যামিলি', enLabel: 'Family' },
-      { id: 'Sublet', label: 'সাবলেট', enLabel: 'Sublet' },
-      { id: 'Bachelor Room', label: 'ব্যাচেলর রুম', enLabel: 'Bachelor Room' },
-      { id: 'Bachelor Seat', label: 'ব্যাচেলর সিট', enLabel: 'Bachelor Seat' },
-      { id: 'Hotel', label: 'হোটেল', enLabel: 'Hotel' },
-      { id: 'Office', label: 'অফিস', enLabel: 'Office' },
-      { id: 'Shop', label: 'শপ', enLabel: 'Shop' },
+      { id: 'Flat', label: 'ফ্ল্যাট', enLabel: 'Flat', icon: 'building-2' },
+      { id: 'Family', label: 'ফ্যামিলি', enLabel: 'Family', icon: 'users' },
+      { id: 'Sublet', label: 'সাবলেট', enLabel: 'Sublet', icon: 'door-open' },
+      { id: 'Bachelor Room', label: 'ব্যাচেলর রুম', enLabel: 'Bachelor Room', icon: 'bed-double' },
+      { id: 'Bachelor Seat', label: 'ব্যাচেলর সিট', enLabel: 'Bachelor Seat', icon: 'armchair' },
+      { id: 'Hotel', label: 'হোটেল', enLabel: 'Hotel', icon: 'hotel' },
+      { id: 'Office', label: 'অফিস', enLabel: 'Office', icon: 'briefcase' },
+      { id: 'Shop', label: 'শপ', enLabel: 'Shop', icon: 'store' },
     ];
 
     const I18N = {
@@ -821,10 +849,45 @@
         clearAll: 'Clear All',
         phoneLabel: 'ফোন',
         joinedLabel: 'যোগ দিয়েছেন',
-        logout: 'Log out'
+        logout: 'Log out',
+        labelPropTitle: 'প্রোপার্টির শিরোনাম',
+        propTitlePlaceholder: '১লা জানুয়ারি ২০২৭ হতে মিরপুর ১ এ ফ্ল্যাট ভাড়া হবে',
+        labelPropPhoto: 'ছবি (সর্বোচ্চ ২টি, অটো ক্রপ ও ~৫০ KB)',
+        labelPropCategory: 'ক্যাটাগরি',
+        labelPropMonth: 'কোন মাস থেকে ভাড়া হবে',
+        propMonthPlaceholder: 'যেমন: জানুয়ারি ২০২৭',
+        labelPropDivision: 'বিভাগ',
+        labelPropDistrict: 'জেলা (৬৪ জেলা)',
+        labelPropZone: 'জোন / এলাকা (থানা, পৌরসভা ও প্রধান এলাকা)',
+        labelPropAddress: 'পুরো ঠিকানা লিখুন',
+        labelPropRent: 'মাসিক ভাড়া (৳)',
+        labelPropAdvance: 'অগ্রিম / অ্যাডভান্স',
+        labelPropRooms: 'রুম',
+        labelPropBalcony: 'বারান্দা',
+        labelPropBathrooms: 'ওয়াশরুম',
+        labelPropKitchens: 'কিচেন',
+        labelPropDrawing: 'ড্রয়িং রুম',
+        labelPropDining: 'ডাইনিং রুম',
+        labelPropWater: 'পানি',
+        labelPropGarage: 'গ্যারেজ',
+        labelPropGas: 'গ্যাস',
+        labelPropElectricity: 'বিদ্যুৎ',
+        labelPropLift: 'লিফট',
+        labelPropCctv: 'সিসি ক্যামেরা',
+        labelPropOwnerName: 'মালিকের নাম',
+        labelPropPhone: 'ফোন নম্বর',
+        labelPropDesc: 'অতিরিক্ত বিবরণ',
+        cancelPost: 'বাতিল',
+        publishPost: 'Publish Property',
+        allCategories: 'সব ক্যাটাগরি',
+        minRent: 'সর্বনিম্ন ভাড়া (৳)',
+        maxRent: 'সর্বোচ্চ ভাড়া (৳)',
+        selectOption: 'নির্বাচন করুন',
+        yes: 'আছে',
+        no: 'নাই'
       },
       en: {
-        brand: 'To-Let | Find Home',
+        brand: 'To-Let | বাসা খুঁজুন',
         postProperty: 'Post Property',
         langBtn: 'বাংলা',
         mobLang: 'বাংলা',
@@ -841,7 +904,42 @@
         clearAll: 'Clear All',
         phoneLabel: 'Phone',
         joinedLabel: 'Joined',
-        logout: 'Log out'
+        logout: 'Log out',
+        labelPropTitle: 'Property Title',
+        propTitlePlaceholder: 'Flat for rent at Mirpur 1 from 1st January 2027',
+        labelPropPhoto: 'Photos (Max 2, Auto Crop & ~50 KB)',
+        labelPropCategory: 'Category',
+        labelPropMonth: 'Available From Month',
+        propMonthPlaceholder: 'e.g. January 2027',
+        labelPropDivision: 'Division',
+        labelPropDistrict: 'District (64 Districts)',
+        labelPropZone: 'Zone / Area',
+        labelPropAddress: 'Full Address',
+        labelPropRent: 'Monthly Rent (৳)',
+        labelPropAdvance: 'Advance',
+        labelPropRooms: 'Rooms',
+        labelPropBalcony: 'Balcony',
+        labelPropBathrooms: 'Washrooms',
+        labelPropKitchens: 'Kitchens',
+        labelPropDrawing: 'Drawing Room',
+        labelPropDining: 'Dining Room',
+        labelPropWater: 'Water',
+        labelPropGarage: 'Garage',
+        labelPropGas: 'Gas',
+        labelPropElectricity: 'Electricity',
+        labelPropLift: 'Lift',
+        labelPropCctv: 'CCTV',
+        labelPropOwnerName: 'Owner Name',
+        labelPropPhone: 'Phone Number',
+        labelPropDesc: 'Additional Details',
+        cancelPost: 'Cancel',
+        publishPost: 'Publish Property',
+        allCategories: 'All Categories',
+        minRent: 'Min Rent (৳)',
+        maxRent: 'Max Rent (৳)',
+        selectOption: 'Select',
+        yes: 'Yes',
+        no: 'No'
       }
     };
 
@@ -864,7 +962,7 @@
     }
 
     let state = loadState();
-    let uploadedPropertyPhotoDataUrl = '';
+    let uploadedPropertyPhotosDataUrl = [];
     let secretClickCount = 0;
     let secretClickTimer = null;
 
@@ -872,12 +970,31 @@
       return state.ui?.lang === 'en' ? 'en' : 'bn';
     }
 
+    function translateValue(val) {
+      const s = String(val ?? '').trim();
+      if (!s) return '';
+      if (getLang() === 'en') {
+        const map = {
+          'আছে': 'Yes',
+          'নাই': 'No',
+          'লাইনের প্রিপেইড গ্যাস': 'Piped Prepaid Gas',
+          'লাইনের পোস্টপেইড গ্যাস': 'Piped Postpaid Gas',
+          'সিলিন্ডার গ্যাস': 'Cylinder Gas',
+          'প্রিপেইড মিটার': 'Prepaid Meter',
+          'পোস্টপেইড মিটার': 'Postpaid Meter',
+          'সাব-মিটার': 'Sub-meter',
+          'আলোচনা সাপেক্ষে': 'Negotiable'
+        };
+        return map[s] || s;
+      }
+      return s;
+    }
+
     function applyLanguage() {
       const lang = getLang();
       const t = I18N[lang];
       document.documentElement.lang = lang;
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setText('brandTitleText', t.brand);
+      const setText = (id, val) => { const el = document.getElementById(id); if (el && !el.hasAttribute('data-keep-brand')) el.textContent = val; };
       setText('nav-post-desktop', t.postProperty);
       setText('langToggleDesktop', t.langBtn);
       setText('mobLangLabel', t.mobLang);
@@ -896,10 +1013,57 @@
       setText('profilePhoneLabel', t.phoneLabel);
       setText('profileJoinedLabel', t.joinedLabel);
       setText('logoutBtn', t.logout);
+
+      setText('labelPropTitle', t.labelPropTitle);
+      const propTitle = document.getElementById('propTitle');
+      if (propTitle) propTitle.placeholder = t.propTitlePlaceholder;
+      setText('labelPropPhoto', t.labelPropPhoto);
+      setText('labelPropCategory', t.labelPropCategory);
+      setText('labelPropMonth', t.labelPropMonth);
+      const propMonth = document.getElementById('propAvailableMonth');
+      if (propMonth) propMonth.placeholder = t.propMonthPlaceholder;
+      setText('labelPropDivision', t.labelPropDivision);
+      setText('labelPropDistrict', t.labelPropDistrict);
+      setText('labelPropZone', t.labelPropZone);
+      setText('labelPropAddress', t.labelPropAddress);
+      setText('labelPropRent', t.labelPropRent);
+      setText('labelPropAdvance', t.labelPropAdvance);
+      setText('labelPropRooms', t.labelPropRooms);
+      setText('labelPropBalcony', t.labelPropBalcony);
+      setText('labelPropBathrooms', t.labelPropBathrooms);
+      setText('labelPropKitchens', t.labelPropKitchens);
+      setText('labelPropDrawing', t.labelPropDrawing);
+      setText('labelPropDining', t.labelPropDining);
+      setText('labelPropWater', t.labelPropWater);
+      setText('labelPropGarage', t.labelPropGarage);
+      setText('labelPropGas', t.labelPropGas);
+      setText('labelPropElectricity', t.labelPropElectricity);
+      setText('labelPropLift', t.labelPropLift);
+      setText('labelPropCctv', t.labelPropCctv);
+      setText('labelPropOwnerName', t.labelPropOwnerName);
+      setText('labelPropPhone', t.labelPropPhone);
+      setText('labelPropDesc', t.labelPropDesc);
+      setText('cancelPostBtn', t.cancelPost);
+      setText('publishPostBtn', t.publishPost);
+
+      const minR = document.getElementById('searchMinRent');
+      if (minR) minR.placeholder = t.minRent;
+      const maxR = document.getElementById('searchMaxRent');
+      if (maxR) maxR.placeholder = t.maxRent;
+
+      const catSelect = document.getElementById('searchCategory');
+      if (catSelect && catSelect.options[0]) catSelect.options[0].textContent = t.allCategories;
+
+      ['propWater', 'propGarage', 'propGas', 'propElectricity', 'propLift', 'propCctv'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (sel && sel.options[0] && sel.options[0].value === '') sel.options[0].textContent = t.selectOption;
+      });
+
       renderCategories();
       renderHomeListings();
       renderNotifications();
       if (state.ui.activeTab === 'profile') renderProfileDashboard();
+      lucide.createIcons();
     }
 
     function toggleLanguage() {
@@ -1273,11 +1437,28 @@
       }
 
       const passwordHash = await hashPassword(password);
-      state.registeredUsers.push({
+      const newUser = {
         name, phone, displayPhone: rawPhone, email, passwordHash,
         joinedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
         balance: 50, editsRemaining: 8, freePostsRemaining: FREE_POSTS_LIMIT, freeViewsRemaining: FREE_ADDRESS_VIEWS_LIMIT
-      });
+      };
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('app_users').upsert([{
+            phone,
+            display_phone: rawPhone,
+            name,
+            email,
+            password_hash: passwordHash,
+            joined_date: newUser.joinedDate,
+            balance: newUser.balance,
+            edits_remaining: newUser.editsRemaining,
+            free_posts_remaining: newUser.freePostsRemaining,
+            free_views_remaining: newUser.freeViewsRemaining
+          }], { onConflict: 'phone' });
+        } catch (err) { console.error(err); }
+      }
+      state.registeredUsers.push(newUser);
       saveState();
       switchAuthMode('login');
       document.getElementById('loginPhone').value = rawPhone;
@@ -1288,9 +1469,30 @@
       e.preventDefault();
       const phone = normalizePhone(document.getElementById('loginPhone').value);
       const password = document.getElementById('loginPassword').value;
-      const user = state.registeredUsers.find(u => normalizePhone(u.phone) === phone);
+      const pwHash = await hashPassword(password);
+      let user = state.registeredUsers.find(u => normalizePhone(u.phone) === phone);
+      if (!user && supabaseClient) {
+        try {
+          const { data } = await supabaseClient.from('app_users').select('*').eq('phone', phone).maybeSingle();
+          if (data) {
+            user = {
+              name: data.name || 'Member',
+              phone: normalizePhone(data.phone),
+              displayPhone: data.display_phone || data.phone,
+              email: data.email || '',
+              passwordHash: data.password_hash || '',
+              joinedDate: data.joined_date || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+              balance: Number(data.balance ?? 50),
+              editsRemaining: Number(data.edits_remaining ?? 8),
+              freePostsRemaining: Number(data.free_posts_remaining ?? FREE_POSTS_LIMIT),
+              freeViewsRemaining: Number(data.free_views_remaining ?? FREE_ADDRESS_VIEWS_LIMIT)
+            };
+            state.registeredUsers.push(user);
+          }
+        } catch (err) { console.error(err); }
+      }
       if (!user) return showToast('অ্যাকাউন্ট পাওয়া যায়নি');
-      if (user.passwordHash !== await hashPassword(password)) return showToast('পাসওয়ার্ড ভুল');
+      if (user.passwordHash !== pwHash) return showToast('পাসওয়ার্ড ভুল');
 
       if (supabaseClient && user.email) {
         await supabaseClient.auth.signInWithPassword({ email: user.email, password }).catch(() => {});
@@ -1374,8 +1576,12 @@
       const sel = state.ui.selectedCategory || 'ALL';
       const isEn = getLang() === 'en';
       document.getElementById('categoryGrid').innerHTML = CATEGORIES.map(c => `
-        <button onclick="handleCategorySelect('${c.id}')" class="p-2 sm:p-2.5 rounded-lg border text-xs sm:text-sm font-bold ${sel === c.id ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-800 border-slate-200'}">${isEn ? c.enLabel : c.label}</button>
+        <button onclick="handleCategorySelect('${c.id}')" class="p-2 sm:p-2.5 rounded-lg border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 ${sel === c.id ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-800 border-slate-200'}">
+          <i data-lucide="${c.icon}" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">${isEn ? c.enLabel : c.label}</span>
+        </button>
       `).join('');
+      lucide.createIcons();
     }
 
     function handleCategorySelect(cat) {
@@ -1390,33 +1596,76 @@
       if (!document.getElementById('propPhone').value) document.getElementById('propPhone').value = state.user.displayPhone || state.user.phone || '';
     }
 
+    function compressImageToTargetKB(img, targetKB = 50) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 450;
+      const ctx = canvas.getContext('2d');
+      const sr = img.width / img.height, tr = 800 / 450;
+      let sw = img.width, sh = img.height, sx = 0, sy = 0;
+      if (sr > tr) { sw = sh * tr; sx = (img.width - sw) / 2; } else { sh = sw / tr; sy = (img.height - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 800, 450);
+
+      let quality = 0.85;
+      let dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const approxBytes = (d) => Math.round((d.length - 'data:image/jpeg;base64,'.length) * 0.75);
+
+      while (approxBytes(dataUrl) > targetKB * 1024 && quality > 0.25) {
+        quality -= 0.08;
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+      }
+      return dataUrl;
+    }
+
+    function renderPhotoPreviews() {
+      const wrap = document.getElementById('propPhotoPreviewWrap');
+      if (!uploadedPropertyPhotosDataUrl.length) {
+        wrap.innerHTML = '';
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.innerHTML = uploadedPropertyPhotosDataUrl.map((src, idx) => `
+        <div class="relative w-36 h-24 rounded-lg overflow-hidden border border-slate-300">
+          <img src="${src}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removePropertyPhoto(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold">×</button>
+        </div>
+      `).join('');
+      wrap.classList.remove('hidden');
+    }
+
     function handlePropertyPhotoChange(e) {
-      const file = e.target.files?.[0];
-      if (!file) return clearPropertyPhoto();
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 800; canvas.height = 450;
-          const ctx = canvas.getContext('2d');
-          const sr = img.width / img.height, tr = 800 / 450;
-          let sw = img.width, sh = img.height, sx = 0, sy = 0;
-          if (sr > tr) { sw = sh * tr; sx = (img.width - sw) / 2; } else { sh = sw / tr; sy = (img.height - sh) / 2; }
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 800, 450);
-          uploadedPropertyPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
-          document.getElementById('propPhotoPreviewImg').src = uploadedPropertyPhotoDataUrl;
-          document.getElementById('propPhotoPreviewWrap').classList.remove('hidden');
+      const files = Array.from(e.target.files || []).slice(0, 2);
+      if (!files.length) return;
+      if ((e.target.files?.length || 0) > 2) {
+        showToast('সর্বোচ্চ ২টি ছবি আপলোড করা যাবে।');
+      }
+      uploadedPropertyPhotosDataUrl = [];
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const compressed = compressImageToTargetKB(img, 50);
+            if (uploadedPropertyPhotosDataUrl.length < 2) {
+              uploadedPropertyPhotosDataUrl.push(compressed);
+              renderPhotoPreviews();
+            }
+          };
+          img.src = ev.target.result;
         };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removePropertyPhoto(index) {
+      uploadedPropertyPhotosDataUrl.splice(index, 1);
+      renderPhotoPreviews();
     }
 
     function clearPropertyPhoto() {
-      uploadedPropertyPhotoDataUrl = '';
+      uploadedPropertyPhotosDataUrl = [];
       document.getElementById('propPhotoInput').value = '';
-      document.getElementById('propPhotoPreviewWrap').classList.add('hidden');
+      renderPhotoPreviews();
     }
 
     async function handlePublishProperty(e) {
@@ -1430,15 +1679,23 @@
       }
 
       const id = 'prop-' + Date.now();
-      let imageUrl = uploadedPropertyPhotoDataUrl || '';
-      if (supabaseClient && uploadedPropertyPhotoDataUrl) {
-        try {
-          const blob = await (await fetch(uploadedPropertyPhotoDataUrl)).blob();
-          const path = `listings/${id}.jpg`;
-          const { error } = await supabaseClient.storage.from('listing-images').upload(path, blob, { contentType: 'image/jpeg' });
-          if (!error) imageUrl = supabaseClient.storage.from('listing-images').getPublicUrl(path).data.publicUrl;
-        } catch (err) { console.error(err); }
+      const photos = [...uploadedPropertyPhotosDataUrl];
+      let imageUrl = photos[0] || '';
+      const imageUrls = [];
+
+      for (let i = 0; i < photos.length; i++) {
+        let url = photos[i];
+        if (supabaseClient) {
+          try {
+            const blob = await (await fetch(photos[i])).blob();
+            const path = `listings/${id}_${i + 1}.jpg`;
+            const { error } = await supabaseClient.storage.from('listing-images').upload(path, blob, { contentType: 'image/jpeg' });
+            if (!error) url = supabaseClient.storage.from('listing-images').getPublicUrl(path).data.publicUrl;
+          } catch (err) { console.error(err); }
+        }
+        imageUrls.push(url);
       }
+      if (imageUrls.length) imageUrl = imageUrls[0];
 
       const division = document.getElementById('propDivision').value.trim();
       const district = document.getElementById('propDistrict').value.trim();
@@ -1447,32 +1704,50 @@
       commitCustomOption('propZone', 'propZoneCustom', 'zone', district, false);
 
       const composedArea = [zoneName, district, division].filter(Boolean).join(', ');
+      const rentRaw = document.getElementById('propRent').value.trim();
+      const roomsRaw = document.getElementById('propBedrooms').value.trim();
+      const balconyRaw = document.getElementById('propBalconies').value.trim();
+      const bathRaw = document.getElementById('propBathrooms').value.trim();
+      const kitchenRaw = document.getElementById('propKitchens').value.trim();
+      const drawingRaw = document.getElementById('propDrawingRooms').value.trim();
+      const diningRaw = document.getElementById('propDiningRooms').value.trim();
+      const waterVal = document.getElementById('propWater').value;
+      const garageVal = document.getElementById('propGarage').value;
+      const gasVal = document.getElementById('propGas').value;
+      const elecVal = document.getElementById('propElectricity').value;
+      const liftVal = document.getElementById('propLift').value;
+      const cctvVal = document.getElementById('propCctv').value;
+
       const payload = {
         id,
-        title: document.getElementById('propTitle').value.trim(),
+        title: document.getElementById('propTitle').value.trim() || 'To-Let',
         category: document.getElementById('propCategory').value,
+        available_month: document.getElementById('propAvailableMonth').value.trim(),
         division,
         district,
         zone_name: zoneName,
         area: composedArea,
         address: document.getElementById('propAddress').value.trim(),
-        rent: Number(document.getElementById('propRent').value) || 0,
-        advance: document.getElementById('propAdvance').value.trim() || 'আলোচনা সাপেক্ষে',
+        rent: rentRaw !== '' ? Number(rentRaw) : null,
+        advance: document.getElementById('propAdvance').value.trim(),
         owner_name: document.getElementById('propOwnerName').value.trim(),
         owner_phone: document.getElementById('propPhone').value.trim(),
         owner_phone_key: normalizePhone(state.user.phone),
         description: document.getElementById('propDesc').value.trim(),
         image_url: imageUrl,
-        bedrooms: Number(document.getElementById('propBedrooms').value) || 0,
-        bathrooms: Number(document.getElementById('propBathrooms').value) || 0,
-        kitchens: Number(document.getElementById('propKitchens').value) || 0,
-        drawing_rooms: Number(document.getElementById('propDrawingRooms').value) || 0,
-        dining_rooms: Number(document.getElementById('propDiningRooms').value) || 0,
-        has_garage: document.getElementById('propGarage').value === 'আছে',
-        gas_type: document.getElementById('propGas').value,
-        electricity_type: document.getElementById('propElectricity').value,
-        has_lift: document.getElementById('propLift').value === 'আছে',
-        has_cctv: document.getElementById('propCctv').value === 'আছে',
+        image_urls: imageUrls,
+        bedrooms: roomsRaw !== '' ? Number(roomsRaw) : null,
+        balconies: balconyRaw !== '' ? Number(balconyRaw) : null,
+        bathrooms: bathRaw !== '' ? Number(bathRaw) : null,
+        kitchens: kitchenRaw !== '' ? Number(kitchenRaw) : null,
+        drawing_rooms: drawingRaw !== '' ? Number(drawingRaw) : null,
+        dining_rooms: diningRaw !== '' ? Number(diningRaw) : null,
+        water_status: waterVal,
+        has_garage: garageVal === '' ? null : (garageVal === 'আছে'),
+        gas_type: gasVal,
+        electricity_type: elecVal,
+        has_lift: liftVal === '' ? null : (liftVal === 'আছে'),
+        has_cctv: cctvVal === '' ? null : (cctvVal === 'আছে'),
         status: 'Available',
         approval_status: 'pending',
         verified: false,
@@ -1514,6 +1789,24 @@
       return expanded.some(t => hay.includes(t));
     }
 
+    function buildFilledSpecsList(p, isEn) {
+      const items = [];
+      if (p.available_month) items.push(`${isEn ? 'Month' : 'মাস'}: <strong>${escapeHtml(p.available_month)}</strong>`);
+      if (p.bedrooms !== null && p.bedrooms !== undefined && p.bedrooms !== '') items.push(`${isEn ? 'Rooms' : 'রুম'}: <strong>${p.bedrooms}</strong>`);
+      if (p.balconies !== null && p.balconies !== undefined && p.balconies !== '') items.push(`${isEn ? 'Balcony' : 'বারান্দা'}: <strong>${p.balconies}</strong>`);
+      if (p.bathrooms !== null && p.bathrooms !== undefined && p.bathrooms !== '') items.push(`${isEn ? 'Washroom' : 'বাথরুম'}: <strong>${p.bathrooms}</strong>`);
+      if (p.kitchens !== null && p.kitchens !== undefined && p.kitchens !== '') items.push(`${isEn ? 'Kitchen' : 'কিচেন'}: <strong>${p.kitchens}</strong>`);
+      if (p.drawing_rooms !== null && p.drawing_rooms !== undefined && p.drawing_rooms !== '') items.push(`${isEn ? 'Drawing' : 'ড্রয়িং'}: <strong>${p.drawing_rooms}</strong>`);
+      if (p.dining_rooms !== null && p.dining_rooms !== undefined && p.dining_rooms !== '') items.push(`${isEn ? 'Dining' : 'ডাইনিং'}: <strong>${p.dining_rooms}</strong>`);
+      if (p.gas_type) items.push(`${isEn ? 'Gas' : 'গ্যাস'}: <strong>${escapeHtml(translateValue(p.gas_type))}</strong>`);
+      if (p.electricity_type) items.push(`${isEn ? 'Electricity' : 'বিদ্যুৎ'}: <strong>${escapeHtml(translateValue(p.electricity_type))}</strong>`);
+      if (p.water_status) items.push(`${isEn ? 'Water' : 'পানি'}: <strong>${escapeHtml(translateValue(p.water_status))}</strong>`);
+      if (p.has_garage !== null && p.has_garage !== undefined) items.push(`${isEn ? 'Garage' : 'গ্যারেজ'}: <strong>${p.has_garage ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong>`);
+      if (p.has_lift !== null && p.has_lift !== undefined) items.push(`${isEn ? 'Lift' : 'লিফট'}: <strong>${p.has_lift ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong>`);
+      if (p.has_cctv !== null && p.has_cctv !== undefined) items.push(`${isEn ? 'CCTV' : 'সিসি ক্যামেরা'}: <strong>${p.has_cctv ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong>`);
+      return items;
+    }
+
     function renderHomeListings() {
       const isEn = getLang() === 'en';
       const kw = (document.getElementById('searchKeyword')?.value || '').toLowerCase().trim();
@@ -1544,22 +1837,22 @@
         ? `<div class="col-span-full bg-white p-8 rounded-xl border text-center text-sm text-slate-500">${isEn ? 'No approved properties found.' : 'কোনো Approved প্রোপার্টি পাওয়া যায়নি।'}</div>`
         : list.map(p => {
           const saved = state.savedIds.includes(p.id);
-          const isMine = normalizePhone(p.owner_phone_key) === normalizePhone(state.user.phone);
-          const unlocked = state.unlockedIds.includes(p.id) || isMine;
+          const catObj = CATEGORIES.find(c => c.id === p.category);
+          const catText = catObj ? (isEn ? catObj.enLabel : catObj.label) : p.category;
+          const specs = buildFilledSpecsList(p, isEn);
+          const hasRent = p.rent !== null && p.rent !== undefined && p.rent !== '' && Number(p.rent) > 0;
           return `
           <article class="bg-white rounded-xl border border-slate-200 overflow-hidden">
             ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" class="w-full h-40 object-cover" />` : `<div class="h-40 bg-brand-700"></div>`}
             <div class="p-4 space-y-1.5">
               <div class="flex justify-between items-center text-xs font-bold text-brand-700">
-                <span>${escapeHtml(p.category)} • ${escapeHtml(p.area)}</span>
-                <button onclick="toggleSaveListing('${p.id}')" class="text-xs px-2 py-0.5 rounded border ${saved ? 'bg-amber-100 border-amber-300' : 'bg-slate-50'}">${saved ? 'Saved' : 'Save'}</button>
+                <span>${escapeHtml(catText)}${p.area ? ` • ${escapeHtml(p.area)}` : ''}</span>
+                <button onclick="toggleSaveListing('${p.id}')" class="text-xs px-2 py-0.5 rounded border ${saved ? 'bg-amber-100 border-amber-300' : 'bg-slate-50'}">${saved ? (isEn ? 'Saved' : 'Saved') : (isEn ? 'Save' : 'Save')}</button>
               </div>
               <h4 class="font-bold text-base text-slate-900">${escapeHtml(p.title)}</h4>
-              <p class="text-xs text-slate-600">${isEn ? 'Address' : 'ঠিকানা'}: <strong>${unlocked ? escapeHtml(p.address || '') : (isEn ? 'Locked (Pay to view)' : 'লক করা (পে করে দেখুন)')}</strong></p>
-              <p class="text-xs text-slate-600">${isEn ? 'Bed' : 'বেড'}: ${p.bedrooms ?? 0}, ${isEn ? 'Bath' : 'বাথ'}: ${p.bathrooms ?? 0}, ${isEn ? 'Kitchen' : 'কিচেন'}: ${p.kitchens ?? 0}, ${isEn ? 'Drawing' : 'ড্রয়িং'}: ${p.drawing_rooms ?? 0}, ${isEn ? 'Dining' : 'ডাইনিং'}: ${p.dining_rooms ?? 0}</p>
-              <p class="text-xs text-slate-600">${isEn ? 'Garage' : 'গ্যারেজ'}: <strong>${p.has_garage ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong> • ${isEn ? 'Gas' : 'গ্যাস'}: <strong>${escapeHtml(p.gas_type || 'নাই')}</strong> • ${isEn ? 'Electricity' : 'বিদ্যুৎ'}: <strong>${escapeHtml(p.electricity_type || 'প্রিপেইড মিটার')}</strong> • ${isEn ? 'Lift' : 'লিফট'}: <strong>${p.has_lift ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong> • ${isEn ? 'CCTV' : 'সিসি ক্যামেরা'}: <strong>${p.has_cctv ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong></p>
+              ${specs.length ? `<p class="text-xs text-slate-600">${specs.join(' • ')}</p>` : ''}
               <div class="pt-2 border-t flex justify-between items-center">
-                <span class="font-bold text-brand-700">${formatBDT(p.rent)}/${isEn ? 'mo' : 'মাস'}</span>
+                ${hasRent ? `<span class="font-bold text-brand-700">${formatBDT(p.rent)}/${isEn ? 'mo' : 'মাস'}</span>` : `<span></span>`}
                 <button onclick="openPropertyDetail('${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">${isEn ? 'Details' : 'বিস্তারিত'}</button>
               </div>
             </div>
@@ -1583,17 +1876,21 @@
       const unlocked = state.unlockedIds.includes(id) || isMine;
       saveState(); renderHeader();
 
+      const specs = buildFilledSpecsList(p, isEn);
+      const hasRent = p.rent !== null && p.rent !== undefined && p.rent !== '' && Number(p.rent) > 0;
+      const photos = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls : (p.image_url ? [p.image_url] : []);
+
       document.getElementById('propertyModalCard').innerHTML = `
         <div class="p-5 space-y-3">
           <div class="flex justify-between items-start">
             <h3 class="text-lg font-bold">${escapeHtml(p.title)}</h3>
             <button onclick="document.getElementById('propertyModal').classList.add('hidden')" class="font-bold text-lg">×</button>
           </div>
-          <p class="text-sm text-slate-600">${escapeHtml(p.area)} • ${isEn ? 'Address' : 'ঠিকানা'}: <strong>${unlocked ? escapeHtml(p.address || '') : (isEn ? 'Locked (Pay to view full address)' : 'লক করা (পে করলে পুরো ঠিকানা দেখাবে)')}</strong></p>
-          <p class="text-sm">${isEn ? 'Rent' : 'ভাড়া'}: <strong>${formatBDT(p.rent)}/${isEn ? 'month' : 'মাস'}</strong> • ${isEn ? 'Advance' : 'অগ্রিম'}: ${escapeHtml(p.advance)}</p>
-          <p class="text-sm">${isEn ? 'Bedrooms' : 'বেডরুম'}: ${p.bedrooms ?? 0} | ${isEn ? 'Bathrooms' : 'ওয়াশরুম'}: ${p.bathrooms ?? 0} | ${isEn ? 'Kitchens' : 'কিচেন'}: ${p.kitchens ?? 0} | ${isEn ? 'Drawing' : 'ড্রয়িং'}: ${p.drawing_rooms ?? 0} | ${isEn ? 'Dining' : 'ডাইনিং'}: ${p.dining_rooms ?? 0}</p>
-          <p class="text-sm">${isEn ? 'Garage' : 'গ্যারেজ'}: <strong>${p.has_garage ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong> • ${isEn ? 'Gas' : 'গ্যাস'}: <strong>${escapeHtml(p.gas_type || 'নাই')}</strong> • ${isEn ? 'Electricity' : 'বিদ্যুৎ'}: <strong>${escapeHtml(p.electricity_type || 'প্রিপেইড মিটার')}</strong> • ${isEn ? 'Lift' : 'লিফট'}: <strong>${p.has_lift ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong> • ${isEn ? 'CCTV' : 'সিসি ক্যামেরা'}: <strong>${p.has_cctv ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong></p>
-          <p class="text-sm text-slate-700">${escapeHtml(p.description || '')}</p>
+          ${photos.length ? `<div class="grid grid-cols-${photos.length > 1 ? '2' : '1'} gap-2">${photos.map(u => `<img src="${escapeHtml(u)}" class="w-full h-40 object-cover rounded-lg" />`).join('')}</div>` : ''}
+          <p class="text-sm text-slate-600">${escapeHtml(p.area || '')}${p.address ? ` • ${isEn ? 'Address' : 'ঠিকানা'}: <strong>${unlocked ? escapeHtml(p.address) : (isEn ? 'Locked (Pay to view full address)' : 'লক করা (পে করলে পুরো ঠিকানা দেখাবে)')}</strong>` : ''}</p>
+          ${(hasRent || p.advance) ? `<p class="text-sm">${hasRent ? `${isEn ? 'Rent' : 'ভাড়া'}: <strong>${formatBDT(p.rent)}/${isEn ? 'month' : 'মাস'}</strong>` : ''}${p.advance ? `${hasRent ? ' • ' : ''}${isEn ? 'Advance' : 'অগ্রিম'}: ${escapeHtml(translateValue(p.advance))}` : ''}</p>` : ''}
+          ${specs.length ? `<p class="text-sm">${specs.join(' | ')}</p>` : ''}
+          ${p.description ? `<p class="text-sm text-slate-700">${escapeHtml(p.description)}</p>` : ''}
           <div class="p-3 rounded-lg bg-slate-100 flex flex-wrap justify-between items-center gap-2">
             <span class="text-sm font-bold">${unlocked ? `${escapeHtml(p.owner_name || '')} — ${escapeHtml(p.owner_phone || '')}` : (isEn ? 'Address & contact locked' : 'ঠিকানা ও যোগাযোগ লক করা')}</span>
             ${unlocked ? '' : `<button onclick="unlockContact('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-bold">${state.user.freeViewsRemaining > 0 ? (isEn ? 'View Free Address' : 'ফ্রি ঠিকানা দেখুন') : (isEn ? `View Address (৳${UNLOCK_ADDRESS_COST_TAKA})` : `ঠিকানা দেখুন (৳${UNLOCK_ADDRESS_COST_TAKA})`)}</button>`}
@@ -1661,10 +1958,10 @@
         panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Orders</h3>` + (state.orders.length ? state.orders.map(o => `<div class="p-3 border rounded-lg mb-2 flex justify-between text-sm"><span>${escapeHtml(o.item)}</span><strong>${escapeHtml(o.amount)} (${escapeHtml(o.status)})</strong></div>`).join('') : '<p class="text-sm text-slate-500">কোনো অর্ডার নেই।</p>');
       } else if (sec === 'properties') {
         const mine = state.properties.filter(p => normalizePhone(p.owner_phone_key) === normalizePhone(state.user.phone));
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Properties</h3>` + (mine.length ? mine.map(p => `<div class="p-3 border rounded-lg mb-2 flex justify-between text-sm"><span>${escapeHtml(p.title)} (${escapeHtml(p.approval_status || 'pending')})</span><strong>${formatBDT(p.rent)}</strong></div>`).join('') : '<p class="text-sm text-slate-500">আপনার কোনো প্রোপার্টি নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Properties</h3>` + (mine.length ? mine.map(p => `<div class="p-3 border rounded-lg mb-2 flex justify-between text-sm"><span>${escapeHtml(p.title)} (${escapeHtml(p.approval_status || 'pending')})</span><strong>${p.rent ? formatBDT(p.rent) : ''}</strong></div>`).join('') : '<p class="text-sm text-slate-500">আপনার কোনো প্রোপার্টি নেই।</p>');
       } else if (sec === 'saved') {
         const list = state.properties.filter(p => state.savedIds.includes(p.id));
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Saved Listings</h3>` + (list.length ? list.map(p => `<div onclick="openPropertyDetail('${p.id}')" class="p-3 border rounded-lg mb-2 cursor-pointer text-sm font-bold">${escapeHtml(p.title)} — ${formatBDT(p.rent)}</div>`).join('') : '<p class="text-sm text-slate-500">কোনো Saved লিস্টিং নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Saved Listings</h3>` + (list.length ? list.map(p => `<div onclick="openPropertyDetail('${p.id}')" class="p-3 border rounded-lg mb-2 cursor-pointer text-sm font-bold">${escapeHtml(p.title)}${p.rent ? ` — ${formatBDT(p.rent)}` : ''}</div>`).join('') : '<p class="text-sm text-slate-500">কোনো Saved লিস্টিং নেই।</p>');
       } else if (sec === 'unlocked') {
         const list = state.properties.filter(p => state.unlockedIds.includes(p.id));
         panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Unlocked Listings</h3>` + (list.length ? list.map(p => `<div class="p-3 border rounded-lg mb-2 text-sm"><strong>${escapeHtml(p.title)}</strong> — ${escapeHtml(p.address || '')} (${escapeHtml(p.owner_phone || '')})</div>`).join('') : '<p class="text-sm text-slate-500">কোনো Unlocked লিস্টিং নেই।</p>');
@@ -1756,6 +2053,7 @@
       document.getElementById('adminEditRent').value = Number(p.rent) || 0;
       document.getElementById('adminEditAdvance').value = p.advance || '';
       document.getElementById('adminEditBedrooms').value = Number(p.bedrooms) || 0;
+      document.getElementById('adminEditBalconies').value = Number(p.balconies) || 0;
       document.getElementById('adminEditBathrooms').value = Number(p.bathrooms) || 0;
       document.getElementById('adminEditKitchens').value = Number(p.kitchens) || 0;
       document.getElementById('adminEditDrawing').value = Number(p.drawing_rooms) || 0;
@@ -1800,6 +2098,7 @@
         rent: Number(document.getElementById('adminEditRent').value) || 0,
         advance: document.getElementById('adminEditAdvance').value.trim() || 'আলোচনা সাপেক্ষে',
         bedrooms: Number(document.getElementById('adminEditBedrooms').value) || 0,
+        balconies: Number(document.getElementById('adminEditBalconies').value) || 0,
         bathrooms: Number(document.getElementById('adminEditBathrooms').value) || 0,
         kitchens: Number(document.getElementById('adminEditKitchens').value) || 0,
         drawing_rooms: Number(document.getElementById('adminEditDrawing').value) || 0,

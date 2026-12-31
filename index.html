@@ -63,12 +63,12 @@
   <div id="authGateScreen" class="min-h-screen w-full bg-slate-900 items-center justify-center p-3 sm:p-6">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-pop">
       <div class="flex items-center gap-3 mb-5">
-        <div class="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center font-bold overflow-hidden shrink-0">
+        <div class="w-14 h-14 rounded-xl bg-black text-white flex items-center justify-center font-bold overflow-hidden shrink-0">
           <img id="authLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
-          <i id="authLogoIcon" data-lucide="home" class="w-6 h-6"></i>
+          <i id="authLogoIcon" data-lucide="home" class="w-7 h-7"></i>
         </div>
         <div>
-          <h1 data-keep-brand="true" class="font-bold text-xl text-slate-900">To-Let | বাসা খুঁজুন</h1>
+          <h1 data-keep-brand="true" class="font-bold text-2xl text-slate-900">To-Let | বাসা খুঁজুন</h1>
           <p class="text-xs text-slate-500">রেজিস্ট্রেশন সম্পন্ন করে ফোন নম্বর ও পাসওয়ার্ড দিয়ে লগ ইন করুন</p>
         </div>
       </div>
@@ -115,25 +115,25 @@
   <!-- MAIN APP SHELL -->
   <div id="appShell" class="flex-1 flex flex-col">
 
-    <!-- Header (Home Icon -> Post Property -> Notification Icon -> Language Toggle -> Member) -->
+    <!-- Header -->
     <header class="sticky top-0 z-40 header-black-red-blend text-white border-b border-slate-800 shadow-xs">
-      <div class="w-full px-1.5 sm:px-3 flex items-center justify-between h-16 sm:h-18 gap-1.5">
-        <button onclick="switchTab('home')" aria-label="Home" class="flex items-center gap-2.5 text-left min-w-0 text-white shrink-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-black text-white flex items-center justify-center overflow-hidden shrink-0">
+      <div class="w-full px-2 sm:px-4 flex items-center justify-between h-20 sm:h-24 gap-2">
+        <button onclick="switchTab('home')" aria-label="Home" class="flex items-center gap-3 text-left min-w-0 text-white shrink-0">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-black text-white flex items-center justify-center overflow-hidden shrink-0">
             <img id="headerLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
-            <i id="headerLogoIcon" data-lucide="home" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+            <i id="headerLogoIcon" data-lucide="home" class="w-8 h-8 sm:w-9 sm:h-9"></i>
           </div>
-          <span id="brandTitleText" data-keep-brand="true" class="font-bold text-lg sm:text-2xl text-white whitespace-nowrap">To-Let | বাসা খুঁজুন</span>
+          <span id="brandTitleText" data-keep-brand="true" class="font-bold text-xl sm:text-3xl text-white whitespace-nowrap">To-Let | বাসা খুঁজুন</span>
         </button>
 
-        <nav class="hidden md:flex items-center gap-1 bg-black/40 p-1 rounded-xl shrink-0">
-          <button id="nav-post-desktop" onclick="switchTab('post')" class="px-3.5 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15">Post Property</button>
+        <nav class="hidden md:flex items-center gap-1.5 bg-black/40 p-1.5 rounded-xl shrink-0">
+          <button id="nav-post-desktop" onclick="switchTab('post')" class="px-4 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15">Post Property</button>
           <button id="nav-notifications-desktop" onclick="switchTab('notifications')" aria-label="Notifications" class="relative px-3.5 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15 flex items-center justify-center">
             <i data-lucide="bell" class="w-4 h-4"></i>
             <span id="desktopNotifBadge" class="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white">0</span>
           </button>
-          <button id="langToggleDesktop" type="button" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 hover:bg-slate-100">English</button>
-          <button id="nav-profile-desktop" onclick="switchTab('profile')" class="px-3.5 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15">Member</button>
+          <button id="langToggleDesktop" type="button" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 hover:bg-slate-100">English</button>
+          <button id="nav-profile-desktop" onclick="switchTab('profile')" class="px-4 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/15">Member</button>
         </nav>
 
         <div id="headerUserAction" class="hidden"></div>
@@ -141,10 +141,10 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-4 sm:py-5 pb-20 md:pb-12">
+    <main id="mainContentContainer" class="flex-1 w-full mx-auto px-2 sm:px-3 py-4 sm:py-5 pb-20 md:pb-12">
 
       <!-- VIEW 1: HOME -->
-      <section id="view-home" class="space-y-5 sm:space-y-6">
+      <section id="view-home" class="max-w-7xl mx-auto space-y-5 sm:space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3">
           <h2 id="homeSearchHeading" class="text-base sm:text-lg font-bold text-slate-900">বাসা বা স্পেস খুঁজুন</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -168,14 +168,14 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <select id="searchCategory" onchange="handleCategorySelect(this.value)" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
               <option value="ALL">সব ক্যাটাগরি</option>
-              <option value="Flat">ফ্ল্যাট (Flat)</option>
-              <option value="Family">ফ্যামিলি (Family)</option>
-              <option value="Sublet">সাবলেট (Sublet)</option>
-              <option value="Bachelor Room">ব্যাচেলর রুম (Bachelor Room)</option>
-              <option value="Bachelor Seat">ব্যাচেলর সিট (Bachelor Seat)</option>
-              <option value="Hotel">হোটেল (Hotel)</option>
-              <option value="Office">অফিস (Office)</option>
-              <option value="Shop">শপ (Shop)</option>
+              <option value="Flat">ফ্ল্যাট</option>
+              <option value="Family">ফ্যামিলি</option>
+              <option value="Sublet">সাবলেট</option>
+              <option value="Bachelor Room">ব্যাচেলর রুম</option>
+              <option value="Bachelor Seat">ব্যাচেলর সিট</option>
+              <option value="Hotel">হোটেল</option>
+              <option value="Office">অফিস</option>
+              <option value="Shop">শপ</option>
             </select>
             <input id="searchMinRent" type="number" min="0" oninput="renderHomeListings()" placeholder="সর্বনিম্ন ভাড়া (৳)" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             <input id="searchMaxRent" type="number" min="0" oninput="renderHomeListings()" placeholder="সর্বোচ্চ ভাড়া (৳)" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
@@ -194,23 +194,24 @@
       </section>
 
       <!-- VIEW 2: POST PROPERTY -->
-      <section id="view-post" class="hidden max-w-3xl mx-auto space-y-5">
+      <section id="view-post" class="hidden w-full space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="postFormHeading" class="text-lg sm:text-xl font-bold text-slate-900">নতুন প্রোপার্টি পোস্ট করুন</h2>
+          <h2 id="postFormHeading" class="text-lg sm:text-xl font-bold text-slate-900 underline decoration-2 underline-offset-4">নতুন প্রোপার্টি পোস্ট করুন</h2>
           <span id="postFormFreeBadge" class="hidden"></span>
         </div>
 
         <div id="postCreditNotice" class="hidden"></div>
 
-        <form id="postPropertyForm" onsubmit="handlePublishProperty(event)" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <form id="postPropertyForm" onsubmit="handlePublishProperty(event)" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 w-full">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div class="sm:col-span-2">
               <label id="labelPropTitle" class="block text-sm font-bold text-slate-800 mb-1">প্রোপার্টির শিরোনাম</label>
-              <input id="propTitle" type="text" placeholder="১লা জানুয়ারি ২০২৭ হতে মিরপুর ১ এ ফ্ল্যাট ভাড়া হবে" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <input id="propTitle" type="text" placeholder="১লা জানুয়ারি ২০২৭ ইং হতে মিরপুর-১ এ ফ্ল্যাট বাসায় এটাচড বারান্দা ও ওয়াশরুম/বাথরুম সহ মনোরম পরিবেশে ১/২ রুম ভাড়া দেওয়া হবে। চাকরিজীবী মহিলা/ছোট পরিবার/ছাত্রী)। নমুনা হিসেবে দুটি থাকবে (সর্বোচ্চ ২টি)।" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <p id="propTitleSampleNote" class="hidden"></p>
             </div>
 
             <div class="sm:col-span-2">
-              <label id="labelPropPhoto" class="block text-sm font-bold text-slate-800 mb-1">ছবি (সর্বোচ্চ ২টি, অটো ক্রপ ও ~৫০ KB)</label>
+              <label id="labelPropPhoto" class="block text-sm font-bold text-slate-800 mb-1">ছবি (সর্বোচ্চ ২টি)</label>
               <input id="propPhotoInput" type="file" accept="image/*" multiple onchange="handlePropertyPhotoChange(event)" class="block w-full text-sm" />
               <div id="propPhotoPreviewWrap" class="hidden mt-2 flex flex-wrap gap-2"></div>
             </div>
@@ -230,8 +231,73 @@
             </div>
 
             <div>
+              <label id="labelPropGender" class="block text-sm font-bold text-slate-800 mb-1">জেন্ডার (Gender)</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propGenderSelect" onchange="syncComboSelectToInput('propGenderSelect','propGender')" class="sm:w-36 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Family">Family</option>
+                </select>
+                <input id="propGender" type="text" list="genderOptionsList" placeholder="Male / Female / Family বা হাতে লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="genderOptionsList">
+                  <option value="Male"></option>
+                  <option value="Female"></option>
+                  <option value="Family"></option>
+                  <option value="পুরুষ"></option>
+                  <option value="মহিলা"></option>
+                  <option value="পরিবার"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div>
               <label id="labelPropMonth" class="block text-sm font-bold text-slate-800 mb-1">কোন মাস থেকে ভাড়া হবে</label>
-              <input id="propAvailableMonth" type="text" placeholder="যেমন: জানুয়ারি ২০২৭" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propAvailableMonthSelect" onchange="syncComboSelectToInput('propAvailableMonthSelect','propAvailableMonth')" class="sm:w-36 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="January 2027">January 2027</option>
+                  <option value="February 2027">February 2027</option>
+                  <option value="March 2027">March 2027</option>
+                  <option value="April 2027">April 2027</option>
+                  <option value="May 2027">May 2027</option>
+                  <option value="June 2027">June 2027</option>
+                </select>
+                <input id="propAvailableMonth" type="text" list="monthOptionsList" placeholder="যেমন: জানুয়ারি ২০২৭" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="monthOptionsList">
+                  <option value="জানুয়ারি ২০২৭"></option>
+                  <option value="ফেব্রুয়ারি ২০২৭"></option>
+                  <option value="মার্চ ২০২৭"></option>
+                  <option value="January 2027"></option>
+                  <option value="February 2027"></option>
+                  <option value="March 2027"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div>
+              <label id="labelPropFloorLevel" class="block text-sm font-bold text-slate-800 mb-1">ফ্লোর লেভেল (Floor Level)</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propFloorLevelSelect" onchange="syncComboSelectToInput('propFloorLevelSelect','propFloorLevel')" class="sm:w-36 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="Ground Floor">Ground Floor</option>
+                  <option value="1st Floor">1st Floor</option>
+                  <option value="2nd Floor">2nd Floor</option>
+                  <option value="3rd Floor">3rd Floor</option>
+                  <option value="4th Floor">4th Floor</option>
+                  <option value="5th Floor">5th Floor</option>
+                </select>
+                <input id="propFloorLevel" type="text" list="floorOptionsList" placeholder="2nd Floor / ২য় তলা" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="floorOptionsList">
+                  <option value="Ground Floor"></option>
+                  <option value="1st Floor"></option>
+                  <option value="2nd Floor"></option>
+                  <option value="গ্রাউন্ড ফ্লোর"></option>
+                  <option value="১ম তলা"></option>
+                  <option value="২য় তলা"></option>
+                  <option value="৩য় তলা"></option>
+                </datalist>
+              </div>
             </div>
 
             <div>
@@ -244,114 +310,288 @@
               <select id="propDistrict" onchange="handlePostDistrictChange()" disabled class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-100"></select>
             </div>
 
-            <div id="wrap-propZone" class="hidden">
+            <div id="wrap-propZone" class="hidden sm:col-span-2">
               <label id="labelPropZone" class="block text-sm font-bold text-slate-800 mb-1">জোন / এলাকা (থানা, পৌরসভা ও প্রধান এলাকা)</label>
               <div class="flex flex-col sm:flex-row gap-1.5">
                 <select id="propZone" onchange="handlePostZoneChange()" disabled class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-100"></select>
-                <input id="propZoneCustom" type="text" onblur="commitPostCustom('propZone','propZoneCustom','zone',document.getElementById('propDistrict').value)" onkeydown="if(event.key==='Enter'){event.preventDefault();commitPostCustom('propZone','propZoneCustom','zone',document.getElementById('propDistrict').value);}" placeholder="থানা/পৌরসভা/এলাকা লিখে Enter দিন" class="hidden sm:w-48 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <input id="propZoneCustom" type="text" onblur="commitPostCustom('propZone','propZoneCustom','zone',document.getElementById('propDistrict').value)" onkeydown="if(event.key==='Enter'){event.preventDefault();commitPostCustom('propZone','propZoneCustom','zone',document.getElementById('propDistrict').value);}" placeholder="থানা/পৌরসভা/এলাকা লিখে Enter দিন" class="hidden sm:w-64 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
               </div>
             </div>
 
             <div class="sm:col-span-2">
               <label id="labelPropAddress" class="block text-sm font-bold text-slate-800 mb-1">পুরো ঠিকানা লিখুন</label>
-              <input id="propAddress" type="text" placeholder="রোড, বাড়ি নং, ফ্লোর, গ্রাম বা মহল্লা" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propAddressSelect" onchange="syncComboSelectToInput('propAddressSelect','propAddress')" class="sm:w-56 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট করুন</option>
+                  <option value="বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ">বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ</option>
+                  <option value="House No, Road No, Village/Area, Thana, District, Division">House No, Road No, Village/Area, Thana, District, Division</option>
+                </select>
+                <input id="propAddress" type="text" list="addressOptionsList" placeholder="বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="addressOptionsList">
+                  <option value="বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ"></option>
+                  <option value="House No, Road No, Village/Area, Thana, District, Division"></option>
+                </datalist>
+              </div>
             </div>
 
             <div>
               <label id="labelPropRent" class="block text-sm font-bold text-slate-800 mb-1">মাসিক ভাড়া (৳)</label>
-              <input id="propRent" type="number" min="0" placeholder="যেমন: 15000" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propRentSelect" onchange="syncComboSelectToInput('propRentSelect','propRent')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="5000">5000</option>
+                  <option value="10000">10000</option>
+                  <option value="15000">15000</option>
+                  <option value="20000">20000</option>
+                  <option value="25000">25000</option>
+                </select>
+                <input id="propRent" type="text" list="rentOptionsList" placeholder="যেমন: 15000" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="rentOptionsList">
+                  <option value="5000"></option>
+                  <option value="10000"></option>
+                  <option value="15000"></option>
+                  <option value="20000"></option>
+                </datalist>
+              </div>
             </div>
 
             <div>
               <label id="labelPropAdvance" class="block text-sm font-bold text-slate-800 mb-1">অগ্রিম / অ্যাডভান্স</label>
-              <input id="propAdvance" type="text" placeholder="যেমন: ১ মাসের ভাড়া" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propAdvanceSelect" onchange="syncComboSelectToInput('propAdvanceSelect','propAdvance')" class="sm:w-36 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="১ মাসের ভাড়া">১ মাসের ভাড়া</option>
+                  <option value="২ মাসের ভাড়া">২ মাসের ভাড়া</option>
+                  <option value="আলোচনা সাপেক্ষে">আলোচনা সাপেক্ষে</option>
+                </select>
+                <input id="propAdvance" type="text" list="advanceOptionsList" placeholder="যেমন: ১ মাসের ভাড়া" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="advanceOptionsList">
+                  <option value="১ মাসের ভাড়া"></option>
+                  <option value="২ মাসের ভাড়া"></option>
+                  <option value="1 Month Rent"></option>
+                  <option value="2 Months Rent"></option>
+                  <option value="Negotiable"></option>
+                </datalist>
+              </div>
             </div>
 
             <div>
               <label id="labelPropRooms" class="block text-sm font-bold text-slate-800 mb-1">রুম</label>
-              <input id="propBedrooms" type="number" min="0" placeholder="যেমন: 2" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propBedroomsSelect" onchange="syncComboSelectToInput('propBedroomsSelect','propBedrooms')" class="sm:w-28 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+                <input id="propBedrooms" type="text" placeholder="যেমন: 2 বা 2 Rooms" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropBalcony" class="block text-sm font-bold text-slate-800 mb-1">বারান্দা</label>
-              <input id="propBalconies" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propBalconiesSelect" onchange="syncComboSelectToInput('propBalconiesSelect','propBalconies')" class="sm:w-28 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+                <input id="propBalconies" type="text" placeholder="যেমন: 1 বা Attached" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropBathrooms" class="block text-sm font-bold text-slate-800 mb-1">ওয়াশরুম</label>
-              <input id="propBathrooms" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propBathroomsSelect" onchange="syncComboSelectToInput('propBathroomsSelect','propBathrooms')" class="sm:w-28 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                </select>
+                <input id="propBathrooms" type="text" placeholder="যেমন: 1 বা 2 Attached" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropKitchens" class="block text-sm font-bold text-slate-800 mb-1">কিচেন</label>
-              <input id="propKitchens" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propKitchensSelect" onchange="syncComboSelectToInput('propKitchensSelect','propKitchens')" class="sm:w-28 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+                <input id="propKitchens" type="text" placeholder="যেমন: 1 বা Shared" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropDrawing" class="block text-sm font-bold text-slate-800 mb-1">ড্রয়িং রুম</label>
-              <input id="propDrawingRooms" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propDrawingRoomsSelect" onchange="syncComboSelectToInput('propDrawingRoomsSelect','propDrawingRooms')" class="sm:w-28 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+                <input id="propDrawingRooms" type="text" placeholder="যেমন: 1 বা Open" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropDining" class="block text-sm font-bold text-slate-800 mb-1">ডাইনিং রুম</label>
-              <input id="propDiningRooms" type="number" min="0" placeholder="যেমন: 1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
-            </div>
-
-            <div>
-              <label id="labelPropWater" class="block text-sm font-bold text-slate-800 mb-1">পানি</label>
-              <select id="propWater" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="">নির্বাচন করুন</option>
-                <option value="আছে">আছে</option>
-                <option value="নাই">নাই</option>
-              </select>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propDiningRoomsSelect" onchange="syncComboSelectToInput('propDiningRoomsSelect','propDiningRooms')" class="sm:w-28 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+                <input id="propDiningRooms" type="text" placeholder="যেমন: 1 বা Combined" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropGarage" class="block text-sm font-bold text-slate-800 mb-1">গ্যারেজ</label>
-              <select id="propGarage" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="">নির্বাচন করুন</option>
-                <option value="নাই">নাই</option>
-                <option value="আছে">আছে</option>
-              </select>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propGarage" onchange="syncComboSelectToInput('propGarage','propGarageCustom')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="নাই">নাই</option>
+                  <option value="আছে">আছে</option>
+                </select>
+                <input id="propGarageCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label id="labelPropWater" class="block text-sm font-bold text-slate-800 mb-1">পানি</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propWater" onchange="syncComboSelectToInput('propWater','propWaterCustom')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="আছে">আছে</option>
+                  <option value="নাই">নাই</option>
+                </select>
+                <input id="propWaterCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropGas" class="block text-sm font-bold text-slate-800 mb-1">গ্যাস</label>
-              <select id="propGas" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="">নির্বাচন করুন</option>
-                <option value="লাইনের প্রিপেইড গ্যাস">লাইনের প্রিপেইড গ্যাস</option>
-                <option value="লাইনের পোস্টপেইড গ্যাস">লাইনের পোস্টপেইড গ্যাস</option>
-                <option value="সিলিন্ডার গ্যাস">সিলিন্ডার গ্যাস</option>
-                <option value="নাই">নাই</option>
-              </select>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propGas" onchange="syncComboSelectToInput('propGas','propGasCustom')" class="sm:w-44 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="লাইনের প্রিপেইড গ্যাস">লাইনের প্রিপেইড গ্যাস</option>
+                  <option value="লাইনের পোস্টপেইড গ্যাস">লাইনের পোস্টপেইড গ্যাস</option>
+                  <option value="সিলিন্ডার গ্যাস">সিলিন্ডার গ্যাস</option>
+                  <option value="নাই">নাই</option>
+                </select>
+                <input id="propGasCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropElectricity" class="block text-sm font-bold text-slate-800 mb-1">বিদ্যুৎ</label>
-              <select id="propElectricity" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="">নির্বাচন করুন</option>
-                <option value="প্রিপেইড মিটার">প্রিপেইড মিটার</option>
-                <option value="পোস্টপেইড মিটার">পোস্টপেইড মিটার</option>
-                <option value="সাব-মিটার">সাব-মিটার</option>
-              </select>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propElectricity" onchange="syncComboSelectToInput('propElectricity','propElectricityCustom')" class="sm:w-40 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="প্রিপেইড মিটার">প্রিপেইড মিটার</option>
+                  <option value="পোস্টপেইড মিটার">পোস্টপেইড মিটার</option>
+                  <option value="সাব-মিটার">সাব-মিটার</option>
+                </select>
+                <input id="propElectricityCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropLift" class="block text-sm font-bold text-slate-800 mb-1">লিফট</label>
-              <select id="propLift" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="">নির্বাচন করুন</option>
-                <option value="নাই">নাই</option>
-                <option value="আছে">আছে</option>
-              </select>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propLift" onchange="syncComboSelectToInput('propLift','propLiftCustom')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="নাই">নাই</option>
+                  <option value="আছে">আছে</option>
+                </select>
+                <input id="propLiftCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
             </div>
 
             <div>
               <label id="labelPropCctv" class="block text-sm font-bold text-slate-800 mb-1">সিসি ক্যামেরা</label>
-              <select id="propCctv" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="">নির্বাচন করুন</option>
-                <option value="নাই">নাই</option>
-                <option value="আছে">আছে</option>
-              </select>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propCctv" onchange="syncComboSelectToInput('propCctv','propCctvCustom')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="নাই">নাই</option>
+                  <option value="আছে">আছে</option>
+                </select>
+                <input id="propCctvCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label id="labelPropGuard" class="block text-sm font-bold text-slate-800 mb-1">গার্ড / দারোয়ান</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propGuard" onchange="syncComboSelectToInput('propGuard','propGuardCustom')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="আছে">আছে</option>
+                  <option value="নাই">নাই</option>
+                </select>
+                <input id="propGuardCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label id="labelPropWifi" class="block text-sm font-bold text-slate-800 mb-1">ওয়াইফাই</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propWifi" onchange="syncComboSelectToInput('propWifi','propWifiCustom')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="আছে">আছে</option>
+                  <option value="নাই">নাই</option>
+                </select>
+                <input id="propWifiCustom" type="text" placeholder="সংখ্যা বা টেক্সট লিখুন" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label id="labelPropFurnished" class="block text-sm font-bold text-slate-800 mb-1">ফার্নিশড (Chair, Table, Bed)</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propFurnishedSelect" onchange="syncComboSelectToInput('propFurnishedSelect','propFurnished')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="আছে">আছে</option>
+                  <option value="নাই">নাই</option>
+                </select>
+                <input id="propFurnished" type="text" list="furnishedOptionsList" placeholder="Chair, Table, Bed" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="furnishedOptionsList">
+                  <option value="Chair, Table, Bed"></option>
+                  <option value="চেয়ার, টেবিল, খাট"></option>
+                  <option value="আছে"></option>
+                  <option value="নাই"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div>
+              <label id="labelPropElectricItems" class="block text-sm font-bold text-slate-800 mb-1">ইলেকট্রিক (Fan, Light)</label>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <select id="propElectricItemsSelect" onchange="syncComboSelectToInput('propElectricItemsSelect','propElectricItems')" class="sm:w-32 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="">সিলেক্ট</option>
+                  <option value="আছে">আছে</option>
+                  <option value="নাই">নাই</option>
+                </select>
+                <input id="propElectricItems" type="text" list="electricItemsOptionsList" placeholder="Fan, Light" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <datalist id="electricItemsOptionsList">
+                  <option value="Fan, Light"></option>
+                  <option value="ফ্যান, লাইট"></option>
+                  <option value="আছে"></option>
+                  <option value="নাই"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label id="labelPropDesc" class="block text-sm font-bold text-slate-800 mb-1">অতিরিক্ত বিবরণ</label>
+              <textarea id="propDesc" rows="3" placeholder="গ্যাস, পানি, বিদ্যুৎ বা অন্যান্য তথ্য..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
             </div>
 
             <div>
@@ -363,16 +603,11 @@
               <label id="labelPropPhone" class="block text-sm font-bold text-slate-800 mb-1">ফোন নম্বর</label>
               <input id="propPhone" type="tel" placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
-
-            <div class="sm:col-span-2">
-              <label id="labelPropDesc" class="block text-sm font-bold text-slate-800 mb-1">অতিরিক্ত বিবরণ</label>
-              <textarea id="propDesc" rows="3" placeholder="গ্যাস, পানি, বিদ্যুৎ বা অন্যান্য তথ্য..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
-            </div>
           </div>
 
           <div class="flex justify-end gap-3 pt-2">
             <button id="cancelPostBtn" type="button" onclick="switchTab('home')" class="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-slate-700">বাতিল</button>
-            <button id="publishPostBtn" type="submit" class="px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">Publish Property</button>
+            <button id="publishPostBtn" type="submit" class="px-6 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-bold">Publish Property</button>
           </div>
         </form>
       </section>
@@ -390,11 +625,11 @@
       </section>
 
       <!-- VIEW 4: SINGLE CUSTOMER PROFILE -->
-      <section id="view-profile" class="hidden space-y-5">
+      <section id="view-profile" class="hidden max-w-7xl mx-auto space-y-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
                 <span id="profileAvatarInitial">U</span>
               </div>
               <div class="min-w-0">
@@ -680,7 +915,7 @@
           })
         : null;
 
-    const STORAGE_KEY = 'tolet_basha_khujun_state_v9';
+    const STORAGE_KEY = 'tolet_basha_khujun_state_v10';
     const CUSTOM_LOC_STORAGE_KEY = 'tolet_custom_locations_v1';
     const UNLOCK_ADDRESS_COST_TAKA = 5;
     const POST_COST_TAKA = 20;
@@ -688,100 +923,127 @@
     const FREE_POSTS_LIMIT = 10;
 
     const DISTRICTS_64 = [
-      { bn: 'ঢাকা', en: 'dhaka', div: 'ঢাকা' }, { bn: 'ফরিদপুর', en: 'faridpur', div: 'ঢাকা' }, { bn: 'গাজীপুর', en: 'gazipur', div: 'ঢাকা' },
-      { bn: 'গোপালগঞ্জ', en: 'gopalganj', div: 'ঢাকা' }, { bn: 'জামালপুর', en: 'jamalpur', div: 'ময়মনসিংহ' }, { bn: 'কিশোরগঞ্জ', en: 'kishoreganj', div: 'ঢাকা' },
-      { bn: 'মাদারীপুর', en: 'madaripur', div: 'ঢাকা' }, { bn: 'মানিকগঞ্জ', en: 'manikganj', div: 'ঢাকা' }, { bn: 'মুন্সিগঞ্জ', en: 'munshiganj', div: 'ঢাকা' },
-      { bn: 'ময়মনসিংহ', en: 'mymensingh', div: 'ময়মনসিংহ' }, { bn: 'নারায়ণগঞ্জ', en: 'narayanganj', div: 'ঢাকা' }, { bn: 'নরসিংদী', en: 'narsingdi', div: 'ঢাকা' },
-      { bn: 'নেত্রকোণা', en: 'netrokona', div: 'ময়মনসিংহ' }, { bn: 'রাজবাড়ী', en: 'rajbari', div: 'ঢাকা' }, { bn: 'শেরপুর', en: 'sherpur', div: 'ময়মনসিংহ' },
-      { bn: 'টাঙ্গাইল', en: 'tangail', div: 'ঢাকা' }, { bn: 'বগুড়া', en: 'bogura', div: 'রাজশাহী' }, { bn: 'জয়পুরহাট', en: 'joypurhat', div: 'রাজশাহী' },
-      { bn: 'নওগাঁ', en: 'naogaon', div: 'রাজশাহী' }, { bn: 'নাটোর', en: 'natore', div: 'রাজশাহী' }, { bn: 'চাঁপাইনবাবগঞ্জ', en: 'chapainawabganj', div: 'রাজশাহী' },
-      { bn: 'পাবনা', en: 'pabna', div: 'রাজশাহী' }, { bn: 'রাজশাহী', en: 'rajshahi', div: 'রাজশাহী' }, { bn: 'সিরাজগঞ্জ', en: 'sirajganj', div: 'রাজশাহী' },
-      { bn: 'দিনাজপুর', en: 'dinajpur', div: 'রংপুর' }, { bn: 'গাইবান্ধা', en: 'gaibandha', div: 'রংপুর' }, { bn: 'কুড়িগ্রাম', en: 'kurigram', div: 'রংপুর' },
-      { bn: 'লালমনিরহাট', en: 'lalmonirhat', div: 'রংপুর' }, { bn: 'নীলফামারী', en: 'nilphamari', div: 'রংপুর' }, { bn: 'পঞ্চগড়', en: 'panchagarh', div: 'রংপুর' },
-      { bn: 'রংপুর', en: 'rangpur', div: 'রংপুর' }, { bn: 'ঠাকুরগাঁও', en: 'thakurgaon', div: 'রংপুর' }, { bn: 'বরগুনা', en: 'barguna', div: 'বরিশাল' },
-      { bn: 'বরিশাল', en: 'barishal', div: 'বরিশাল' }, { bn: 'ভোলা', en: 'bhola', div: 'বরিশাল' }, { bn: 'ঝালকাঠি', en: 'jhalokathi', div: 'বরিশাল' },
-      { bn: 'পটুয়াখালী', en: 'patuakhali', div: 'বরিশাল' }, { bn: 'পিরোজপুর', en: 'pirojpur', div: 'বরিশাল' }, { bn: 'বান্দরবান', en: 'bandarban', div: 'চট্টগ্রাম' },
-      { bn: 'ব্রাহ্মণবাড়িয়া', en: 'brahmanbaria', div: 'চট্টগ্রাম' }, { bn: 'চাঁদপুর', en: 'chandpur', div: 'চট্টগ্রাম' }, { bn: 'চট্টগ্রাম', en: 'chattogram', div: 'চট্টগ্রাম' },
-      { bn: 'কুমিল্লা', en: 'cumilla', div: 'চট্টগ্রাম' }, { bn: 'কক্সবাজার', en: 'coxs bazar', div: 'চট্টগ্রাম' }, { bn: 'ফেনী', en: 'feni', div: 'চট্টগ্রাম' },
-      { bn: 'খাগড়াছড়ি', en: 'khagrachhari', div: 'চট্টগ্রাম' }, { bn: 'লক্ষ্মীপুর', en: 'lakshmipur', div: 'চট্টগ্রাম' }, { bn: 'নোয়াখালী', en: 'noakhali', div: 'চট্টগ্রাম' },
-      { bn: 'রাঙ্গামাটি', en: 'rangamati', div: 'চট্টগ্রাম' }, { bn: 'হবিগঞ্জ', en: 'habiganj', div: 'সিলেট' }, { bn: 'মৌলভীবাজার', en: 'moulvibazar', div: 'সিলেট' },
-      { bn: 'সুনামগঞ্জ', en: 'sunamganj', div: 'সিলেট' }, { bn: 'সিলেট', en: 'sylhet', div: 'সিলেট' }, { bn: 'বাগেরহাট', en: 'bagerhat', div: 'খুলনা' },
-      { bn: 'চুয়াডাঙ্গা', en: 'chuadanga', div: 'খুলনা' }, { bn: 'যশোর', en: 'jashore', div: 'খুলনা' }, { bn: 'ঝিনাইদহ', en: 'jhenaidah', div: 'খুলনা' },
-      { bn: 'খুলনা', en: 'khulna', div: 'খুলনা' }, { bn: 'কুষ্টিয়া', en: 'kushtia', div: 'খুলনা' }, { bn: 'মাগুরা', en: 'magura', div: 'খুলনা' },
-      { bn: 'মেহেরপুর', en: 'meherpur', div: 'খুলনা' }, { bn: 'নড়াইল', en: 'narail', div: 'খুলনা' }, { bn: 'সাতক্ষীরা', en: 'satkhira', div: 'খুলনা' }
+      { bn: 'ঢাকা', en: 'Dhaka', div: 'ঢাকা' }, { bn: 'ফরিদপুর', en: 'Faridpur', div: 'ঢাকা' }, { bn: 'গাজীপুর', en: 'Gazipur', div: 'ঢাকা' },
+      { bn: 'গোপালগঞ্জ', en: 'Gopalganj', div: 'ঢাকা' }, { bn: 'জামালপুর', en: 'Jamalpur', div: 'ময়মনসিংহ' }, { bn: 'কিশোরগঞ্জ', en: 'Kishoreganj', div: 'ঢাকা' },
+      { bn: 'মাদারীপুর', en: 'Madaripur', div: 'ঢাকা' }, { bn: 'মানিকগঞ্জ', en: 'Manikganj', div: 'ঢাকা' }, { bn: 'মুন্সিগঞ্জ', en: 'Munshiganj', div: 'ঢাকা' },
+      { bn: 'ময়মনসিংহ', en: 'Mymensingh', div: 'ময়মনসিংহ' }, { bn: 'নারায়ণগঞ্জ', en: 'Narayanganj', div: 'ঢাকা' }, { bn: 'নরসিংদী', en: 'Narsingdi', div: 'ঢাকা' },
+      { bn: 'নেত্রকোণা', en: 'Netrokona', div: 'ময়মনসিংহ' }, { bn: 'রাজবাড়ী', en: 'Rajbari', div: 'ঢাকা' }, { bn: 'শেরপুর', en: 'Sherpur', div: 'ময়মনসিংহ' },
+      { bn: 'টাঙ্গাইল', en: 'Tangail', div: 'ঢাকা' }, { bn: 'বগুড়া', en: 'Bogura', div: 'রাজশাহী' }, { bn: 'জয়পুরহাট', en: 'Joypurhat', div: 'রাজশাহী' },
+      { bn: 'নওগাঁ', en: 'Naogaon', div: 'রাজশাহী' }, { bn: 'নাটোর', en: 'Natore', div: 'রাজশাহী' }, { bn: 'চাঁপাইনবাবগঞ্জ', en: 'Chapainawabganj', div: 'রাজশাহী' },
+      { bn: 'পাবনা', en: 'Pabna', div: 'রাজশাহী' }, { bn: 'রাজশাহী', en: 'Rajshahi', div: 'রাজশাহী' }, { bn: 'সিরাজগঞ্জ', en: 'Sirajganj', div: 'রাজশাহী' },
+      { bn: 'দিনাজপুর', en: 'Dinajpur', div: 'রংপুর' }, { bn: 'গাইবান্ধা', en: 'Gaibandha', div: 'রংপুর' }, { bn: 'কুড়িগ্রাম', en: 'Kurigram', div: 'রংপুর' },
+      { bn: 'লালমনিরহাট', en: 'Lalmonirhat', div: 'রংপুর' }, { bn: 'নীলফামারী', en: 'Nilphamari', div: 'রংপুর' }, { bn: 'পঞ্চগড়', en: 'Panchagarh', div: 'রংপুর' },
+      { bn: 'রংপুর', en: 'Rangpur', div: 'রংপুর' }, { bn: 'ঠাকুরগাঁও', en: 'Thakurgaon', div: 'রংপুর' }, { bn: 'বরগুনা', en: 'Barguna', div: 'বরিশাল' },
+      { bn: 'বরিশাল', en: 'Barishal', div: 'বরিশাল' }, { bn: 'ভোলা', en: 'Bhola', div: 'বরিশাল' }, { bn: 'ঝালকাঠি', en: 'Jhalokathi', div: 'বরিশাল' },
+      { bn: 'পটুয়াখালী', en: 'Patuakhali', div: 'বরিশাল' }, { bn: 'পিরোজপুর', en: 'Pirojpur', div: 'বরিশাল' }, { bn: 'বান্দরবান', en: 'Bandarban', div: 'চট্টগ্রাম' },
+      { bn: 'ব্রাহ্মণবাড়িয়া', en: 'Brahmanbaria', div: 'চট্টগ্রাম' }, { bn: 'চাঁদপুর', en: 'Chandpur', div: 'চট্টগ্রাম' }, { bn: 'চট্টগ্রাম', en: 'Chattogram', div: 'চট্টগ্রাম' },
+      { bn: 'কুমিল্লা', en: 'Cumilla', div: 'চট্টগ্রাম' }, { bn: 'কক্সবাজার', en: 'Coxs Bazar', div: 'চট্টগ্রাম' }, { bn: 'ফেনী', en: 'Feni', div: 'চট্টগ্রাম' },
+      { bn: 'খাগড়াছড়ি', en: 'Khagrachhari', div: 'চট্টগ্রাম' }, { bn: 'লক্ষ্মীপুর', en: 'Laxmipur', div: 'চট্টগ্রাম' }, { bn: 'নোয়াখালী', en: 'Noakhali', div: 'চট্টগ্রাম' },
+      { bn: 'রাঙ্গামাটি', en: 'Rangamati', div: 'চট্টগ্রাম' }, { bn: 'হবিগঞ্জ', en: 'Habiganj', div: 'সিলেট' }, { bn: 'মৌলভীবাজার', en: 'Moulvibazar', div: 'সিলেট' },
+      { bn: 'সুনামগঞ্জ', en: 'Sunamganj', div: 'সিলেট' }, { bn: 'সিলেট', en: 'Sylhet', div: 'সিলেট' }, { bn: 'বাগেরহাট', en: 'Bagerhat', div: 'খুলনা' },
+      { bn: 'চুয়াডাঙ্গা', en: 'Chuadanga', div: 'খুলনা' }, { bn: 'যশোর', en: 'Jashore', div: 'খুলনা' }, { bn: 'ঝিনাইদহ', en: 'Jhenaidah', div: 'খুলনা' },
+      { bn: 'খুলনা', en: 'Khulna', div: 'খুলনা' }, { bn: 'কুষ্টিয়া', en: 'Kushtia', div: 'খুলনা' }, { bn: 'মাগুরা', en: 'Magura', div: 'খুলনা' },
+      { bn: 'মেহেরপুর', en: 'Meherpur', div: 'খুলনা' }, { bn: 'নড়াইল', en: 'Narail', div: 'খুলনা' }, { bn: 'সাতক্ষীরা', en: 'Satkhira', div: 'খুলনা' }
     ];
 
     const DIVISIONS_BD = ['ঢাকা', 'রাজশাহী', 'চট্টগ্রাম', 'খুলনা', 'সিলেট', 'রংপুর', 'বরিশাল', 'ময়মনসিংহ'];
+    const DIVISIONS_EN = {
+      'ঢাকা': 'Dhaka', 'রাজশাহী': 'Rajshahi', 'চট্টগ্রাম': 'Chattogram', 'খুলনা': 'Khulna',
+      'সিলেট': 'Sylhet', 'রংপুর': 'Rangpur', 'বরিশাল': 'Barishal', 'ময়মনসিংহ': 'Mymensingh'
+    };
 
     const UPAZILAS_BY_DISTRICT = {
-      'ঢাকা': ['ধামরাই', 'দোহার', 'কেরানীগঞ্জ', 'নবাবগঞ্জ', 'সাভার', 'ঢাকা উত্তর থানা', 'ঢাকা দক্ষিণ থানা', 'মিরপুর', 'উত্তরা', 'গুলশান', 'বনানী', 'মোহাম্মদপুর', 'ধানমন্ডি', 'মতিঝিল', 'যাত্রাবাড়ী', 'তেজগাঁও', 'রামপুরা', 'বাড্ডা', 'খিলগাঁও', 'ডেমরা', 'শ্যামপুর', 'লালবাগ', 'কোতোয়ালী', 'সূত্রাপুর', 'শাহবাগ', 'পল্টন', 'রমনা', 'কলাবাগান', 'হাজারীবাগ', 'নিউমার্কেট', 'চকবাজার', 'বংশাল', 'গেন্ডারিয়া', 'ওয়ারী', 'কদমতলী', 'সবুজবাগ', 'মুগদা', 'শাহআলী', 'দারুসসালাম', 'কাফরুল', 'ভাসানটেক', 'ক্যান্টনমেন্ট', 'খিলক্ষেত', 'দক্ষিণখান', 'উত্তরখান', 'তুরাগ', 'আদাবর', 'শেরেবাংলা নগর', 'হাতিরঝিল', 'ভাটারা', 'রূপনগর', 'পল্লবী'],
-      'ফরিদপুর': ['আলফাডাঙ্গা', 'ভাঙ্গা', 'বোয়ালমারী', 'চরভদ্রাসন', 'ফরিদপুর সদর', 'মধুখালী', 'নগরকান্দা', 'সদরপুর', 'শালথা'],
-      'গাজীপুর': ['গাজীপুর সদর', 'কালিয়াকৈর', 'কালীগঞ্জ', 'কাপাসিয়া', 'শ্রীপুর', 'টঙ্গী পূর্ব', 'টঙ্গী পশ্চিম', 'পূবাইল', 'কোনাবাড়ী', 'গাছা', 'বাসন', 'কাশিপুর'],
-      'গোপালগঞ্জ': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'কোটালীপাড়া', 'মুকসুদপুর', 'টুঙ্গিপাড়া'],
-      'জামালপুর': ['বকশীগঞ্জ', 'দেওয়ানগঞ্জ', 'ইসলামপুর', 'জামালপুর সদর', 'মাদারগঞ্জ', 'মেলান্দহ', 'সরিষাবাড়ী'],
-      'কিশোরগঞ্জ': ['অষ্টগ্রাম', 'বাজিতপুর', 'ভৈরব', 'হোসেনপুর', 'ইটনা', 'করিমগঞ্জ', 'কটিয়াদী', 'কিশোরগঞ্জ সদর', 'কুলিয়ারচর', 'মিঠামইন', 'নিকলী', 'পাকুন্দিয়া', 'তাড়াইল'],
-      'মাদারীপুর': ['ডাসার', 'কালকিনি', 'মাদারীপুর সদর', 'রাজৈর', 'শিবচর'],
-      'মানিকগঞ্জ': ['দৌলতপুর', 'ঘিওর', 'হরিরামপুর', 'মানিকগঞ্জ সদর', 'সাতুরিয়া', 'শিবালয়', 'সিংগাইর'],
-      'মুন্সিগঞ্জ': ['গজারিয়া', 'লৌহজং', 'মুন্সিগঞ্জ সদর', 'সিরাজদীখান', 'শ্রীনগর', 'টঙ্গীবাড়ী'],
-      'ময়মনসিংহ': ['ভালুকা', 'ধোবাউড়া', 'ফুলবাড়ীয়া', 'গফরগাঁও', 'গৌরীপুর', 'হালুয়াঘাট', 'ঈশ্বরগঞ্জ', 'ময়মনসিংহ সদর', 'মুক্তাগাছা', 'নান্দাইল', 'ফুলপুর', 'তারাকান্দা', 'ত্রিশাল', 'কোতোয়ালী মডেল'],
-      'নারায়ণগঞ্জ': ['আড়াইহাজার', 'বন্দর', 'নারায়ণগঞ্জ সদর', 'রূপগঞ্জ', 'সোনারগাঁও', 'সিদ্ধিরগঞ্জ', 'ফতুল্লা'],
-      'নরসিংদী': ['বেলাবো', 'মনোহরদী', 'নরসিংদী সদর', 'পলাশ', 'রায়পুরা', 'শিবপুর', 'মাধবদী'],
-      'নেত্রকোণা': ['আটপাড়া', 'বারহাট্টা', 'দুর্গাপুর', 'খালিয়াজুরী', 'কলমাকান্দা', 'কেন্দুয়া', 'মদন', 'মোহনগঞ্জ', 'নেত্রকোণা সদর', 'পূর্বধলা'],
-      'রাজবাড়ী': ['বালিয়াকান্দি', 'গোয়ালন্দ', 'কালুখালী', 'পাংশা', 'রাজবাড়ী সদর'],
-      'শেরপুর': ['ঝিনাইগাতী', 'নকলা', 'নালিতাবাড়ী', 'শেরপুর সদর', 'শ্রীবরদী'],
-      'টাঙ্গাইল': ['বাসাইল', 'ভুয়াপুর', 'দেলদুয়ার', 'ধনবাড়ী', 'ঘাটাইল', 'গোপালপুর', 'কালিহাতী', 'মধুপুর', 'মির্জাপুর', 'নাগরপুর', 'সখিপুর', 'টাঙ্গাইল সদর'],
-      'বগুড়া': ['আদমদীঘি', 'বগুড়া সদর', 'ধুনট', 'দুপচাঁচিয়া', 'গাবতলী', 'কাহালু', 'নন্দীগ্রাম', 'শাজাহানপুর', 'শেরপুর', 'শিবগঞ্জ', 'সোনাতলা', 'সারিয়াকান্দি'],
-      'জয়পুরহাট': ['আক্কেলপুর', 'জয়পুরহাট সদর', 'কালাই', 'ক্ষেতলাল', 'পাঁচবিবি'],
-      'নওগাঁ': ['আত্রাই', 'বদলগাছী', 'ধামইরহাট', 'মান্দা', 'মহাদেবপুর', 'নওগাঁ সদর', 'নিয়ামতপুর', 'পত্নীতলা', 'পোরশা', 'রাণীনগর', 'সাপাহার'],
-      'নাটোর': ['বাগাতিপাড়া', 'বড়াইগ্রাম', 'গুরুদাসপুর', 'লালপুর', 'নাটোর সদর', 'নলডাঙ্গা', 'সিংড়া'],
-      'চাঁপাইনবাবগঞ্জ': ['ভোলাহাট', 'গোমস্তাপুর', 'নাচোল', 'চাঁপাইনবাবগঞ্জ সদর', 'শিবগঞ্জ'],
-      'পাবনা': ['আটঘরিয়া', 'বেড়া', 'ভাঙ্গুড়া', 'চাটমোহর', 'ফরিদপুর', 'ঈশ্বরদী', 'পাবনা সদর', 'সাঁথিয়া', 'সুজানগর'],
-      'রাজশাহী': ['বাঘা', 'বাগমারা', 'চারঘাট', 'দুর্গাপুর', 'গোদাগাড়ী', 'মোহনপুর', 'পবা', 'পুঠিয়া', 'তানোর', 'বোয়ালিয়া', 'মামনহার', 'রাজপাড়া', 'শাহ মখদুম', 'কাশিয়াডাঙ্গা', 'চন্দ্রিমা', 'মতিহার', 'কর্ণহার', 'দামকুড়া', 'কাটাখালী', 'বেলপুকুর', 'এয়ারপোর্ট'],
-      'সিরাজগঞ্জ': ['বেলকুচি', 'চৌহালী', 'কামারখন্দ', 'কাজীপুর', 'রায়গঞ্জ', 'শাহজাদপুর', 'সিরাজগঞ্জ সদর', 'তাড়াশ', 'উল্লাপাড়া', 'সলঙ্গা', 'বঙ্গবন্ধু সেতু পশ্চিম'],
-      'দিনাজপুর': ['বিরামপুর', 'বীরগঞ্জ', 'বিড়াল', 'বোচাগঞ্জ', 'চিরিরবন্দর', 'দিনাজপুর সদর', 'ফুলবাড়ী', 'ঘোড়াঘাট', 'হাকিমপুর', 'কাহারোল', 'খাঁনসামা', 'নবাবগঞ্জ', 'পার্বতীপুর'],
-      'গাইবান্ধা': ['ফুলছড়ি', 'গাইবান্ধা সদর', 'গোবিন্দগঞ্জ', 'পলাশবাড়ী', 'সাদুল্লাপুর', 'সাঘাটা', 'সুন্দরগঞ্জ'],
-      'কুড়িগ্রাম': ['ভূরুঙ্গামারী', 'চর রাজীবপুর', 'চিলমারী', 'ফুলবাড়ী', 'কুড়িগ্রাম সদর', 'নাগেশ্বরী', 'রাজারহাট', 'রৌমারী', 'উলিপুর', 'কচাকাটা'],
-      'লালমনিরহাট': ['আদিতমারী', 'হাতীবান্ধা', 'কালীগঞ্জ', 'লালমনিরহাট সদর', 'পাটগ্রাম'],
-      'নীলফামারী': ['ডিমলা', 'ডোমার', 'জলঢাকা', 'কিশোরগঞ্জ', 'নীলফামারী সদর', 'সৈয়দপুর'],
-      'পঞ্চগড়': ['আটোয়ারী', 'বোদা', 'দেবীগঞ্জ', 'পঞ্চগড় সদর', 'তেঁতুলিয়া'],
-      'রংপুর': ['বদরগঞ্জ', 'গঙ্গাচড়া', 'কাউনিয়া', 'মিঠাপুকুর', 'পীরগাছা', 'পীরগঞ্জ', 'রংপুর সদর', 'তারাগঞ্জ', 'কোতোয়ালী', 'তাজহাট', 'মাহিগঞ্জ', 'পরশুরাম', 'হাজিরহাট'],
-      'ঠাকুরগাঁও': ['বালিয়াডাঙ্গী', 'হরিপুর', 'পীরগঞ্জ', 'রাণীশংকৈল', 'ঠাকুরগাঁও সদর'],
-      'বরগুনা': ['আমতলী', 'বামনা', 'বেতাগী', 'বরগুনা সদর', 'পাথরঘাটা', 'তালতলী'],
-      'বরিশাল': ['আগৈলঝাড়া', 'বাবুগঞ্জ', 'বাকেরগঞ্জ', 'বানারীপাড়া', 'বরিশাল সদর', 'গৌরনদী', 'হিজলা', 'মেহেন্দিগঞ্জ', 'মুলাদী', 'উজিরপুর', 'কোতোয়ালী', 'বন্দর', 'কাউনিয়া', 'এয়ারপোর্ট'],
-      'ভোলা': ['বোরহানউদ্দিন', 'চর ফ্যাশন', 'দৌলতখান', 'ভোলা সদর', 'লালমোহন', 'মনপুরা', 'তজুমদ্দিন', 'দক্ষিণ আইচা', 'দুলালহাট'],
+      'ঢাকা': ['ধামরাই', 'দোহার', 'কেরানীগঞ্জ', 'নবাবগঞ্জ', 'সাভার', 'মিরপুর', 'উত্তরা', 'গুলশান', 'বনানী', 'মোহাম্মদপুর', 'ধানমন্ডি', 'মতিঝিল', 'যাত্রাবাড়ী', 'তেজগাঁও', 'রামপুরা', 'বাড্ডা', 'খিলগাঁও'],
+      'ফরিদপুর': ['ফরিদপুর সদর', 'আলফাডাঙ্গা', 'ভাঙ্গা', 'বোয়ালমারী', 'চরভদ্রাসন', 'মধুখালী', 'নগরকান্দা', 'সদরপুর', 'শালথা'],
+      'গাজীপুর': ['গাজীপুর সদর', 'কালিয়াকৈর', 'কাপাসিয়া', 'শ্রীপুর', 'টঙ্গী', 'কাজীবাড়ি', 'কোনাবাড়ী'],
+      'গোপালগঞ্জ': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'কোটালীপাড়া', 'মুকসুদপুর', 'টুঙ্গিপাড়া'],
+      'জামালপুর': ['জামালপুর সদর', 'বকশীগঞ্জ', 'দেওয়ানগঞ্জ', 'ইসলামপুর', 'মাদারগঞ্জ', 'মেলান্দহ', 'সরিষাবাড়ী'],
+      'কিশোরগঞ্জ': ['কিশোরগঞ্জ সদর', 'অষ্টগ্রাম', 'বাজিতপুর', 'ভৈরব', 'হোসেনপুর', 'ইটনা', 'করিমগঞ্জ', 'কটিয়াদী', 'কুলিয়ারচর', 'মিঠামইন', 'নিকলী', 'পাকুন্দিয়া', 'তাড়াইল'],
+      'মাদারীপুর': ['মাদারীপুর সদর', 'কালকিনি', 'রাজৈর', 'শিবচর'],
+      'মানিকগঞ্জ': ['মানিকগঞ্জ সদর', 'দৌলতপুর', 'ঘিওর', 'হরিরামপুর', 'সাটুরিয়া', 'শিবালয়', 'সিংগাইর'],
+      'মুন্সিগঞ্জ': ['মুন্সিগঞ্জ সদর', 'গজারিয়া', 'লৌহজং', 'সিরাজদীখান', 'শ্রীনগর', 'টঙ্গিবাড়ী'],
+      'ময়মনসিংহ': ['ময়মনসিংহ সদর', 'ভালুকা', 'ধোবাউড়া', 'ফুলবাড়ীয়া', 'গফরগাঁও', 'গৌরীপুর', 'হালুয়াঘাট', 'ঈশ্বরগঞ্জ', 'মুক্তাগাছা', 'নান্দাইল', 'ফুলপুর', 'তারাকান্দা'],
+      'নারায়ণগঞ্জ': ['নারায়ণগঞ্জ সদর', 'আড়াইহাজার', 'বন্দর', 'রূপগঞ্জ', 'সোনারগাঁও', 'ফতুল্লা', 'সিদ্ধিরগঞ্জ'],
+      'নরসিংদী': ['নরসিংদী সদর', 'বেলাবো', 'মনোহরদী', 'পলাশ', 'রায়পুরা', 'শিবপুর'],
+      'নেত্রকোণা': ['নেত্রকোণা সদর', 'আটপাড়া', 'বারহাট্টা', 'দুর্গাপুর', 'কলমাকান্দা', 'কেন্দুয়া', 'খালিয়াজুরি', 'মদন', 'মোহনগঞ্জ', 'পূর্বধলা'],
+      'রাজবাড়ী': ['রাজবাড়ী সদর', 'বালিয়াকান্দি', 'গোয়ালন্দ', 'কালুখালী', 'পাংশা'],
+      'শেরপুর': ['শেরপুর সদর', 'ঝিনাইগাতী', 'নকলা', 'নালিতাবাড়ী', 'শ্রীবরদী'],
+      'টাঙ্গাইল': ['টাঙ্গাইল সদর', 'বাসাইল', 'ভুয়াপুর', 'দেলদুয়ার', 'ধনবাড়ী', 'ঘাটাইল', 'গোপালপুর', 'কালিহাতী', 'মধুপুর', 'মির্জাপুর', 'নাগরপুর', 'সখীপুর'],
+      'বগুড়া': ['বগুড়া সদর', 'আদমদীঘি', 'বগুড়া পৌরসভা', 'ধুনট', 'দুপচাঁচিয়া', 'গাবতলী', 'কাহালু', 'নন্দীগ্রাম', 'শাজাহানপুর', 'শেরপুর', 'শিবগঞ্জ', 'সোনাতলা'],
+      'জয়পুরহাট': ['জয়পুরহাট সদর', 'আক্কেলপুর', 'কালাই', 'ক্ষেতলাল', 'পাঁচবিবি'],
+      'নওগাঁ': ['নওগাঁ সদর', 'আত্রাই', 'বদলগাছী', 'ধামইরহাট', 'মহাদেবপুর', 'মান্দা', 'নিয়ামতপুর', 'পত্নীতলা', 'পোরশা', 'রানীনগর', 'সাপাহার'],
+      'নাটোর': ['বনপাড়া পৌরসভা', 'বড়াইগ্রাম', 'গারফা', 'জোয়াড়ী', 'আহমেদপুর', 'চান্দাই', 'নাটোর সদর', 'সিংড়া', 'গুরুদাসপুর', 'লালপুর', 'বাগাতিপাড়া', 'নলডাঙ্গা'],
+      'চাঁপাইনবাবগঞ্জ': ['চাঁপাইনবাবগঞ্জ সদর', 'ভোলাহাট', 'গোমস্তাপুর', 'নাচোল', 'শিবগঞ্জ'],
+      'পাবনা': ['পাবনা সদর', 'আটঘরিয়া', 'বেড়া', 'ভাঙ্গুড়া', 'চাটমোহর', 'ফরিদপুর', 'ঈশ্বরদী', 'সাঁথিয়া', 'সুজানগর'],
+      'রাজশাহী': ['রাজশাহী সদর', 'বাঘা', 'বাগমারা', 'চারঘাট', 'দুর্গাপুর', 'গোদাগাড়ী', 'মোহনপুর', 'পবা', 'পুঠিয়া', 'বোয়ালিয়া', 'মতিহার', 'শাহমখদুম', 'রাজপাড়া'],
+      'সিরাজগঞ্জ': ['সিরাজগঞ্জ সদর', 'বেলকুচি', 'চৌহালী', 'কামারখন্দ', 'কাজীপুর', 'রায়গঞ্জ', 'শাহজাদপুর', 'তাড়াশ', 'উল্লাপাড়া'],
+      'দিনাজপুর': ['দিনাজপুর সদর', 'বিরামপুর', 'বিরল', 'বোচাগঞ্জ', 'চিরিরবন্দর', 'ফুলবাড়ী', 'ঘোড়াঘাট', 'হাকিমপুর', 'কাহারোল', 'খানসামা', 'নবাবগঞ্জ', 'পার্বতীপুর'],
+      'গাইবান্ধা': ['গাইবান্ধা সদর', 'ফুলছড়ি', 'গোবিন্দগঞ্জ', 'পলাশবাড়ী', 'সাদুল্লাপুর', 'সাঘাটা', 'সুন্দরগঞ্জ'],
+      'কুড়িগ্রাম': ['কুড়িগ্রাম সদর', 'ভূরুঙ্গামারী', 'চর রাজীবপুর', 'চিলমারী', 'ফুলবাড়ী', 'নাগেশ্বরী', 'রাজারহাট', 'রৌমারী', 'উলিপুর'],
+      'লালমনিরহাট': ['লালমনিরহাট সদর', 'আদিতমারী', 'হাতীবান্ধা', 'কালীগঞ্জ', 'পাটগ্রাম'],
+      'নীলফামারী': ['নীলফামারী সদর', 'ডিমলা', 'ডোমার', 'জলঢাকা', 'কিশোরগঞ্জ', 'সৈয়দপুর'],
+      'পঞ্চগড়': ['পঞ্চগড় সদর', 'আটোয়ারী', 'বোদা', 'দেবীগঞ্জ', 'তেতুলিয়া'],
+      'রংপুর': ['রংপুর সদর', 'বদরগঞ্জ', 'গঙ্গাচড়া', 'কাউনিয়া', 'মিঠাপুকুর', 'পীরগাছা', 'পীরগঞ্জ', 'তারাগঞ্জ'],
+      'ঠাকুরগাঁও': ['ঠাকুরগাঁও সদর', 'বালিয়াডাঙ্গী', 'হরিপুর', 'পীরগঞ্জ', 'রাণীশংকৈল'],
+      'বরগুনা': ['বরগুনা সদর', 'আমতলী', 'বামনা', 'বেতাগী', 'পাথরঘাটা', 'তালতলী'],
+      'বরিশাল': ['বরিশাল সদর', 'আগৈলঝাড়া', 'বাবুগঞ্জ', 'বাকেরগঞ্জ', 'বানারীপাড়া', 'গৌরনদী', 'হিজলা', 'মেহেন্দীগঞ্জ', 'মুলাদী', 'উজিরপুর'],
+      'ভোলা': ['ভোলা সদর', 'বোরহানউদ্দিন', 'চরফ্যাশন', 'দৌলতখান', 'লালমোহন', 'মনপুরা', 'তজুমদ্দিন'],
       'ঝালকাঠি': ['ঝালকাঠি সদর', 'কাঁঠালিয়া', 'নলছিটি', 'রাজাপুর'],
-      'পটুয়াখালী': ['বাউফল', 'দশমিনা', 'দুমকি', 'গলাচিপা', 'কলাপাড়া', 'মির্জাগঞ্জ', 'পটুয়াখালী সদর', 'রাঙ্গাবালী', 'মহিপুর'],
-      'পিরোজপুর': ['ভান্ডারিয়া', 'কাউখালী', 'মঠবাড়ীয়া', 'নেছারাবাদ', 'পিরোজপুর সদর', 'ইন্দুরকানী', 'নাজিরপুর'],
-      'বান্দরবান': ['আলীকদম', 'বান্দরবান সদর', 'লামা', 'নাইক্ষ্যংছড়ি', 'রোয়াংছড়ি', 'রুমা', 'থানচি'],
-      'ব্রাহ্মণবাড়িয়া': ['আখাউড়া', 'আশুগঞ্জ', 'বাঞ্ছারামপুর', 'বিজয়নগর', 'ব্রাহ্মণবাড়িয়া সদর', 'কসবা', 'নবীনগর', 'নাসিরনগর', 'সরাইল'],
-      'চাঁদপুর': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাইমচর', 'হাজীগঞ্জ', 'কচুয়া', 'মতলব দক্ষিণ', 'মতলব উত্তর', 'শাহরাস্তি'],
-      'চট্টগ্রাম': ['আনোয়ারা', 'বাঁশখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'ফটিকছড়ি', 'হাটহাজারী', 'লোহাগাড়া', 'মীরসরাই', 'পটিয়া', 'রাঙ্গুনিয়া', 'রাউজান', 'সন্দ্বীপ', 'সাতকানিয়া', 'সীতাকুণ্ড', 'কোতোয়ালী', 'পাঁচলাইশ', 'হালিশহর', 'বন্দর', 'চকবাজার', 'খুলশী', 'বায়েজিদ বোস্তামী', 'ডবলমুরিং', 'পাহাড়তলী', 'আকবরশাহ', 'সদরঘাট', 'বাকলিয়া', 'ইপিজেড', 'পতেঙ্গা', 'কর্ণফুলী', 'ভুজপুর', 'জোরারগঞ্জ'],
-      'কুমিল্লা': ['বরুড়া', 'ব্রাহ্মণপাড়া', 'বুড়িচং', 'চান্দিনা', 'চৌদ্দগ্রাম', 'কুমিল্লা সদর', 'কুমিল্লা সদর দক্ষিণ', 'দাউদকান্দি', 'দেবিদ্বার', 'হোমনা', 'লাকসাম', 'লালমাই', 'মেঘনা', 'মনোহরগঞ্জ', 'মুরাদনগর', 'নাঙ্গলকোট', 'তিতাস', 'কোতোয়ালী মডেল', 'সদর দক্ষিণ মডেল', 'বাঙ্গরা বাজার'],
-      'কক্সবাজার': ['চকরিয়া', 'কক্সবাজার সদর', 'কুতুবদিয়া', 'মহেশখালী', 'পেকুয়া', 'রামু', 'টেকনাফ', 'উখিয়া', 'ঈদগাঁও'],
-      'ফেনী': ['ছাগলনাইয়া', 'দাগনভূঞা', 'ফেনী সদর', 'ফুলগাজী', 'পরশুরাম', 'সোনাগাজী'],
-      'খাগড়াছড়ি': ['দীঘিনালা', 'খাগড়াছড়ি সদর', 'লক্ষ্মীছড়ি', 'মহালছড়ি', 'মাটিরাঙ্গা', 'পানছড়ি', 'রামগড়', 'মানিকছড়ি', 'গুইমারা'],
-      'লক্ষ্মীপুর': ['কমলনগর', 'লক্ষ্মীপুর সদর', 'রায়পুর', 'রামগঞ্জ', 'রামগতি', 'চন্দ্রগঞ্জ'],
-      'নোয়াখালী': ['বেগমগঞ্জ', 'চাটখিল', 'কোম্পানীগঞ্জ', 'হাতিয়া', 'কবিরহাট', 'নোয়াখালী সদর', 'সেনবাগ', 'সোনাইমুড়ী', 'সুবর্ণচর', 'চরজব্বার', 'ভাসানচর'],
-      'রাঙ্গামাটি': ['বাঘাইছড়ি', 'বরকল', 'বেলাছড়ি', 'জুরাছড়ি', 'কাপ্তাই', 'লংগদু', 'নানিয়ারচর', 'রাজস্থলী', 'রাঙ্গামাটি সদর', 'চন্দ্রঘোনা'],
-      'হবিগঞ্জ': ['আজমিরীগঞ্জ', 'বাহুবল', 'বানিয়াচং', 'চুনারুঘাট', 'হবিগঞ্জ সদর', 'লাখাই', 'মাধবপুর', 'নবীগঞ্জ', 'শায়েস্তাগঞ্জ'],
-      'মৌলভীবাজার': ['বড়লেখা', 'জুড়ী', 'কমলগঞ্জ', 'কুলাউড়া', 'মৌলভীবাজার সদর', 'রাজনগর', 'শ্রীমঙ্গল'],
-      'সুনামগঞ্জ': ['বিশ্বম্ভরপুর', 'ছাতক', 'দিরাই', 'ধর্মপাশা', 'দোয়ারাবাজার', 'জগন্নাথপুর', 'জামালগঞ্জ', 'শাল্লা', 'সুনামগঞ্জ সদর', 'তাহিরপুর', 'মধ্যনগর', 'শান্তিগঞ্জ'],
-      'সিলেট': ['বালাগঞ্জ', 'বিয়ানীবাজার', 'বিশ্বনাথ', 'কোম্পানীগঞ্জ', 'ফেঞ্চুগঞ্জ', 'গোলাপগঞ্জ', 'গোয়াইনঘাট', 'জৈন্তাপুর', 'কানাইঘাট', 'সিলেট সদর', 'জকিগঞ্জ', 'দক্ষিণ সুরমা', 'ওসমানীনগর', 'কোতোয়ালী', 'জালালাবাদ', 'এয়ারপোর্ট', 'মোগলাবাজার', 'শাহপরান'],
+      'পটুয়াখালী': ['পটুয়াখালী সদর', 'বাউফল', 'দশমিনা', 'দুমকি', 'গলাচিপা', 'কলাপাড়া', 'মির্জাগঞ্জ', 'রাঙ্গাবালী'],
+      'পিরোজপুর': ['পিরোজপুর সদর', 'ভান্ডারিয়া', 'কাউখালী', 'মঠবাড়ীয়া', 'নাজিরপুর', 'নেছারাবাদ', 'ইন্দুরকানি'],
+      'বান্দরবান': ['বান্দরবান সদর', 'আলীকদম', 'লামা', 'নাইক্ষ্যংছড়ি', 'রোয়াংছড়ি', 'রুমা', 'থানচি'],
+      'ব্রাহ্মণবাড়িয়া': ['ব্রাহ্মণবাড়িয়া সদর', 'আখাউড়া', 'আশুগঞ্জ', 'বাঞ্ছারামপুর', 'বিজয়নগর', 'কসবা', 'নবীনগর', 'নাসিরনগর', 'সরাইল'],
+      'চাঁদপুর': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাজীগঞ্জ', 'হাইমচর', 'কচুয়া', 'মতলব উত্তর', 'মতলব দক্ষিণ', 'শাহরাস্তি'],
+      'চট্টগ্রাম': ['চট্টগ্রাম সদর', 'আনোয়ারা', 'বাঁশখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'ফটিকছড়ি', 'হাটহাজারী', 'লোহাগাড়া', 'মীরসরাই', 'পটিয়া', 'রাঙ্গুনিয়া', 'রাউজান', 'সন্দ্বীপ', 'সাতকানিয়া', 'সীতাকুণ্ড', 'হালিশহর', 'পাহাড়তলী', 'আগ্রাবাদ'],
+      'কুমিল্লা': ['কুমিল্লা সদর', 'বরুড়া', 'ব্রাহ্মণপাড়া', 'বুড়িচং', 'চান্দিনা', 'চৌদ্দগ্রাম', 'দাউদকান্দি', 'দেবীদ্বার', 'হোমনা', 'লাকসাম', 'লালমাই', 'মেঘনা', 'মনোহরগঞ্জ', 'মুরাদনগর', 'নাঙ্গলকোট', 'তিতাস'],
+      'কক্সবাজার': ['কক্সবাজার সদর', 'চকরিয়া', 'কুতুবদিয়া', 'মহেশখালী', 'পেকুয়া', 'রামু', 'টেকনাফ', 'উখিয়া'],
+      'ফেনী': ['ফেনী সদর', 'ছাগলনাইয়া', 'দাগনভূঞা', 'ফুলগাজী', 'পরশুরাম', 'সোনাগাজী'],
+      'খাগড়াছড়ি': ['খাগড়াছড়ি সদর', 'দীঘিনালা', 'লক্ষ্মীছড়ি', 'মহালছড়ি', 'মানিকছড়ি', 'মাটিরাঙ্গা', 'পানছড়ি', 'রামগড়'],
+      'লক্ষ্মীপুর': ['লক্ষ্মীপুর সদর', 'কমলনগর', 'রায়পুর', 'রামগতি', 'রামগঞ্জ'],
+      'নোয়াখালী': ['নোয়াখালী সদর', 'বেগমগঞ্জ', 'চাটখিল', 'কোম্পানীগঞ্জ', 'হাতিয়া', 'কবিরহাট', 'সেনবাগ', 'সোনাইমুড়ী', 'সুবর্ণচর'],
+      'রাঙ্গামাটি': ['রাঙ্গামাটি সদর', 'বাঘাইছড়ি', 'বরকল', 'বেলছড়ি', 'বিলাইছড়ি', 'জুরাছড়ি', 'কাপ্তাই', 'কাউখালী', 'লংগদু', 'নানিয়ারচর', 'রাজস্থলী'],
+      'হবিগঞ্জ': ['হবিগঞ্জ সদর', 'আজমিরীগঞ্জ', 'বাহুবল', 'বানিয়াচং', 'চুনারুঘাট', 'লাখাই', 'মাধবপুর', 'নবীগঞ্জ', 'শায়েস্তাগঞ্জ'],
+      'মৌলভীবাজার': ['মৌলভীবাজার সদর', 'বড়লেখা', 'কমলগঞ্জ', 'কুলাউড়া', 'রাজনগর', 'শ্রীমঙ্গল', 'জুড়ী'],
+      'সুনামগঞ্জ': ['সুনামগঞ্জ সদর', 'বিশ্বম্ভরপুর', 'ছাতক', 'দক্ষিণ সুনামগঞ্জ', 'দিরাই', 'ধর্মপাশা', 'দোয়ারাবাজার', 'জগন্নাথপুর', 'জামালগঞ্জ', 'শাল্লা', 'তাহিরপুর'],
+      'সিলেট': ['সিলেট সদর', 'বালাগঞ্জ', 'বিয়ানীবাজার', 'বিশ্বনাথ', 'কোম্পানীগঞ্জ', 'ফেঞ্চুগঞ্জ', 'গোয়াইনঘাট', 'গোলাপগঞ্জ', 'জৈন্তাপুর', 'কানাইঘাট', 'ওসমানীনগর', 'দক্ষিণ সুরমা', 'জিন্দাবাজার', 'উপশহর'],
       'বাগেরহাট': ['বাগেরহাট সদর', 'চিতলমারী', 'ফকিরহাট', 'কচুয়া', 'মোল্লাহাট', 'মোংলা', 'মোড়েলগঞ্জ', 'রামপাল', 'শরণখোলা'],
-      'চুয়াডাঙ্গা': ['আলমডাঙ্গা', 'চুয়াডাঙ্গা সদর', 'দামুড়হুদা', 'জীবননগর', 'দর্শনা'],
-      'যশোর': ['অভয়নগর', 'বাঘারপাড়া', 'চৌগাছা', 'যশোর সদর', 'ঝিকরগাছা', 'কেশবপুর', 'মণিরামপুর', 'শার্শা', 'বেনাপোল পোর্ট'],
-      'ঝিনাইদহ': ['হরিণাকুণ্ডু', 'ঝিনাইদহ সদর', 'কালীগঞ্জ', 'কোটচাঁদপুর', 'মহেশপুর', 'শৈলকূপা'],
-      'খুলনা': ['বটিয়াঘাটা', 'দাকোপ', 'দিঘলিয়া', 'ডুমুরিয়া', 'কয়রা', 'পাইকগাছা', 'ফুলতলা', 'রূপসা', 'তেরখাদা', 'খালিশপুর', 'দৌলতপুর', 'সোনাডাঙ্গা', 'খুলনা সদর', 'খানজাহান আলী', 'লবণচরা', 'আড়ংঘাটা', 'হরিণটানা'],
-      'কুষ্টিয়া': ['ভেড়ামারা', 'দৌলতপুর', 'খোকসা', 'কুমারখালী', 'কুষ্টিয়া সদর', 'মিরপুর', 'ইসলামী বিশ্ববিদ্যালয়'],
+      'চুয়াডাঙ্গা': ['চুয়াডাঙ্গা সদর', 'আলমডাঙ্গা', 'দামুড়হুদা', 'জীবননগর'],
+      'যশোর': ['যশোর সদর', 'অভয়নগর', 'বাঘারপাড়া', 'চৌগাছা', 'ঝিকরগাছা', 'কেশবপুর', 'মণিরামপুর', 'শার্শা'],
+      'ঝিনাইদহ': ['ঝিনাইদহ সদর', 'হরিণাকুণ্ডু', 'কালীগঞ্জ', 'কোটচাঁদপুর', 'মহেশপুর', 'শৈলকুপা'],
+      'খুলনা': ['খুলনা সদর', 'বটিয়াঘাটা', 'দাকোপ', 'দিঘলিয়া', 'ডুমুরিয়া', 'কয়রা', 'পাইকগাছা', 'রূপসা', 'তেরখাদা', 'খালিশপুর', 'দৌলতপুর', 'সোনাডাঙ্গা'],
+      'কুষ্টিয়া': ['কুষ্টিয়া সদর', 'ভেড়ামারা', 'দৌলতপুর', 'খোকসা', 'কুমারখালী', 'মিরপুর'],
       'মাগুরা': ['মাগুরা সদর', 'মহম্মদপুর', 'শালিখা', 'শ্রীপুর'],
-      'মেহেরপুর': ['গাংনী', 'মেহেরপুর সদর', 'মুজিবনগর'],
-      'নড়াইল': ['কালিয়া', 'লোহাগড়া', 'নড়াইল সদর', 'নড়াগাতী'],
-      'সাতক্ষীরা': ['আশাশুনি', 'দেবহাটা', 'কলারোয়া', 'কালীগঞ্জ', 'সাতক্ষীরা সদর', 'শ্যামনগর', 'তালা']
+      'মেহেরপুর': ['মেহেরপুর সদর', 'গাংনী', 'মুজিবনগর'],
+      'নড়াইল': ['নড়াইল সদর', 'কালিয়া', 'লোহাগড়া'],
+      'সাতক্ষীরা': ['সাতক্ষীরা সদর', 'আশাশুনি', 'দেবহাটা', 'কলারোয়া', 'কালীগঞ্জ', 'শ্যামনগর', 'তালা']
     };
 
     const ZONES_BY_DISTRICT = {
       'নাটোর': ['বনপাড়া পৌরসভা', 'বড়াইগ্রাম', 'গারফা', 'জোয়াড়ী', 'আহমেদপুর', 'চান্দাই', 'নাটোর সদর', 'সিংড়া', 'গুরুদাসপুর', 'লালপুর', 'বাগাতিপাড়া', 'নলডাঙ্গা'],
-      'ঢাকা': ['মিরপুর জোন', 'উত্তরা জোন', 'গুলশান জোন', 'বনানী জোন', 'মোহাম্মদপুর জোন', 'ধানমন্ডি জোন', 'মতিঝিল জোন', 'যাত্রাবাড়ী জোন', 'তেজগাঁও জোন', 'রামপুরা জোন', 'বাড্ডা জোন', 'খিলগাঁও জোন', 'সাভার', 'কেরানীগঞ্জ']
+      'ঢাকা': ['মিরপুর জোন', 'উত্তরা জোন', 'গুলশান জোন', 'বনানী জোন', 'মোহাম্মদপুর জোন', 'ধানমন্ডি জোন', 'মতিঝিল জোন', 'যাত্রাবাড়ী জোন', 'তেজগাঁও জোন', 'রামপুরা জোন', 'বাড্ডা জোন', 'খিলগাঁও জোন', 'সাভার', 'কেরানীগঞ্জ'],
+      'চট্টগ্রাম': ['আগ্রাবাদ জোন', 'হালিশহর জোন', 'পাহাড়তলী জোন', 'চকবাজার জোন', 'পতেঙ্গা জোন', 'বাকলিয়া জোন', 'হাটহাজারী', 'সীতাকুণ্ড', 'পটিয়া'],
+      'সিলেট': ['জিন্দাবাজার', 'উপশহর', 'আম্বরখানা', 'দক্ষিণ সুরমা', 'শ্রীমঙ্গল', 'মৌলভীবাজার সদর', 'হবিগঞ্জ সদর'],
+      'রাজশাহী': ['সাহেব বাজার', 'বোয়ালিয়া', 'মতিহার', 'রাজপাড়া', 'শাহমখদুম', 'পবা', 'গোদাগাড়ী'],
+      'খুলনা': ['শিববাড়ী', 'সোনাডাঙ্গা', 'খালিশপুর', 'দৌলতপুর', 'রূপসা', 'ফুলতলা'],
+      'রংপুর': ['জাহাজ কোম্পানি মোড়', 'পার্ক মোড়', 'মডার্ন মোড়', 'লালবাগ', 'মিঠাপুকুর'],
+      'বরিশাল': ['নথুল্লাবাদ', 'চকবাজার', 'রূপাতলী', 'বাকেরগঞ্জ', 'গৌরনদী'],
+      'ময়মনসিংহ': ['টাউন হল', 'গাঙ্গিনার পাড়', 'চরপাড়া', 'ত্রিশাল', 'ভালুকা']
+    };
+
+    const AREA_BILINGUAL_MAP = {
+      'বনপাড়া পৌরসভা': 'Bonpara Municipality', 'বড়াইগ্রাম': 'Baraigram', 'গারফা': 'Garfa', 'জোয়াড়ী': 'Joari',
+      'আহমেদপুর': 'Ahmedpur', 'চান্দাই': 'Chandai', 'নাটোর সদর': 'Natore Sadar', 'সিংড়া': 'Singra',
+      'গুরুদাসপুর': 'Gurudaspur', 'লালপুর': 'Lalpur', 'বাগাতিপাড়া': 'Bagatipara', 'নলডাঙ্গা': 'Naldanga',
+      'মিরপুর': 'Mirpur', 'মিরপুর জোন': 'Mirpur Zone', 'উত্তরা': 'Uttara', 'উত্তরা জোন': 'Uttara Zone',
+      'গুলশান': 'Gulshan', 'গুলশান জোন': 'Gulshan Zone', 'বনানী': 'Banani', 'বনানী জোন': 'Banani Zone',
+      'মোহাম্মদপুর': 'Mohammadpur', 'মোহাম্মদপুর জোন': 'Mohammadpur Zone', 'ধানমন্ডি': 'Dhanmondi', 'ধানমন্ডি জোন': 'Dhanmondi Zone',
+      'মতিঝিল': 'Motijheel', 'মতিঝিল জোন': 'Motijheel Zone', 'যাত্রাবাড়ী': 'Jatrabari', 'যাত্রাবাড়ী জোন': 'Jatrabari Zone',
+      'তেজগাঁও': 'Tejgaon', 'রামপুরা': 'Rampura', 'রামপুরা জোন': 'Rampura Zone', 'বাড্ডা': 'Badda', 'বাড্ডা জোন': 'Badda Zone',
+      'খিলগাঁও': 'Khilgaon', 'খিলগাঁও জোন': 'Khilgaon Zone', 'সাভার': 'Savar', 'কেরানীগঞ্জ': 'Keraniganj',
+      'ধামরাই': 'Dhamrai', 'দোহার': 'Dohar', 'নবাবগঞ্জ': 'Nawabganj', 'আগ্রাবাদ জোন': 'Agrabad Zone',
+      'হালিশহর জোন': 'Halishahar Zone', 'পাহাড়তলী জোন': 'Pahartali Zone', 'চকবাজার জোন': 'Chawkbazar Zone',
+      'জিন্দাবাজার': 'Zindabazar', 'উপশহর': 'Uposhohor', 'আম্বরখানা': 'Ambarkhana', 'সাহেব বাজার': 'Saheb Bazar',
+      'শিববাড়ী': 'Shibbari', 'সোনাডাঙ্গা': 'Sonadanga', 'খালিশপুর': 'Khalishpur', 'নথুল্লাবাদ': 'Nathullabad'
     };
 
     const CUSTOM_VALUE = '__CUSTOM__';
@@ -832,8 +1094,7 @@
 
     const I18N = {
       bn: {
-        brand: 'To-Let | বাসা খুঁজুন',
-        postProperty: 'Post Property',
+        postProperty: 'প্রোপার্টি পোস্ট',
         langBtn: 'English',
         mobLang: 'EN',
         mobHome: 'হোম',
@@ -844,50 +1105,67 @@
         categoryHeading: 'ক্যাটাগরি',
         approvedHeading: 'প্রকাশিত প্রোপার্টি (Approved)',
         postHeading: 'নতুন প্রোপার্টি পোস্ট করুন',
-        notifHeading: 'Notifications',
+        notifHeading: 'নোটিফিকেশন',
         markAllRead: 'সব পঠিত',
-        clearAll: 'Clear All',
+        clearAll: 'সব মুছুন',
         phoneLabel: 'ফোন',
         joinedLabel: 'যোগ দিয়েছেন',
-        logout: 'Log out',
+        logout: 'লগ আউট',
         labelPropTitle: 'প্রোপার্টির শিরোনাম',
-        propTitlePlaceholder: '১লা জানুয়ারি ২০২৭ হতে মিরপুর ১ এ ফ্ল্যাট ভাড়া হবে',
-        labelPropPhoto: 'ছবি (সর্বোচ্চ ২টি, অটো ক্রপ ও ~৫০ KB)',
+        propTitlePlaceholder: '১লা জানুয়ারি ২০২৭ ইং হতে মিরপুর-১ এ ফ্ল্যাট বাসায় এটাচড বারান্দা ও ওয়াশরুম/বাথরুম সহ মনোরম পরিবেশে ১/২ রুম ভাড়া দেওয়া হবে। চাকরিজীবী মহিলা/ছোট পরিবার/ছাত্রী)। নমুনা হিসেবে দুটি থাকবে (সর্বোচ্চ ২টি)।',
+        labelPropPhoto: 'ছবি (সর্বোচ্চ ২টি)',
         labelPropCategory: 'ক্যাটাগরি',
+        labelPropGender: 'জেন্ডার',
+        genderPlaceholder: 'পুরুষ / মহিলা / পরিবার',
         labelPropMonth: 'কোন মাস থেকে ভাড়া হবে',
         propMonthPlaceholder: 'যেমন: জানুয়ারি ২০২৭',
+        labelPropFloorLevel: 'ফ্লোর লেভেল',
+        floorPlaceholder: 'যেমন: ২য় তলা',
         labelPropDivision: 'বিভাগ',
         labelPropDistrict: 'জেলা (৬৪ জেলা)',
         labelPropZone: 'জোন / এলাকা (থানা, পৌরসভা ও প্রধান এলাকা)',
         labelPropAddress: 'পুরো ঠিকানা লিখুন',
+        propAddressPlaceholder: 'বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ',
         labelPropRent: 'মাসিক ভাড়া (৳)',
+        propRentPlaceholder: 'যেমন: 15000',
         labelPropAdvance: 'অগ্রিম / অ্যাডভান্স',
+        propAdvancePlaceholder: 'যেমন: ১ মাসের ভাড়া',
         labelPropRooms: 'রুম',
+        roomsPlaceholder: 'যেমন: 2 বা 2 Rooms',
         labelPropBalcony: 'বারান্দা',
+        balconyPlaceholder: 'যেমন: 1 বা Attached',
         labelPropBathrooms: 'ওয়াশরুম',
+        bathroomsPlaceholder: 'যেমন: 1 বা 2 Attached',
         labelPropKitchens: 'কিচেন',
+        kitchensPlaceholder: 'যেমন: 1 বা Shared',
         labelPropDrawing: 'ড্রয়িং রুম',
+        drawingPlaceholder: 'যেমন: 1 বা Open',
         labelPropDining: 'ডাইনিং রুম',
-        labelPropWater: 'পানি',
+        diningPlaceholder: 'যেমন: 1 বা Combined',
         labelPropGarage: 'গ্যারেজ',
+        labelPropWater: 'পানি',
         labelPropGas: 'গ্যাস',
         labelPropElectricity: 'বিদ্যুৎ',
         labelPropLift: 'লিফট',
         labelPropCctv: 'সিসি ক্যামেরা',
+        labelPropGuard: 'গার্ড / দারোয়ান',
+        labelPropWifi: 'ওয়াইফাই',
+        customTextPlaceholder: 'সংখ্যা বা টেক্সট লিখুন',
+        labelPropFurnished: 'ফার্নিশড (চেয়ার, টেবিল, খাট)',
+        furnishedPlaceholder: 'চেয়ার, টেবিল, খাট',
+        labelPropElectricItems: 'ইলেকট্রিক (ফ্যান, লাইট)',
+        electricItemsPlaceholder: 'ফ্যান, লাইট',
         labelPropOwnerName: 'মালিকের নাম',
         labelPropPhone: 'ফোন নম্বর',
         labelPropDesc: 'অতিরিক্ত বিবরণ',
+        propDescPlaceholder: 'গ্যাস, পানি, বিদ্যুৎ বা অন্যান্য তথ্য...',
         cancelPost: 'বাতিল',
-        publishPost: 'Publish Property',
+        publishPost: 'প্রোপার্টি প্রকাশ করুন',
         allCategories: 'সব ক্যাটাগরি',
         minRent: 'সর্বনিম্ন ভাড়া (৳)',
-        maxRent: 'সর্বোচ্চ ভাড়া (৳)',
-        selectOption: 'নির্বাচন করুন',
-        yes: 'আছে',
-        no: 'নাই'
+        maxRent: 'সর্বোচ্চ ভাড়া (৳)'
       },
       en: {
-        brand: 'To-Let | বাসা খুঁজুন',
         postProperty: 'Post Property',
         langBtn: 'বাংলা',
         mobLang: 'বাংলা',
@@ -906,40 +1184,58 @@
         joinedLabel: 'Joined',
         logout: 'Log out',
         labelPropTitle: 'Property Title',
-        propTitlePlaceholder: 'Flat for rent at Mirpur 1 from 1st January 2027',
-        labelPropPhoto: 'Photos (Max 2, Auto Crop & ~50 KB)',
+        propTitlePlaceholder: 'From 1st January 2027, 1/2 rooms with attached balcony & washroom/bathroom in Mirpur-1 for working women/small family/students. Max 2 samples.',
+        labelPropPhoto: 'Photos (Max 2)',
         labelPropCategory: 'Category',
+        labelPropGender: 'Gender',
+        genderPlaceholder: 'Male / Female / Family',
         labelPropMonth: 'Available From Month',
         propMonthPlaceholder: 'e.g. January 2027',
+        labelPropFloorLevel: 'Floor Level',
+        floorPlaceholder: 'e.g. 2nd Floor',
         labelPropDivision: 'Division',
         labelPropDistrict: 'District (64 Districts)',
         labelPropZone: 'Zone / Area',
         labelPropAddress: 'Full Address',
+        propAddressPlaceholder: 'House No, Road No, Village/Area, Thana, District, Division',
         labelPropRent: 'Monthly Rent (৳)',
+        propRentPlaceholder: 'e.g. 15000',
         labelPropAdvance: 'Advance',
+        propAdvancePlaceholder: 'e.g. 1 Month Rent',
         labelPropRooms: 'Rooms',
+        roomsPlaceholder: 'e.g. 2 or 2 Rooms',
         labelPropBalcony: 'Balcony',
+        balconyPlaceholder: 'e.g. 1 or Attached',
         labelPropBathrooms: 'Washrooms',
+        bathroomsPlaceholder: 'e.g. 1 or 2 Attached',
         labelPropKitchens: 'Kitchens',
+        kitchensPlaceholder: 'e.g. 1 or Shared',
         labelPropDrawing: 'Drawing Room',
+        drawingPlaceholder: 'e.g. 1 or Open',
         labelPropDining: 'Dining Room',
-        labelPropWater: 'Water',
+        diningPlaceholder: 'e.g. 1 or Combined',
         labelPropGarage: 'Garage',
+        labelPropWater: 'Water',
         labelPropGas: 'Gas',
         labelPropElectricity: 'Electricity',
         labelPropLift: 'Lift',
         labelPropCctv: 'CCTV',
+        labelPropGuard: 'Guard / Caretaker',
+        labelPropWifi: 'Wi-Fi',
+        customTextPlaceholder: 'Enter number or text',
+        labelPropFurnished: 'Furnished (Chair, Table, Bed)',
+        furnishedPlaceholder: 'Chair, Table, Bed',
+        labelPropElectricItems: 'Electric (Fan, Light)',
+        electricItemsPlaceholder: 'Fan, Light',
         labelPropOwnerName: 'Owner Name',
         labelPropPhone: 'Phone Number',
         labelPropDesc: 'Additional Details',
+        propDescPlaceholder: 'Gas, water, electricity or other details...',
         cancelPost: 'Cancel',
         publishPost: 'Publish Property',
         allCategories: 'All Categories',
         minRent: 'Min Rent (৳)',
-        maxRent: 'Max Rent (৳)',
-        selectOption: 'Select',
-        yes: 'Yes',
-        no: 'No'
+        maxRent: 'Max Rent (৳)'
       }
     };
 
@@ -948,7 +1244,11 @@
         isLoggedIn: false,
         isAdminUnlocked: false,
         registeredUsers: [],
-        user: { name: '', phone: '', displayPhone: '', email: '', passwordHash: '', joinedDate: '', balance: 50, editsRemaining: 8, freePostsRemaining: FREE_POSTS_LIMIT, freeViewsRemaining: FREE_ADDRESS_VIEWS_LIMIT },
+        user: {
+          name: '', phone: '', displayPhone: '', email: '', passwordHash: '', joinedDate: '',
+          balance: 50, editsRemaining: 8, freePostsRemaining: FREE_POSTS_LIMIT,
+          propertiesPostedCount: 0, freeViewsRemaining: FREE_ADDRESS_VIEWS_LIMIT
+        },
         properties: [],
         savedIds: [],
         unlockedIds: [],
@@ -957,7 +1257,7 @@
         invoices: [],
         paymentRequests: [],
         notifications: [],
-        ui: { activeTab: 'home', activeProfileSection: 'orders', selectedCategory: 'ALL', lang: 'bn' }
+        ui: { activeTab: 'home', activeProfileSection: 'orders', selectedCategory: 'ALL', lang: 'bn', selectedMyPropertyIds: [] }
       };
     }
 
@@ -970,24 +1270,307 @@
       return state.ui?.lang === 'en' ? 'en' : 'bn';
     }
 
+    function syncComboSelectToInput(selectId, inputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(inputId);
+      if (sel && inp && sel.value) inp.value = translateValue(sel.value);
+    }
+
+    function normalizeLocationToBn(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      const divMatch = Object.entries(DIVISIONS_EN).find(([, en]) => en.toLowerCase() === s.toLowerCase());
+      if (divMatch) return divMatch[0];
+      const distMatch = DISTRICTS_64.find(d => d.bn === s || d.en.toLowerCase() === s.toLowerCase());
+      if (distMatch) return distMatch.bn;
+      const areaMatch = Object.entries(AREA_BILINGUAL_MAP).find(([bn, en]) => bn === s || en.toLowerCase() === s.toLowerCase());
+      if (areaMatch) return areaMatch[0];
+      const aliasKey = Object.keys(BILINGUAL_ALIASES).find(k => k.toLowerCase() === s.toLowerCase());
+      if (aliasKey && BILINGUAL_ALIASES[aliasKey]?.[0]) {
+        const mapped = BILINGUAL_ALIASES[aliasKey][0];
+        if (/[\u0980-\u09FF]/.test(mapped)) return mapped;
+      }
+      return s;
+    }
+
+    function translateLocationValue(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      const isEn = getLang() === 'en';
+      const bnKey = normalizeLocationToBn(s);
+      if (isEn) {
+        if (DIVISIONS_EN[bnKey]) return DIVISIONS_EN[bnKey];
+        const distObj = DISTRICTS_64.find(d => d.bn === bnKey || d.en.toLowerCase() === s.toLowerCase());
+        if (distObj) return distObj.en;
+        if (AREA_BILINGUAL_MAP[bnKey]) return AREA_BILINGUAL_MAP[bnKey];
+        const aliasVals = BILINGUAL_ALIASES[bnKey] || BILINGUAL_ALIASES[s.toLowerCase()];
+        if (aliasVals) {
+          const enAlias = aliasVals.find(x => !/[\u0980-\u09FF]/.test(x));
+          if (enAlias) return enAlias.replace(/\b\w/g, m => m.toUpperCase());
+        }
+        return convertDigitsBnToEn(s)
+          .replace(/জোন/g, 'Zone')
+          .replace(/পৌরসভা/g, 'Municipality')
+          .replace(/সদর/g, 'Sadar')
+          .replace(/উপজেলা/g, 'Upazila')
+          .replace(/থানা/g, 'Thana');
+      }
+      const reverseArea = Object.entries(AREA_BILINGUAL_MAP).find(([, en]) => en.toLowerCase() === s.toLowerCase());
+      if (reverseArea) return convertDigitsEnToBn(reverseArea[0]);
+      return convertDigitsEnToBn(bnKey)
+        .replace(/\bZone\b/gi, 'জোন')
+        .replace(/\bMunicipality\b/gi, 'পৌরসভা')
+        .replace(/\bSadar\b/gi, 'সদর');
+    }
+
+    function translateDescriptionText(text) {
+      let out = String(text || '').trim();
+      if (!out) return '';
+      const isEn = getLang() === 'en';
+      const pairs = [
+        ['লাইনের প্রিপেইড গ্যাস', 'Piped Prepaid Gas'],
+        ['লাইনের পোস্টপেইড গ্যাস', 'Piped Postpaid Gas'],
+        ['সিলিন্ডার গ্যাস', 'Cylinder Gas'],
+        ['প্রিপেইড মিটার', 'Prepaid Meter'],
+        ['পোস্টপেইড মিটার', 'Postpaid Meter'],
+        ['সাব-মিটার', 'Sub-meter'],
+        ['আলোচনা সাপেক্ষে', 'Negotiable'],
+        ['১ মাসের ভাড়া', '1 Month Rent'],
+        ['২ মাসের ভাড়া', '2 Months Rent'],
+        ['চেয়ার, টেবিল, খাট', 'Chair, Table, Bed'],
+        ['ফ্যান, লাইট', 'Fan, Light'],
+        ['গ্রাউন্ড ফ্লোর', 'Ground Floor'],
+        ['১ম তলা', '1st Floor'],
+        ['২য় তলা', '2nd Floor'],
+        ['৩য় তলা', '3rd Floor'],
+        ['৪র্থ তলা', '4th Floor'],
+        ['৫ম তলা', '5th Floor'],
+        ['অতিরিক্ত বিবরণ', 'Additional Details'],
+        ['অন্যান্য তথ্য', 'Other Information'],
+        ['বিদ্যুৎ', 'Electricity'],
+        ['পানি', 'Water'],
+        ['গ্যাস', 'Gas'],
+        ['বারান্দা', 'Balcony'],
+        ['ওয়াশরুম', 'Washroom'],
+        ['বাথরুম', 'Bathroom'],
+        ['কিচেন', 'Kitchen'],
+        ['গ্যারেজ', 'Garage'],
+        ['লিফট', 'Lift'],
+        ['সিসি ক্যামেরা', 'CCTV'],
+        ['গার্ড', 'Guard'],
+        ['ওয়াইফাই', 'Wi-Fi'],
+        ['আছে', 'Yes'],
+        ['নাই', 'No']
+      ];
+
+      if (isEn) {
+        pairs.forEach(([bn, en]) => {
+          out = out.replace(new RegExp(bn, 'g'), en);
+        });
+        Object.entries(DIVISIONS_EN).forEach(([bn, en]) => {
+          out = out.replace(new RegExp(bn, 'g'), en);
+        });
+        DISTRICTS_64.forEach(d => {
+          out = out.replace(new RegExp(d.bn, 'g'), d.en);
+        });
+        Object.entries(AREA_BILINGUAL_MAP).forEach(([bn, en]) => {
+          out = out.replace(new RegExp(bn, 'g'), en);
+        });
+        return convertDigitsBnToEn(out);
+      }
+
+      pairs.forEach(([bn, en]) => {
+        out = out.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), bn);
+      });
+      Object.entries(DIVISIONS_EN).forEach(([bn, en]) => {
+        out = out.replace(new RegExp(`\\b${en}\\b`, 'gi'), bn);
+      });
+      DISTRICTS_64.forEach(d => {
+        out = out.replace(new RegExp(`\\b${d.en}\\b`, 'gi'), d.bn);
+      });
+      Object.entries(AREA_BILINGUAL_MAP).forEach(([bn, en]) => {
+        out = out.replace(new RegExp(`\\b${en}\\b`, 'gi'), bn);
+      });
+      return convertDigitsEnToBn(out);
+    }
+
     function translateValue(val) {
       const s = String(val ?? '').trim();
       if (!s) return '';
-      if (getLang() === 'en') {
-        const map = {
-          'আছে': 'Yes',
-          'নাই': 'No',
-          'লাইনের প্রিপেইড গ্যাস': 'Piped Prepaid Gas',
-          'লাইনের পোস্টপেইড গ্যাস': 'Piped Postpaid Gas',
-          'সিলিন্ডার গ্যাস': 'Cylinder Gas',
-          'প্রিপেইড মিটার': 'Prepaid Meter',
-          'পোস্টপেইড মিটার': 'Postpaid Meter',
-          'সাব-মিটার': 'Sub-meter',
-          'আলোচনা সাপেক্ষে': 'Negotiable'
-        };
-        return map[s] || s;
+      const isEn = getLang() === 'en';
+      const bnToEn = {
+        'আছে': 'Yes',
+        'নাই': 'No',
+        'পুরুষ': 'Male',
+        'মহিলা': 'Female',
+        'পরিবার': 'Family',
+        'লাইনের প্রিপেইড গ্যাস': 'Piped Prepaid Gas',
+        'লাইনের পোস্টপেইড গ্যাস': 'Piped Postpaid Gas',
+        'সিলিন্ডার গ্যাস': 'Cylinder Gas',
+        'প্রিপেইড মিটার': 'Prepaid Meter',
+        'পোস্টপেইড মিটার': 'Postpaid Meter',
+        'সাব-মিটার': 'Sub-meter',
+        'আলোচনা সাপেক্ষে': 'Negotiable',
+        '১ মাসের ভাড়া': '1 Month Rent',
+        '২ মাসের ভাড়া': '2 Months Rent',
+        'চেয়ার, টেবিল, খাট': 'Chair, Table, Bed',
+        'ফ্যান, লাইট': 'Fan, Light',
+        'গ্রাউন্ড ফ্লোর': 'Ground Floor',
+        '১ম তলা': '1st Floor',
+        '২য় তলা': '2nd Floor',
+        '৩য় তলা': '3rd Floor',
+        '৪র্থ তলা': '4th Floor',
+        '৫ম তলা': '5th Floor',
+        'বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ': 'House No, Road No, Village/Area, Thana, District, Division'
+      };
+      const enToBn = Object.fromEntries(Object.entries(bnToEn).map(([k, v]) => [v.toLowerCase(), k]));
+      if (isEn) {
+        if (bnToEn[s]) return bnToEn[s];
+        return translateDescriptionText(s);
       }
-      return s;
+      if (enToBn[s.toLowerCase()]) return enToBn[s.toLowerCase()];
+      return translateDescriptionText(s);
+    }
+
+    function syncComboOptionsForLang() {
+      const isEn = getLang() === 'en';
+      const genderSel = document.getElementById('propGenderSelect');
+      if (genderSel && genderSel.options.length >= 4) {
+        genderSel.options[0].textContent = isEn ? 'Select' : 'নির্বাচন';
+        const gVals = isEn ? ['Male', 'Female', 'Family'] : ['পুরুষ', 'মহিলা', 'পরিবার'];
+        gVals.forEach((v, i) => { genderSel.options[i + 1].value = v; genderSel.options[i + 1].textContent = v; });
+      }
+
+      const monthSel = document.getElementById('propAvailableMonthSelect');
+      if (monthSel && monthSel.options.length >= 7) {
+        const months = isEn
+          ? ['January 2027', 'February 2027', 'March 2027', 'April 2027', 'May 2027', 'June 2027']
+          : ['জানুয়ারি ২০২৭', 'ফেব্রুয়ারি ২০২৭', 'মার্চ ২০২৭', 'এপ্রিল ২০২৭', 'মে ২০২৭', 'জুন ২০২৭'];
+        monthSel.options[0].textContent = isEn ? 'Select' : 'সিলেক্ট';
+        months.forEach((m, i) => { monthSel.options[i + 1].value = m; monthSel.options[i + 1].textContent = m; });
+      }
+
+      const floorSel = document.getElementById('propFloorLevelSelect');
+      if (floorSel && floorSel.options.length >= 7) {
+        const floors = isEn
+          ? ['Ground Floor', '1st Floor', '2nd Floor', '3rd Floor', '4th Floor', '5th Floor']
+          : ['গ্রাউন্ড ফ্লোর', '১ম তলা', '২য় তলা', '৩য় তলা', '৪র্থ তলা', '৫ম তলা'];
+        floorSel.options[0].textContent = isEn ? 'Select' : 'সিলেক্ট';
+        floors.forEach((f, i) => { floorSel.options[i + 1].value = f; floorSel.options[i + 1].textContent = f; });
+      }
+
+      const addrSel = document.getElementById('propAddressSelect');
+      if (addrSel && addrSel.options.length >= 3) {
+        addrSel.options[0].textContent = isEn ? 'Select' : 'সিলেক্ট করুন';
+        const val = isEn ? 'House No, Road No, Village/Area, Thana, District, Division' : 'বাড়ী নং, রোড নং, গ্রাম/মহল্লা, থানা, জেলা, বিভাগ';
+        addrSel.options[1].value = val; addrSel.options[1].textContent = val;
+        addrSel.options[2].value = val; addrSel.options[2].textContent = val;
+      }
+
+      const advSel = document.getElementById('propAdvanceSelect');
+      if (advSel && advSel.options.length >= 4) {
+        advSel.options[0].textContent = isEn ? 'Select' : 'সিলেক্ট';
+        const advs = isEn ? ['1 Month Rent', '2 Months Rent', 'Negotiable'] : ['১ মাসের ভাড়া', '২ মাসের ভাড়া', 'আলোচনা সাপেক্ষে'];
+        advs.forEach((a, i) => { advSel.options[i + 1].value = a; advSel.options[i + 1].textContent = a; });
+      }
+
+      ['propRentSelect', 'propBedroomsSelect', 'propBalconiesSelect', 'propBathroomsSelect', 'propKitchensSelect', 'propDrawingRoomsSelect', 'propDiningRoomsSelect'].forEach(id => {
+        const s = document.getElementById(id);
+        if (s && s.options.length >= 1) s.options[0].textContent = isEn ? 'Select' : 'সিলেক্ট';
+      });
+
+      ['propFurnishedSelect', 'propElectricItemsSelect'].forEach(id => {
+        const s = document.getElementById(id);
+        if (s && s.options.length >= 3) {
+          s.options[0].textContent = isEn ? 'Select' : 'সিলেক্ট';
+          s.options[1].value = isEn ? 'Yes' : 'আছে'; s.options[1].textContent = isEn ? 'Yes' : 'আছে';
+          s.options[2].value = isEn ? 'No' : 'নাই'; s.options[2].textContent = isEn ? 'No' : 'নাই';
+        }
+      });
+
+      ['propWater', 'propGarage', 'propLift', 'propCctv', 'propGuard', 'propWifi'].forEach(id => {
+        const s = document.getElementById(id);
+        if (s && s.options.length >= 3) {
+          s.options[0].textContent = isEn ? 'Select' : 'নির্বাচন করুন';
+          s.options[1].value = isEn ? 'Yes' : 'আছে'; s.options[1].textContent = isEn ? 'Yes' : 'আছে';
+          s.options[2].value = isEn ? 'No' : 'নাই'; s.options[2].textContent = isEn ? 'No' : 'নাই';
+        }
+      });
+
+      const gasSel = document.getElementById('propGas');
+      if (gasSel && gasSel.options.length >= 5) {
+        gasSel.options[0].textContent = isEn ? 'Select' : 'নির্বাচন করুন';
+        gasSel.options[1].textContent = isEn ? 'Piped Prepaid Gas' : 'লাইনের প্রিপেইড গ্যাস';
+        gasSel.options[2].textContent = isEn ? 'Piped Postpaid Gas' : 'লাইনের পোস্টপেইড গ্যাস';
+        gasSel.options[3].textContent = isEn ? 'Cylinder Gas' : 'সিলিন্ডার গ্যাস';
+        gasSel.options[4].textContent = isEn ? 'No' : 'নাই';
+      }
+
+      const elecSel = document.getElementById('propElectricity');
+      if (elecSel && elecSel.options.length >= 4) {
+        elecSel.options[0].textContent = isEn ? 'Select' : 'নির্বাচন করুন';
+        elecSel.options[1].textContent = isEn ? 'Prepaid Meter' : 'প্রিপেইড মিটার';
+        elecSel.options[2].textContent = isEn ? 'Postpaid Meter' : 'পোস্টপেইড মিটার';
+        elecSel.options[3].textContent = isEn ? 'Sub-meter' : 'সাব-মিটার';
+      }
+
+      const postCatSel = document.getElementById('propCategory');
+      if (postCatSel) {
+        Array.from(postCatSel.options).forEach(opt => {
+          const found = CATEGORIES.find(c => c.id === opt.value);
+          if (found) opt.textContent = isEn ? found.enLabel : found.label;
+        });
+      }
+
+      const searchDiv = document.getElementById('searchDivision');
+      const curSearchDiv = normalizeLocationToBn(searchDiv?.value || 'ALL');
+      if (searchDiv && searchDiv.options[0]) {
+        searchDiv.options[0].textContent = isEn ? 'All Divisions' : 'সব বিভাগ';
+        for (let i = 1; i < searchDiv.options.length; i++) {
+          const raw = normalizeLocationToBn(searchDiv.options[i].value);
+          searchDiv.options[i].value = raw;
+          searchDiv.options[i].textContent = isEn ? (DIVISIONS_EN[raw] || raw) : raw;
+        }
+        searchDiv.value = curSearchDiv;
+      }
+
+      const postDiv = document.getElementById('propDivision');
+      const curPostDiv = normalizeLocationToBn(postDiv?.value || '');
+      if (postDiv && postDiv.options[0]) {
+        postDiv.options[0].textContent = isEn ? 'Select Division' : 'বিভাগ নির্বাচন করুন';
+        for (let i = 1; i < postDiv.options.length; i++) {
+          const raw = normalizeLocationToBn(postDiv.options[i].value);
+          postDiv.options[i].value = raw;
+          postDiv.options[i].textContent = isEn ? (DIVISIONS_EN[raw] || raw) : raw;
+        }
+        postDiv.value = curPostDiv;
+      }
+
+      const searchDist = document.getElementById('searchDistrict');
+      const curSearchDist = normalizeLocationToBn(searchDist?.value || 'ALL');
+      if (searchDist && !searchDist.disabled) {
+        const curSearchZone = normalizeLocationToBn(document.getElementById('searchZone')?.value || 'ALL');
+        fillDistrictSelect(searchDist, curSearchDiv, true);
+        searchDist.value = curSearchDist;
+        const searchZone = document.getElementById('searchZone');
+        if (searchZone && !searchZone.disabled) {
+          fillZoneSelect(searchZone, curSearchDist, true);
+          searchZone.value = curSearchZone;
+        }
+      }
+
+      const postDist = document.getElementById('propDistrict');
+      const curPostDist = normalizeLocationToBn(postDist?.value || '');
+      if (postDist && !postDist.disabled) {
+        const curPostZone = normalizeLocationToBn(document.getElementById('propZone')?.value || '');
+        fillDistrictSelect(postDist, curPostDiv, false);
+        postDist.value = curPostDist;
+        const postZone = document.getElementById('propZone');
+        if (postZone && !postZone.disabled) {
+          fillZoneSelect(postZone, curPostDist, false);
+          postZone.value = curPostZone;
+        }
+      }
     }
 
     function applyLanguage() {
@@ -995,6 +1578,8 @@
       const t = I18N[lang];
       document.documentElement.lang = lang;
       const setText = (id, val) => { const el = document.getElementById(id); if (el && !el.hasAttribute('data-keep-brand')) el.textContent = val; };
+      const setPlaceholder = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
       setText('nav-post-desktop', t.postProperty);
       setText('langToggleDesktop', t.langBtn);
       setText('mobLangLabel', t.mobLang);
@@ -1002,8 +1587,7 @@
       setText('mobPostLabel', t.mobPost);
       setText('mobNotifLabel', t.mobNotif);
       setText('homeSearchHeading', t.searchHeading);
-      const kw = document.getElementById('searchKeyword');
-      if (kw) kw.placeholder = t.searchPlaceholder;
+      setPlaceholder('searchKeyword', t.searchPlaceholder);
       setText('categoryHeading', t.categoryHeading);
       setText('approvedHeading', t.approvedHeading);
       setText('postFormHeading', t.postHeading);
@@ -1015,54 +1599,79 @@
       setText('logoutBtn', t.logout);
 
       setText('labelPropTitle', t.labelPropTitle);
-      const propTitle = document.getElementById('propTitle');
-      if (propTitle) propTitle.placeholder = t.propTitlePlaceholder;
+      setPlaceholder('propTitle', t.propTitlePlaceholder);
       setText('labelPropPhoto', t.labelPropPhoto);
       setText('labelPropCategory', t.labelPropCategory);
+      setText('labelPropGender', t.labelPropGender);
+      setPlaceholder('propGender', t.genderPlaceholder);
       setText('labelPropMonth', t.labelPropMonth);
-      const propMonth = document.getElementById('propAvailableMonth');
-      if (propMonth) propMonth.placeholder = t.propMonthPlaceholder;
+      setPlaceholder('propAvailableMonth', t.propMonthPlaceholder);
+      setText('labelPropFloorLevel', t.labelPropFloorLevel);
+      setPlaceholder('propFloorLevel', t.floorPlaceholder);
       setText('labelPropDivision', t.labelPropDivision);
       setText('labelPropDistrict', t.labelPropDistrict);
       setText('labelPropZone', t.labelPropZone);
       setText('labelPropAddress', t.labelPropAddress);
+      setPlaceholder('propAddress', t.propAddressPlaceholder);
       setText('labelPropRent', t.labelPropRent);
+      setPlaceholder('propRent', t.propRentPlaceholder);
       setText('labelPropAdvance', t.labelPropAdvance);
+      setPlaceholder('propAdvance', t.propAdvancePlaceholder);
       setText('labelPropRooms', t.labelPropRooms);
+      setPlaceholder('propBedrooms', t.roomsPlaceholder);
       setText('labelPropBalcony', t.labelPropBalcony);
+      setPlaceholder('propBalconies', t.balconyPlaceholder);
       setText('labelPropBathrooms', t.labelPropBathrooms);
+      setPlaceholder('propBathrooms', t.bathroomsPlaceholder);
       setText('labelPropKitchens', t.labelPropKitchens);
+      setPlaceholder('propKitchens', t.kitchensPlaceholder);
       setText('labelPropDrawing', t.labelPropDrawing);
+      setPlaceholder('propDrawingRooms', t.drawingPlaceholder);
       setText('labelPropDining', t.labelPropDining);
-      setText('labelPropWater', t.labelPropWater);
+      setPlaceholder('propDiningRooms', t.diningPlaceholder);
       setText('labelPropGarage', t.labelPropGarage);
+      setText('labelPropWater', t.labelPropWater);
       setText('labelPropGas', t.labelPropGas);
       setText('labelPropElectricity', t.labelPropElectricity);
       setText('labelPropLift', t.labelPropLift);
       setText('labelPropCctv', t.labelPropCctv);
+      setText('labelPropGuard', t.labelPropGuard);
+      setText('labelPropWifi', t.labelPropWifi);
+
+      ['propGarageCustom', 'propWaterCustom', 'propGasCustom', 'propElectricityCustom', 'propLiftCustom', 'propCctvCustom', 'propGuardCustom', 'propWifiCustom'].forEach(id => {
+        setPlaceholder(id, t.customTextPlaceholder);
+      });
+
+      setText('labelPropFurnished', t.labelPropFurnished);
+      setPlaceholder('propFurnished', t.furnishedPlaceholder);
+      setText('labelPropElectricItems', t.labelPropElectricItems);
+      setPlaceholder('propElectricItems', t.electricItemsPlaceholder);
       setText('labelPropOwnerName', t.labelPropOwnerName);
       setText('labelPropPhone', t.labelPropPhone);
       setText('labelPropDesc', t.labelPropDesc);
+      setPlaceholder('propDesc', t.propDescPlaceholder);
+      const descEl = document.getElementById('propDesc');
+      if (descEl && descEl.value.trim()) descEl.value = translateDescriptionText(descEl.value);
+
       setText('cancelPostBtn', t.cancelPost);
       setText('publishPostBtn', t.publishPost);
 
-      const minR = document.getElementById('searchMinRent');
-      if (minR) minR.placeholder = t.minRent;
-      const maxR = document.getElementById('searchMaxRent');
-      if (maxR) maxR.placeholder = t.maxRent;
+      setPlaceholder('searchMinRent', t.minRent);
+      setPlaceholder('searchMaxRent', t.maxRent);
 
       const catSelect = document.getElementById('searchCategory');
       if (catSelect && catSelect.options[0]) catSelect.options[0].textContent = t.allCategories;
 
-      ['propWater', 'propGarage', 'propGas', 'propElectricity', 'propLift', 'propCctv'].forEach(selId => {
-        const sel = document.getElementById(selId);
-        if (sel && sel.options[0] && sel.options[0].value === '') sel.options[0].textContent = t.selectOption;
-      });
-
+      syncComboOptionsForLang();
       renderCategories();
       renderHomeListings();
       renderNotifications();
       if (state.ui.activeTab === 'profile') renderProfileDashboard();
+      if (state.ui.activeTab === 'admin' && state.isAdminUnlocked) renderAdminPanel();
+      if (!document.getElementById('propertyModal').classList.contains('hidden')) {
+        const curId = document.getElementById('propertyModalCard')?.dataset?.propId;
+        if (curId) openPropertyDetail(curId);
+      }
       lucide.createIcons();
     }
 
@@ -1085,14 +1694,14 @@
       const cleanVal = String(value || '').trim();
       if (!cleanVal) return;
       const store = loadCustomLocations();
-      const bucketKey = `${type}::${parentKey || 'GLOBAL'}`;
+      const bucketKey = `${type}::${normalizeLocationToBn(parentKey) || 'GLOBAL'}`;
       store[bucketKey] = Array.from(new Set([...(store[bucketKey] || []), cleanVal]));
       localStorage.setItem(CUSTOM_LOC_STORAGE_KEY, JSON.stringify(store));
     }
 
     function getCustomLocationEntries(type, parentKey) {
       const store = loadCustomLocations();
-      return store[`${type}::${parentKey || 'GLOBAL'}`] || [];
+      return store[`${type}::${normalizeLocationToBn(parentKey) || 'GLOBAL'}`] || [];
     }
 
     function commitCustomOption(selectId, inputId, type, parentKey, keepVisible = false) {
@@ -1107,7 +1716,7 @@
       if (!exists) {
         const opt = document.createElement('option');
         opt.value = val;
-        opt.textContent = val;
+        opt.textContent = translateLocationValue(val);
         const customOpt = Array.from(selectEl.options).find(o => o.value === CUSTOM_VALUE);
         if (customOpt) selectEl.insertBefore(opt, customOpt);
         else selectEl.appendChild(opt);
@@ -1214,40 +1823,48 @@
 
     function fillDistrictSelect(selectEl, divValue, includeAll) {
       if (!selectEl) return;
-      selectEl.innerHTML = includeAll ? '<option value="ALL">সব জেলা (৬৪ জেলা)</option>' : '<option value="">জেলা নির্বাচন করুন</option>';
-      const list = divValue && divValue !== 'ALL' ? DISTRICTS_64.filter(d => d.div === divValue) : DISTRICTS_64;
+      const isEn = getLang() === 'en';
+      const divBn = normalizeLocationToBn(divValue);
+      selectEl.innerHTML = includeAll
+        ? `<option value="ALL">${isEn ? 'All Districts (64)' : 'সব জেলা (৬৪ জেলা)'}</option>`
+        : `<option value="">${isEn ? 'Select District' : 'জেলা নির্বাচন করুন'}</option>`;
+      const list = divBn && divBn !== 'ALL' ? DISTRICTS_64.filter(d => d.div === divBn) : DISTRICTS_64;
       list.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d.bn;
-        opt.textContent = `${d.bn} (${d.en})`;
+        opt.textContent = isEn ? d.en : d.bn;
         selectEl.appendChild(opt);
       });
-      selectEl.disabled = includeAll ? (!divValue || divValue === 'ALL') : !divValue;
+      selectEl.disabled = includeAll ? (!divBn || divBn === 'ALL') : !divBn;
     }
 
     function fillZoneSelect(selectEl, distValue, includeAll) {
       if (!selectEl) return;
-      selectEl.innerHTML = includeAll ? '<option value="ALL">সব জোন / এলাকা</option>' : '<option value="">জোন / এলাকা নির্বাচন করুন</option>';
+      const isEn = getLang() === 'en';
+      const distBn = normalizeLocationToBn(distValue);
+      selectEl.innerHTML = includeAll
+        ? `<option value="ALL">${isEn ? 'All Zones / Areas' : 'সব জোন / এলাকা'}</option>`
+        : `<option value="">${isEn ? 'Select Zone / Area' : 'জোন / এলাকা নির্বাচন করুন'}</option>`;
       const extra = [
-        ...getDynamicValuesFromListings('zone_name', p => !distValue || p.district === distValue),
-        ...getCustomLocationEntries('zone', distValue)
+        ...getDynamicValuesFromListings('zone_name', p => !distBn || normalizeLocationToBn(p.district) === distBn),
+        ...getCustomLocationEntries('zone', distBn)
       ];
       const baseAreas = mergeUniqueList(
-        ZONES_BY_DISTRICT[distValue] || [],
-        UPAZILAS_BY_DISTRICT[distValue] || [`${distValue} সদর`, `${distValue} পৌরসভা`]
+        ZONES_BY_DISTRICT[distBn] || [],
+        UPAZILAS_BY_DISTRICT[distBn] || [`${distBn} সদর`, `${distBn} পৌরসভা`]
       );
       const list = mergeUniqueList(baseAreas, extra);
       list.forEach(z => {
         const opt = document.createElement('option');
         opt.value = z;
-        opt.textContent = z;
+        opt.textContent = translateLocationValue(z);
         selectEl.appendChild(opt);
       });
       const cOpt = document.createElement('option');
       cOpt.value = CUSTOM_VALUE;
-      cOpt.textContent = 'অন্যান্য থানা / পৌরসভা / এলাকা লিখুন...';
+      cOpt.textContent = isEn ? 'Type other Thana / Area...' : 'অন্যান্য থানা / পৌরসভা / এলাকা লিখুন...';
       selectEl.appendChild(cOpt);
-      selectEl.disabled = includeAll ? (!distValue || distValue === 'ALL') : !distValue;
+      selectEl.disabled = includeAll ? (!distBn || distBn === 'ALL') : !distBn;
     }
 
     function resetSearchBelow(level) {
@@ -1345,44 +1962,9 @@
       const clean = String(kw || '').toLowerCase().trim();
       if (!clean) return [];
       const terms = new Set([clean, convertDigitsBnToEn(clean), convertDigitsEnToBn(clean)]);
-
-      const words = clean.split(/[\s,\-]+/).filter(Boolean);
-      words.forEach(w => {
+      clean.split(/[\s,\-]+/).filter(Boolean).forEach(w => {
         terms.add(w);
-        terms.add(convertDigitsBnToEn(w));
-        terms.add(convertDigitsEnToBn(w));
-        if (BILINGUAL_ALIASES[w]) {
-          BILINGUAL_ALIASES[w].forEach(t => {
-            const tl = t.toLowerCase();
-            terms.add(tl);
-            terms.add(convertDigitsBnToEn(tl));
-            terms.add(convertDigitsEnToBn(tl));
-          });
-        }
-      });
-
-      Object.entries(BILINGUAL_ALIASES).forEach(([key, vals]) => {
-        if (clean.includes(key)) {
-          vals.forEach(t => terms.add(t.toLowerCase()));
-        }
-        vals.forEach(v => {
-          if (clean.includes(v.toLowerCase())) terms.add(key);
-        });
-      });
-
-      DISTRICTS_64.forEach(d => {
-        if (d.bn.toLowerCase().includes(clean) || d.en.toLowerCase().includes(clean)) {
-          terms.add(d.bn.toLowerCase());
-          terms.add(d.en.toLowerCase());
-        }
-      });
-      Object.entries(UPAZILAS_BY_DISTRICT).forEach(([dist, list]) => {
-        list.forEach(u => {
-          if (u.toLowerCase().includes(clean)) {
-            terms.add(u.toLowerCase());
-            terms.add(dist.toLowerCase());
-          }
-        });
+        if (BILINGUAL_ALIASES[w]) BILINGUAL_ALIASES[w].forEach(t => terms.add(t.toLowerCase()));
       });
       return Array.from(terms).filter(Boolean);
     }
@@ -1390,12 +1972,21 @@
     function loadState() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        return { ...getDefaultState(), ...parsed, ui: { ...getDefaultState().ui, ...(parsed.ui || {}) } };
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          user: { ...def.user, ...(parsed.user || {}) },
+          ui: { ...def.ui, ...(parsed.ui || {}) }
+        };
       } catch { return getDefaultState(); }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function normalizePhone(p) { return String(p || '').replace(/[^\d]/g, ''); }
-    function formatBDT(n) { return '৳' + (Number(n) || 0).toLocaleString('en-IN'); }
+    function formatBDT(n) {
+      const num = Number(n) || 0;
+      return getLang() === 'en' ? '৳' + num.toLocaleString('en-IN') : '৳' + convertDigitsEnToBn(num.toLocaleString('en-IN'));
+    }
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m])); }
 
     function showToast(msg) {
@@ -1440,21 +2031,15 @@
       const newUser = {
         name, phone, displayPhone: rawPhone, email, passwordHash,
         joinedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-        balance: 50, editsRemaining: 8, freePostsRemaining: FREE_POSTS_LIMIT, freeViewsRemaining: FREE_ADDRESS_VIEWS_LIMIT
+        balance: 50, editsRemaining: 8, freePostsRemaining: FREE_POSTS_LIMIT,
+        propertiesPostedCount: 0, freeViewsRemaining: FREE_ADDRESS_VIEWS_LIMIT
       };
       if (supabaseClient) {
         try {
           await supabaseClient.from('app_users').upsert([{
-            phone,
-            display_phone: rawPhone,
-            name,
-            email,
-            password_hash: passwordHash,
-            joined_date: newUser.joinedDate,
-            balance: newUser.balance,
-            edits_remaining: newUser.editsRemaining,
-            free_posts_remaining: newUser.freePostsRemaining,
-            free_views_remaining: newUser.freeViewsRemaining
+            phone, display_phone: rawPhone, name, email, password_hash: passwordHash,
+            joined_date: newUser.joinedDate, balance: newUser.balance, edits_remaining: newUser.editsRemaining,
+            free_posts_remaining: newUser.freePostsRemaining, free_views_remaining: newUser.freeViewsRemaining
           }], { onConflict: 'phone' });
         } catch (err) { console.error(err); }
       }
@@ -1476,15 +2061,13 @@
           const { data } = await supabaseClient.from('app_users').select('*').eq('phone', phone).maybeSingle();
           if (data) {
             user = {
-              name: data.name || 'Member',
-              phone: normalizePhone(data.phone),
-              displayPhone: data.display_phone || data.phone,
-              email: data.email || '',
+              name: data.name || 'Member', phone: normalizePhone(data.phone),
+              displayPhone: data.display_phone || data.phone, email: data.email || '',
               passwordHash: data.password_hash || '',
               joinedDate: data.joined_date || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-              balance: Number(data.balance ?? 50),
-              editsRemaining: Number(data.edits_remaining ?? 8),
+              balance: Number(data.balance ?? 50), editsRemaining: Number(data.edits_remaining ?? 8),
               freePostsRemaining: Number(data.free_posts_remaining ?? FREE_POSTS_LIMIT),
+              propertiesPostedCount: Number(data.properties_posted_count ?? 0),
               freeViewsRemaining: Number(data.free_views_remaining ?? FREE_ADDRESS_VIEWS_LIMIT)
             };
             state.registeredUsers.push(user);
@@ -1498,7 +2081,7 @@
         await supabaseClient.auth.signInWithPassword({ email: user.email, password }).catch(() => {});
       }
       state.isLoggedIn = true;
-      state.user = { ...user };
+      state.user = { propertiesPostedCount: 0, ...user };
       saveState();
       applyAuthGate();
     }
@@ -1636,9 +2219,7 @@
     function handlePropertyPhotoChange(e) {
       const files = Array.from(e.target.files || []).slice(0, 2);
       if (!files.length) return;
-      if ((e.target.files?.length || 0) > 2) {
-        showToast('সর্বোচ্চ ২টি ছবি আপলোড করা যাবে।');
-      }
+      if ((e.target.files?.length || 0) > 2) showToast('সর্বোচ্চ ২টি ছবি আপলোড করা যাবে।');
       uploadedPropertyPhotosDataUrl = [];
       files.forEach(file => {
         const reader = new FileReader();
@@ -1670,17 +2251,22 @@
 
     async function handlePublishProperty(e) {
       e.preventDefault();
+      const postedCount = Number(state.user.propertiesPostedCount || 0);
       let usedFree = false;
-      if (state.user.freePostsRemaining > 0) { state.user.freePostsRemaining--; usedFree = true; }
-      else if (state.user.balance >= POST_COST_TAKA) state.user.balance -= POST_COST_TAKA;
-      else {
-        showToast('ফ্রি পোস্ট ও ক্রেডিট শেষ! পোস্ট করতে ক্রেডিট রিচার্জ করুন।');
+
+      if (postedCount < FREE_POSTS_LIMIT && state.user.freePostsRemaining > 0) {
+        state.user.freePostsRemaining--;
+        usedFree = true;
+      } else if (state.user.balance >= POST_COST_TAKA) {
+        state.user.balance -= POST_COST_TAKA;
+      } else {
+        showToast('ফ্রি পোস্ট লিমিট শেষ! পোস্ট করতে ব্যালেন্স থেকে ২০৳ কাটবে, ক্রেডিট রিচার্জ করুন।');
         return openBuyCreditModal();
       }
 
       const id = 'prop-' + Date.now();
       const photos = [...uploadedPropertyPhotosDataUrl];
-      let imageUrl = photos[0] || '';
+      let imageUrl = photos[0] || LOGO_URL;
       const imageUrls = [];
 
       for (let i = 0; i < photos.length; i++) {
@@ -1697,8 +2283,8 @@
       }
       if (imageUrls.length) imageUrl = imageUrls[0];
 
-      const division = document.getElementById('propDivision').value.trim();
-      const district = document.getElementById('propDistrict').value.trim();
+      const division = normalizeLocationToBn(document.getElementById('propDivision').value.trim());
+      const district = normalizeLocationToBn(document.getElementById('propDistrict').value.trim());
       const zoneName = getResolvedPostValue('propZone', 'propZoneCustom');
 
       commitCustomOption('propZone', 'propZoneCustom', 'zone', district, false);
@@ -1711,24 +2297,30 @@
       const kitchenRaw = document.getElementById('propKitchens').value.trim();
       const drawingRaw = document.getElementById('propDrawingRooms').value.trim();
       const diningRaw = document.getElementById('propDiningRooms').value.trim();
-      const waterVal = document.getElementById('propWater').value;
-      const garageVal = document.getElementById('propGarage').value;
-      const gasVal = document.getElementById('propGas').value;
-      const elecVal = document.getElementById('propElectricity').value;
-      const liftVal = document.getElementById('propLift').value;
-      const cctvVal = document.getElementById('propCctv').value;
+
+      const pickField = (selId, txtId) => (document.getElementById(txtId)?.value || '').trim() || (document.getElementById(selId)?.value || '').trim();
+      const waterVal = pickField('propWater', 'propWaterCustom');
+      const garageVal = pickField('propGarage', 'propGarageCustom');
+      const gasVal = pickField('propGas', 'propGasCustom');
+      const elecVal = pickField('propElectricity', 'propElectricityCustom');
+      const liftVal = pickField('propLift', 'propLiftCustom');
+      const cctvVal = pickField('propCctv', 'propCctvCustom');
+      const guardVal = pickField('propGuard', 'propGuardCustom');
+      const wifiVal = pickField('propWifi', 'propWifiCustom');
 
       const payload = {
         id,
         title: document.getElementById('propTitle').value.trim() || 'To-Let',
         category: document.getElementById('propCategory').value,
+        gender: (document.getElementById('propGender').value || document.getElementById('propGenderSelect').value).trim(),
+        floor_level: (document.getElementById('propFloorLevel').value || document.getElementById('propFloorLevelSelect').value).trim(),
         available_month: document.getElementById('propAvailableMonth').value.trim(),
         division,
         district,
         zone_name: zoneName,
         area: composedArea,
         address: document.getElementById('propAddress').value.trim(),
-        rent: rentRaw !== '' ? Number(rentRaw) : null,
+        rent: rentRaw !== '' ? Number(convertDigitsBnToEn(rentRaw)) || rentRaw : null,
         advance: document.getElementById('propAdvance').value.trim(),
         owner_name: document.getElementById('propOwnerName').value.trim(),
         owner_phone: document.getElementById('propPhone').value.trim(),
@@ -1736,18 +2328,25 @@
         description: document.getElementById('propDesc').value.trim(),
         image_url: imageUrl,
         image_urls: imageUrls,
-        bedrooms: roomsRaw !== '' ? Number(roomsRaw) : null,
-        balconies: balconyRaw !== '' ? Number(balconyRaw) : null,
-        bathrooms: bathRaw !== '' ? Number(bathRaw) : null,
-        kitchens: kitchenRaw !== '' ? Number(kitchenRaw) : null,
-        drawing_rooms: drawingRaw !== '' ? Number(drawingRaw) : null,
-        dining_rooms: diningRaw !== '' ? Number(diningRaw) : null,
+        bedrooms: roomsRaw || null,
+        balconies: balconyRaw || null,
+        bathrooms: bathRaw || null,
+        kitchens: kitchenRaw || null,
+        drawing_rooms: drawingRaw || null,
+        dining_rooms: diningRaw || null,
         water_status: waterVal,
-        has_garage: garageVal === '' ? null : (garageVal === 'আছে'),
+        garage_text: garageVal,
+        has_garage: garageVal === '' ? null : (garageVal === 'আছে' || garageVal === 'Yes'),
         gas_type: gasVal,
         electricity_type: elecVal,
-        has_lift: liftVal === '' ? null : (liftVal === 'আছে'),
-        has_cctv: cctvVal === '' ? null : (cctvVal === 'আছে'),
+        lift_text: liftVal,
+        has_lift: liftVal === '' ? null : (liftVal === 'আছে' || liftVal === 'Yes'),
+        cctv_text: cctvVal,
+        has_cctv: cctvVal === '' ? null : (cctvVal === 'আছে' || cctvVal === 'Yes'),
+        guard_status: guardVal,
+        wifi_status: wifiVal,
+        furnished_items: (document.getElementById('propFurnished').value || document.getElementById('propFurnishedSelect').value).trim(),
+        electric_items: (document.getElementById('propElectricItems').value || document.getElementById('propElectricItemsSelect').value).trim(),
         status: 'Available',
         approval_status: 'pending',
         verified: false,
@@ -1759,6 +2358,14 @@
         if (error) showToast('Supabase Error: ' + error.message);
       }
 
+      state.user.propertiesPostedCount = postedCount + 1;
+      const regUser = state.registeredUsers.find(u => normalizePhone(u.phone) === normalizePhone(state.user.phone));
+      if (regUser) {
+        regUser.propertiesPostedCount = state.user.propertiesPostedCount;
+        regUser.freePostsRemaining = state.user.freePostsRemaining;
+        regUser.balance = state.user.balance;
+      }
+
       state.properties.unshift(payload);
       state.orders.unshift({ id: 'ORD-' + Date.now().toString().slice(-4), item: `Post: ${payload.title}`, date: payload.created_at, amount: usedFree ? 'Free' : `৳${POST_COST_TAKA}`, status: 'Pending Verification' });
       addNotification('পোস্ট জমা হয়েছে', `"${payload.title}" ভেরিফিকেশনের জন্য পেন্ডিং আছে।`);
@@ -1768,7 +2375,7 @@
       document.getElementById('postPropertyForm').reset();
       clearPropertyPhoto();
       resetPostBelow(1);
-      showToast('পোস্ট জমা হয়েছে! নতুন এলাকা অপশনে সেভ হয়েছে।');
+      showToast(usedFree ? 'ফ্রি পোস্ট জমা হয়েছে!' : `ব্যালেন্স থেকে ${POST_COST_TAKA}৳ কেটে পোস্ট জমা হয়েছে!`);
       switchTab('profile');
     }
 
@@ -1791,19 +2398,25 @@
 
     function buildFilledSpecsList(p, isEn) {
       const items = [];
-      if (p.available_month) items.push(`${isEn ? 'Month' : 'মাস'}: <strong>${escapeHtml(p.available_month)}</strong>`);
-      if (p.bedrooms !== null && p.bedrooms !== undefined && p.bedrooms !== '') items.push(`${isEn ? 'Rooms' : 'রুম'}: <strong>${p.bedrooms}</strong>`);
-      if (p.balconies !== null && p.balconies !== undefined && p.balconies !== '') items.push(`${isEn ? 'Balcony' : 'বারান্দা'}: <strong>${p.balconies}</strong>`);
-      if (p.bathrooms !== null && p.bathrooms !== undefined && p.bathrooms !== '') items.push(`${isEn ? 'Washroom' : 'বাথরুম'}: <strong>${p.bathrooms}</strong>`);
-      if (p.kitchens !== null && p.kitchens !== undefined && p.kitchens !== '') items.push(`${isEn ? 'Kitchen' : 'কিচেন'}: <strong>${p.kitchens}</strong>`);
-      if (p.drawing_rooms !== null && p.drawing_rooms !== undefined && p.drawing_rooms !== '') items.push(`${isEn ? 'Drawing' : 'ড্রয়িং'}: <strong>${p.drawing_rooms}</strong>`);
-      if (p.dining_rooms !== null && p.dining_rooms !== undefined && p.dining_rooms !== '') items.push(`${isEn ? 'Dining' : 'ডাইনিং'}: <strong>${p.dining_rooms}</strong>`);
+      if (p.gender) items.push(`${isEn ? 'Gender' : 'জেন্ডার'}: <strong>${escapeHtml(translateValue(p.gender))}</strong>`);
+      if (p.floor_level) items.push(`${isEn ? 'Floor' : 'ফ্লোর'}: <strong>${escapeHtml(translateValue(p.floor_level))}</strong>`);
+      if (p.available_month) items.push(`${isEn ? 'Month' : 'মাস'}: <strong>${escapeHtml(translateValue(p.available_month))}</strong>`);
+      if (p.bedrooms) items.push(`${isEn ? 'Rooms' : 'রুম'}: <strong>${escapeHtml(translateValue(p.bedrooms))}</strong>`);
+      if (p.balconies) items.push(`${isEn ? 'Balcony' : 'বারান্দা'}: <strong>${escapeHtml(translateValue(p.balconies))}</strong>`);
+      if (p.bathrooms) items.push(`${isEn ? 'Washroom' : 'বাথরুম'}: <strong>${escapeHtml(translateValue(p.bathrooms))}</strong>`);
+      if (p.kitchens) items.push(`${isEn ? 'Kitchen' : 'কিচেন'}: <strong>${escapeHtml(translateValue(p.kitchens))}</strong>`);
+      if (p.drawing_rooms) items.push(`${isEn ? 'Drawing' : 'ড্রয়িং'}: <strong>${escapeHtml(translateValue(p.drawing_rooms))}</strong>`);
+      if (p.dining_rooms) items.push(`${isEn ? 'Dining' : 'ডাইনিং'}: <strong>${escapeHtml(translateValue(p.dining_rooms))}</strong>`);
+      if (p.garage_text || (p.has_garage !== null && p.has_garage !== undefined)) items.push(`${isEn ? 'Garage' : 'গ্যারেজ'}: <strong>${escapeHtml(translateValue(p.garage_text || (p.has_garage ? 'আছে' : 'নাই')))}</strong>`);
+      if (p.water_status) items.push(`${isEn ? 'Water' : 'পানি'}: <strong>${escapeHtml(translateValue(p.water_status))}</strong>`);
       if (p.gas_type) items.push(`${isEn ? 'Gas' : 'গ্যাস'}: <strong>${escapeHtml(translateValue(p.gas_type))}</strong>`);
       if (p.electricity_type) items.push(`${isEn ? 'Electricity' : 'বিদ্যুৎ'}: <strong>${escapeHtml(translateValue(p.electricity_type))}</strong>`);
-      if (p.water_status) items.push(`${isEn ? 'Water' : 'পানি'}: <strong>${escapeHtml(translateValue(p.water_status))}</strong>`);
-      if (p.has_garage !== null && p.has_garage !== undefined) items.push(`${isEn ? 'Garage' : 'গ্যারেজ'}: <strong>${p.has_garage ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong>`);
-      if (p.has_lift !== null && p.has_lift !== undefined) items.push(`${isEn ? 'Lift' : 'লিফট'}: <strong>${p.has_lift ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong>`);
-      if (p.has_cctv !== null && p.has_cctv !== undefined) items.push(`${isEn ? 'CCTV' : 'সিসি ক্যামেরা'}: <strong>${p.has_cctv ? (isEn ? 'Yes' : 'আছে') : (isEn ? 'No' : 'নাই')}</strong>`);
+      if (p.lift_text || (p.has_lift !== null && p.has_lift !== undefined)) items.push(`${isEn ? 'Lift' : 'লিফট'}: <strong>${escapeHtml(translateValue(p.lift_text || (p.has_lift ? 'আছে' : 'নাই')))}</strong>`);
+      if (p.cctv_text || (p.has_cctv !== null && p.has_cctv !== undefined)) items.push(`${isEn ? 'CCTV' : 'সিসি ক্যামেরা'}: <strong>${escapeHtml(translateValue(p.cctv_text || (p.has_cctv ? 'আছে' : 'নাই')))}</strong>`);
+      if (p.guard_status) items.push(`${isEn ? 'Guard' : 'গার্ড'}: <strong>${escapeHtml(translateValue(p.guard_status))}</strong>`);
+      if (p.wifi_status) items.push(`${isEn ? 'Wi-Fi' : 'ওয়াইফাই'}: <strong>${escapeHtml(translateValue(p.wifi_status))}</strong>`);
+      if (p.furnished_items) items.push(`${isEn ? 'Furnished' : 'ফার্নিশড'}: <strong>${escapeHtml(translateValue(p.furnished_items))}</strong>`);
+      if (p.electric_items) items.push(`${isEn ? 'Electric' : 'ইলেকট্রিক'}: <strong>${escapeHtml(translateValue(p.electric_items))}</strong>`);
       return items;
     }
 
@@ -1839,17 +2452,19 @@
           const saved = state.savedIds.includes(p.id);
           const catObj = CATEGORIES.find(c => c.id === p.category);
           const catText = catObj ? (isEn ? catObj.enLabel : catObj.label) : p.category;
+          const areaText = [p.zone_name, p.district, p.division].filter(Boolean).map(translateLocationValue).join(', ') || translateLocationValue(p.area || '');
           const specs = buildFilledSpecsList(p, isEn);
           const hasRent = p.rent !== null && p.rent !== undefined && p.rent !== '' && Number(p.rent) > 0;
+          const imgSrc = p.image_url || LOGO_URL;
           return `
           <article class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" class="w-full h-40 object-cover" />` : `<div class="h-40 bg-brand-700"></div>`}
+            ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" class="w-full h-40 object-cover" />` : `<div class="h-40 bg-brand-700"></div>`}
             <div class="p-4 space-y-1.5">
               <div class="flex justify-between items-center text-xs font-bold text-brand-700">
-                <span>${escapeHtml(catText)}${p.area ? ` • ${escapeHtml(p.area)}` : ''}</span>
-                <button onclick="toggleSaveListing('${p.id}')" class="text-xs px-2 py-0.5 rounded border ${saved ? 'bg-amber-100 border-amber-300' : 'bg-slate-50'}">${saved ? (isEn ? 'Saved' : 'Saved') : (isEn ? 'Save' : 'Save')}</button>
+                <span>${escapeHtml(catText)}${areaText ? ` • ${escapeHtml(areaText)}` : ''}</span>
+                <button onclick="toggleSaveListing('${p.id}')" class="text-xs px-2 py-0.5 rounded border ${saved ? 'bg-amber-100 border-amber-300' : 'bg-slate-50'}">${saved ? (isEn ? 'Saved' : 'সেভড') : (isEn ? 'Save' : 'সেভ')}</button>
               </div>
-              <h4 class="font-bold text-base text-slate-900">${escapeHtml(p.title)}</h4>
+              <h4 class="font-bold text-base text-slate-900">${escapeHtml(translateDescriptionText(p.title))}</h4>
               ${specs.length ? `<p class="text-xs text-slate-600">${specs.join(' • ')}</p>` : ''}
               <div class="pt-2 border-t flex justify-between items-center">
                 ${hasRent ? `<span class="font-bold text-brand-700">${formatBDT(p.rent)}/${isEn ? 'mo' : 'মাস'}</span>` : `<span></span>`}
@@ -1871,26 +2486,29 @@
       const p = state.properties.find(x => x.id === id);
       if (!p) return;
       const isEn = getLang() === 'en';
+      const card = document.getElementById('propertyModalCard');
+      if (card) card.dataset.propId = id;
       state.recentlyViewedIds = [id, ...state.recentlyViewedIds.filter(x => x !== id)].slice(0, 15);
       const isMine = normalizePhone(p.owner_phone_key) === normalizePhone(state.user.phone);
       const unlocked = state.unlockedIds.includes(id) || isMine;
       saveState(); renderHeader();
 
+      const areaText = [p.zone_name, p.district, p.division].filter(Boolean).map(translateLocationValue).join(', ') || translateLocationValue(p.area || '');
       const specs = buildFilledSpecsList(p, isEn);
       const hasRent = p.rent !== null && p.rent !== undefined && p.rent !== '' && Number(p.rent) > 0;
-      const photos = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls : (p.image_url ? [p.image_url] : []);
+      const photos = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls : (p.image_url ? [p.image_url] : (LOGO_URL ? [LOGO_URL] : []));
 
-      document.getElementById('propertyModalCard').innerHTML = `
+      card.innerHTML = `
         <div class="p-5 space-y-3">
           <div class="flex justify-between items-start">
-            <h3 class="text-lg font-bold">${escapeHtml(p.title)}</h3>
+            <h3 class="text-lg font-bold">${escapeHtml(translateDescriptionText(p.title))}</h3>
             <button onclick="document.getElementById('propertyModal').classList.add('hidden')" class="font-bold text-lg">×</button>
           </div>
           ${photos.length ? `<div class="grid grid-cols-${photos.length > 1 ? '2' : '1'} gap-2">${photos.map(u => `<img src="${escapeHtml(u)}" class="w-full h-40 object-cover rounded-lg" />`).join('')}</div>` : ''}
-          <p class="text-sm text-slate-600">${escapeHtml(p.area || '')}${p.address ? ` • ${isEn ? 'Address' : 'ঠিকানা'}: <strong>${unlocked ? escapeHtml(p.address) : (isEn ? 'Locked (Pay to view full address)' : 'লক করা (পে করলে পুরো ঠিকানা দেখাবে)')}</strong>` : ''}</p>
+          <p class="text-sm text-slate-600">${escapeHtml(areaText)}${p.address ? ` • ${isEn ? 'Address' : 'ঠিকানা'}: <strong>${unlocked ? escapeHtml(translateValue(p.address)) : (isEn ? 'Locked (Pay to view full address)' : 'লক করা (পে করলে পুরো ঠিকানা দেখাবে)')}</strong>` : ''}</p>
           ${(hasRent || p.advance) ? `<p class="text-sm">${hasRent ? `${isEn ? 'Rent' : 'ভাড়া'}: <strong>${formatBDT(p.rent)}/${isEn ? 'month' : 'মাস'}</strong>` : ''}${p.advance ? `${hasRent ? ' • ' : ''}${isEn ? 'Advance' : 'অগ্রিম'}: ${escapeHtml(translateValue(p.advance))}` : ''}</p>` : ''}
           ${specs.length ? `<p class="text-sm">${specs.join(' | ')}</p>` : ''}
-          ${p.description ? `<p class="text-sm text-slate-700">${escapeHtml(p.description)}</p>` : ''}
+          ${p.description ? `<p class="text-sm text-slate-700">${escapeHtml(translateDescriptionText(p.description))}</p>` : ''}
           <div class="p-3 rounded-lg bg-slate-100 flex flex-wrap justify-between items-center gap-2">
             <span class="text-sm font-bold">${unlocked ? `${escapeHtml(p.owner_name || '')} — ${escapeHtml(p.owner_phone || '')}` : (isEn ? 'Address & contact locked' : 'ঠিকানা ও যোগাযোগ লক করা')}</span>
             ${unlocked ? '' : `<button onclick="unlockContact('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-bold">${state.user.freeViewsRemaining > 0 ? (isEn ? 'View Free Address' : 'ফ্রি ঠিকানা দেখুন') : (isEn ? `View Address (৳${UNLOCK_ADDRESS_COST_TAKA})` : `ঠিকানা দেখুন (৳${UNLOCK_ADDRESS_COST_TAKA})`)}</button>`}
@@ -1932,7 +2550,7 @@
       if (mobBadge) mobBadge.textContent = unread;
       document.getElementById('notificationsListContainer').innerHTML = state.notifications.length === 0
         ? `<p class="text-sm text-slate-500 text-center py-4">${isEn ? 'No notifications.' : 'কোনো নোটিফিকেশন নেই।'}</p>`
-        : state.notifications.map(n => `<div class="p-3 rounded-lg border ${n.read ? 'bg-slate-50' : 'bg-brand-50 border-brand-200'}"><div class="font-bold text-sm">${escapeHtml(n.title)}</div><div class="text-xs text-slate-600">${escapeHtml(n.message)}</div></div>`).join('');
+        : state.notifications.map(n => `<div class="p-3 rounded-lg border ${n.read ? 'bg-slate-50' : 'bg-brand-50 border-brand-200'}"><div class="font-bold text-sm">${escapeHtml(translateDescriptionText(n.title))}</div><div class="text-xs text-slate-600">${escapeHtml(translateDescriptionText(n.message))}</div></div>`).join('');
     }
     function markAllNotificationsRead() { state.notifications.forEach(n => n.read = true); saveState(); renderNotifications(); }
     function clearNotifications() { state.notifications = []; saveState(); renderNotifications(); }
@@ -1947,7 +2565,39 @@
       selectProfileSection(state.ui.activeProfileSection || 'orders');
     }
 
+    function toggleSelectMyProperty(id, checked) {
+      const cur = new Set(state.ui.selectedMyPropertyIds || []);
+      if (checked) cur.add(id); else cur.delete(id);
+      state.ui.selectedMyPropertyIds = Array.from(cur);
+      saveState();
+      selectProfileSection('properties');
+    }
+
+    function toggleSelectAllMyProperties(checked) {
+      const mine = state.properties.filter(p => normalizePhone(p.owner_phone_key) === normalizePhone(state.user.phone));
+      state.ui.selectedMyPropertyIds = checked ? mine.map(p => p.id) : [];
+      saveState();
+      selectProfileSection('properties');
+    }
+
+    async function deleteSelectedMyProperties() {
+      const ids = state.ui.selectedMyPropertyIds || [];
+      if (!ids.length) return showToast('ডিলিট করার জন্য অন্তত একটি প্রোপার্টি সিলেক্ট করুন।');
+      if (supabaseClient) {
+        try { await supabaseClient.from('listings').delete().in('id', ids); } catch (err) { console.error(err); }
+      }
+      state.properties = state.properties.filter(p => !ids.includes(p.id));
+      state.savedIds = state.savedIds.filter(id => !ids.includes(id));
+      state.unlockedIds = state.unlockedIds.filter(id => !ids.includes(id));
+      state.ui.selectedMyPropertyIds = [];
+      saveState();
+      renderHomeListings();
+      selectProfileSection('properties');
+      showToast('সিলেক্ট করা প্রোপার্টি ডিলিট হয়েছে (মোট পোস্ট কাউন্ট অক্ষুণ্ণ আছে)।');
+    }
+
     function selectProfileSection(sec) {
+      const isEn = getLang() === 'en';
       state.ui.activeProfileSection = sec;
       saveState();
       document.querySelectorAll('.psec-btn').forEach(b => {
@@ -1955,21 +2605,41 @@
       });
       const panel = document.getElementById('profileDetailPanel');
       if (sec === 'orders') {
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Orders</h3>` + (state.orders.length ? state.orders.map(o => `<div class="p-3 border rounded-lg mb-2 flex justify-between text-sm"><span>${escapeHtml(o.item)}</span><strong>${escapeHtml(o.amount)} (${escapeHtml(o.status)})</strong></div>`).join('') : '<p class="text-sm text-slate-500">কোনো অর্ডার নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Orders</h3>` + (state.orders.length ? state.orders.map(o => `<div class="p-3 border rounded-lg mb-2 flex justify-between text-sm"><span>${escapeHtml(translateDescriptionText(o.item))}</span><strong>${escapeHtml(translateValue(o.amount))} (${escapeHtml(translateValue(o.status))})</strong></div>`).join('') : `<p class="text-sm text-slate-500">${isEn ? 'No orders yet.' : 'কোনো অর্ডার নেই।'}</p>`);
       } else if (sec === 'properties') {
         const mine = state.properties.filter(p => normalizePhone(p.owner_phone_key) === normalizePhone(state.user.phone));
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Properties</h3>` + (mine.length ? mine.map(p => `<div class="p-3 border rounded-lg mb-2 flex justify-between text-sm"><span>${escapeHtml(p.title)} (${escapeHtml(p.approval_status || 'pending')})</span><strong>${p.rent ? formatBDT(p.rent) : ''}</strong></div>`).join('') : '<p class="text-sm text-slate-500">আপনার কোনো প্রোপার্টি নেই।</p>');
+        const selected = new Set(state.ui.selectedMyPropertyIds || []);
+        const allChecked = mine.length > 0 && mine.every(p => selected.has(p.id));
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-lg">My Properties (${mine.length})</h3>
+              <p class="text-xs text-slate-500">${isEn ? 'Total posted' : 'মোট পোস্ট করা হয়েছে'}: <strong>${Number(state.user.propertiesPostedCount || 0)}</strong> (${isEn ? 'count remains intact after delete' : 'ডিলিট করলেও এই হিসাব বহাল থাকবে'})</p>
+            </div>
+            <div class="flex items-center gap-3">
+              ${mine.length ? `<label class="text-xs font-bold flex items-center gap-1 cursor-pointer"><input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllMyProperties(this.checked)" /> ${isEn ? 'Select All' : 'সব সিলেক্ট'}</label>` : ''}
+              <button type="button" onclick="deleteSelectedMyProperties()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold ${selected.size ? '' : 'opacity-50'}">Delete Selected (${selected.size})</button>
+            </div>
+          </div>
+          ${mine.length ? mine.map(p => `
+            <label class="p-3 border rounded-lg mb-2 flex items-center justify-between gap-2 text-sm cursor-pointer">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <input type="checkbox" ${selected.has(p.id) ? 'checked' : ''} onchange="toggleSelectMyProperty('${p.id}', this.checked)" />
+                <span class="truncate"><strong>${escapeHtml(translateDescriptionText(p.title))}</strong> (${escapeHtml(p.approval_status || 'pending')})</span>
+              </span>
+              <strong class="shrink-0">${p.rent ? formatBDT(p.rent) : ''}</strong>
+            </label>`).join('') : `<p class="text-sm text-slate-500">${isEn ? 'You have no properties.' : 'আপনার কোনো প্রোপার্টি নেই।'}</p>`}`;
       } else if (sec === 'saved') {
         const list = state.properties.filter(p => state.savedIds.includes(p.id));
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Saved Listings</h3>` + (list.length ? list.map(p => `<div onclick="openPropertyDetail('${p.id}')" class="p-3 border rounded-lg mb-2 cursor-pointer text-sm font-bold">${escapeHtml(p.title)}${p.rent ? ` — ${formatBDT(p.rent)}` : ''}</div>`).join('') : '<p class="text-sm text-slate-500">কোনো Saved লিস্টিং নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Saved Listings</h3>` + (list.length ? list.map(p => `<div onclick="openPropertyDetail('${p.id}')" class="p-3 border rounded-lg mb-2 cursor-pointer text-sm font-bold">${escapeHtml(translateDescriptionText(p.title))}${p.rent ? ` — ${formatBDT(p.rent)}` : ''}</div>`).join('') : `<p class="text-sm text-slate-500">${isEn ? 'No saved listings.' : 'কোনো Saved লিস্টিং নেই।'}</p>`);
       } else if (sec === 'unlocked') {
         const list = state.properties.filter(p => state.unlockedIds.includes(p.id));
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Unlocked Listings</h3>` + (list.length ? list.map(p => `<div class="p-3 border rounded-lg mb-2 text-sm"><strong>${escapeHtml(p.title)}</strong> — ${escapeHtml(p.address || '')} (${escapeHtml(p.owner_phone || '')})</div>`).join('') : '<p class="text-sm text-slate-500">কোনো Unlocked লিস্টিং নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Unlocked Listings</h3>` + (list.length ? list.map(p => `<div class="p-3 border rounded-lg mb-2 text-sm"><strong>${escapeHtml(translateDescriptionText(p.title))}</strong> — ${escapeHtml(translateValue(p.address || ''))} (${escapeHtml(p.owner_phone || '')})</div>`).join('') : `<p class="text-sm text-slate-500">${isEn ? 'No unlocked listings.' : 'কোনো Unlocked লিস্টিং নেই।'}</p>`);
       } else if (sec === 'recent') {
         const list = state.recentlyViewedIds.map(id => state.properties.find(p => p.id === id)).filter(Boolean);
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Rental Viewer (Recently Viewed)</h3>` + (list.length ? list.map(p => `<div onclick="openPropertyDetail('${p.id}')" class="p-3 border rounded-lg mb-2 cursor-pointer text-sm">${escapeHtml(p.title)}</div>`).join('') : '<p class="text-sm text-slate-500">কোনো হিস্টোরি নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">Rental Viewer (Recently Viewed)</h3>` + (list.length ? list.map(p => `<div onclick="openPropertyDetail('${p.id}')" class="p-3 border rounded-lg mb-2 cursor-pointer text-sm">${escapeHtml(translateDescriptionText(p.title))}</div>`).join('') : `<p class="text-sm text-slate-500">${isEn ? 'No history.' : 'কোনো হিস্টোরি নেই।'}</p>`);
       } else if (sec === 'invoices') {
-        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Invoices</h3>` + (state.invoices.length ? state.invoices.map(i => `<div class="p-3 border rounded-lg mb-2 text-sm flex justify-between"><span>${escapeHtml(i.description)} (TrxID: ${escapeHtml(i.trxId)})</span><strong>${escapeHtml(i.amount)} • ${escapeHtml(i.status)}</strong></div>`).join('') : '<p class="text-sm text-slate-500">কোনো ইনভয়েস নেই।</p>');
+        panel.innerHTML = `<h3 class="font-bold text-lg mb-3">My Invoices</h3>` + (state.invoices.length ? state.invoices.map(i => `<div class="p-3 border rounded-lg mb-2 text-sm flex justify-between"><span>${escapeHtml(translateDescriptionText(i.description))} (TrxID: ${escapeHtml(i.trxId)})</span><strong>${escapeHtml(i.amount)} • ${escapeHtml(i.status)}</strong></div>`).join('') : `<p class="text-sm text-slate-500">${isEn ? 'No invoices.' : 'কোনো ইনভয়েস নেই।'}</p>`);
       }
     }
 
@@ -2027,7 +2697,7 @@
           ${state.properties.map(p => `
             <div class="p-3 border rounded-lg mb-2 flex flex-wrap justify-between items-center gap-2 text-xs">
               <div>
-                <strong>${escapeHtml(p.title)}</strong> (${escapeHtml(p.category)} • ${escapeHtml(p.area)}) — <span>${escapeHtml(p.approval_status || 'pending')}</span>
+                <strong>${escapeHtml(translateDescriptionText(p.title))}</strong> (${escapeHtml(p.category)} • ${escapeHtml(translateLocationValue(p.area))}) — <span>${escapeHtml(p.approval_status || 'pending')}</span>
               </div>
               <div class="flex gap-2">
                 <button onclick="openAdminEditPropertyModal('${p.id}')" class="px-3 py-1 rounded bg-amber-500 text-slate-950 font-bold">Edit</button>
